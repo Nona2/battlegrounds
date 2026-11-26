@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b5vnypn0o4gox"
+path="res://.godot/imported/AncientCaveTroll.wav-a554f1357ded459481b7fc29259cbdc1.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/AncientCaveTroll.wav"
+dest_files=["res://.godot/imported/AncientCaveTroll.wav-a554f1357ded459481b7fc29259cbdc1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

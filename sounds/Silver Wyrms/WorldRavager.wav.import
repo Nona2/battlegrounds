@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://fm7xrdmmgk10"
+path="res://.godot/imported/WorldRavager.wav-dba1b5010b329b823da83245f5974d95.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/WorldRavager.wav"
+dest_files=["res://.godot/imported/WorldRavager.wav-dba1b5010b329b823da83245f5974d95.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://chapgmmeypjem"
+path="res://.godot/imported/EternalDragon.wav-6f101f5eda52ef538c2467476c402afc.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/EternalDragon.wav"
+dest_files=["res://.godot/imported/EternalDragon.wav-6f101f5eda52ef538c2467476c402afc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

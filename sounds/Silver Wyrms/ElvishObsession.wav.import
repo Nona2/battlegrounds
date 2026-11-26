@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://blcvxa421i7me"
+path="res://.godot/imported/ElvishObsession.wav-37a95c0a093a6c4fd38c42493ab973a3.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/ElvishObsession.wav"
+dest_files=["res://.godot/imported/ElvishObsession.wav-37a95c0a093a6c4fd38c42493ab973a3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

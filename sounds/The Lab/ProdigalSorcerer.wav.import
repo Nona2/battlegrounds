@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://rcy35grprtwp"
+path="res://.godot/imported/ProdigalSorcerer.wav-804341cb0d1aac5afa958426dec0bf2c.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/ProdigalSorcerer.wav"
+dest_files=["res://.godot/imported/ProdigalSorcerer.wav-804341cb0d1aac5afa958426dec0bf2c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

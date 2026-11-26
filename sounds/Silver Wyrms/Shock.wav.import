@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://eneg22vgfjmj"
+path="res://.godot/imported/Shock.wav-feff4fa66c08bec8a6a4bf9b79fd93c6.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Shock.wav"
+dest_files=["res://.godot/imported/Shock.wav-feff4fa66c08bec8a6a4bf9b79fd93c6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

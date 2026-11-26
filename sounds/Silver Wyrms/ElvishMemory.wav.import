@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b14t5hb86hg1b"
+path="res://.godot/imported/ElvishMemory.wav-dede6c0ba77a6fa05a7689ddd4ef3863.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/ElvishMemory.wav"
+dest_files=["res://.godot/imported/ElvishMemory.wav-dede6c0ba77a6fa05a7689ddd4ef3863.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

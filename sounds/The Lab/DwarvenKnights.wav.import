@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bg5kg47okmpih"
+path="res://.godot/imported/DwarvenKnights.wav-de24950678e388a4bd1bc0f3bc242cce.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/DwarvenKnights.wav"
+dest_files=["res://.godot/imported/DwarvenKnights.wav-de24950678e388a4bd1bc0f3bc242cce.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dd8me5bmbxiu3"
+path="res://.godot/imported/AvatarofElves.wav-40e94240df6410910fac25530c8e0da3.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/AvatarofElves.wav"
+dest_files=["res://.godot/imported/AvatarofElves.wav-40e94240df6410910fac25530c8e0da3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

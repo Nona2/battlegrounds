@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bep5yo6jsvw6g"
+path="res://.godot/imported/SilverSword.wav-ab72c1fe619851e1243598fbf478d120.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/SilverSword.wav"
+dest_files=["res://.godot/imported/SilverSword.wav-ab72c1fe619851e1243598fbf478d120.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

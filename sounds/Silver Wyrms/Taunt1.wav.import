@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cha73hotleq3t"
+path="res://.godot/imported/Taunt1.wav-8a55ce521b1d5a21780f3864c9926449.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Taunt1.wav"
+dest_files=["res://.godot/imported/Taunt1.wav-8a55ce521b1d5a21780f3864c9926449.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

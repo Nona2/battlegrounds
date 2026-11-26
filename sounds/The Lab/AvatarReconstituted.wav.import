@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://wl48m14pgc3c"
+path="res://.godot/imported/AvatarReconstituted.wav-36565e324001f1ed4bf0bd29daa40aec.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/AvatarReconstituted.wav"
+dest_files=["res://.godot/imported/AvatarReconstituted.wav-36565e324001f1ed4bf0bd29daa40aec.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

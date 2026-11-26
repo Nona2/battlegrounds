@@ -1,0 +1,21 @@
+{
+ "_note": "Card name (the game's own name, not a final-game rename) -> Open Duelyst unit (CC0). Run python tools/import_duelyst.py after changing this.",
+ "Youthful Knight": "f1_silverguardsquire",
+ "Warrior Angel": "f1_sunstonemaiden",
+ "Suntail Hawk": "f1_gryphinox",
+ "Venerable Monk": "f1_archdeacon",
+ "Angel of Retribution": "f1_sunriser",
+ "Serra Avatar": "f1_ironcliffeguardian",
+ "Carnophage": "f4_husk",
+ "Harbinger of Night": "f4_abyssiansentinel",
+ "Death's-Head Buzzard": "f4_plaguedr",
+ "Krovikan Vampire": "f4_nightsorrow",
+ "Juzam Djinn": "f4_juggernaut",
+ "Sengir Vampire": "f4_bloodbaronette",
+ "Havoc Demon": "f4_horror",
+ "Reaver Demon": "f4_demonofeternity",
+ "Rolling Boulder Elemental": "f5_earthwalker",
+ "Ancient Cave Troll": "f5_kolossus",
+ "Cave Ogre Emissary": "f5_juggernaut",
+ "Dwarven Knights": "f5_silitharveteran"
+}

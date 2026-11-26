@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dk7seqok81jag"
+path="res://.godot/imported/FoundryStreetGoblin.wav-e5f4371d336c4a970c4f0040a4a76f32.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/FoundryStreetGoblin.wav"
+dest_files=["res://.godot/imported/FoundryStreetGoblin.wav-e5f4371d336c4a970c4f0040a4a76f32.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

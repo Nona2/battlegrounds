@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cc7mt6gvo1fbu"
+path="res://.godot/imported/LavaGolem.wav-5bf63ff0b15f1a4a0f28e8bdd9254b72.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/LavaGolem.wav"
+dest_files=["res://.godot/imported/LavaGolem.wav-5bf63ff0b15f1a4a0f28e8bdd9254b72.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://raku5uxiyknx"
+path="res://.godot/imported/Unsummon.wav-8eb63aafe1a66cadfda3194ae4bf3e5c.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/Unsummon.wav"
+dest_files=["res://.godot/imported/Unsummon.wav-8eb63aafe1a66cadfda3194ae4bf3e5c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

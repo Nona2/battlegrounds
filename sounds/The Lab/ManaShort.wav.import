@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://y1gciublbn1f"
+path="res://.godot/imported/ManaShort.wav-fb64e6b44e6b6c9e7f5cc162f9323edf.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/ManaShort.wav"
+dest_files=["res://.godot/imported/ManaShort.wav-fb64e6b44e6b6c9e7f5cc162f9323edf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

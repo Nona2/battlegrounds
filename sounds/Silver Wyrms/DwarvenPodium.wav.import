@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://phoddi28tkpt"
+path="res://.godot/imported/DwarvenPodium.wav-e5b601d5f658e4c90fb069f1906cf53d.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/DwarvenPodium.wav"
+dest_files=["res://.godot/imported/DwarvenPodium.wav-e5b601d5f658e4c90fb069f1906cf53d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,379 @@
+[
+ {
+  "name": "Dwarvish Warrior",
+  "base": "Dwarvish Warrior",
+  "types": [
+   "Dwarf"
+  ]
+ },
+ {
+  "name": "Exploring Dwarf / Invading King",
+  "base": "Exploring Dwarf / Invading King"
+ },
+ {
+  "name": "Apprentice Craftsman / Foreman Craftsman",
+  "base": "Apprentice Craftsman / Foreman Craftsman"
+ },
+ {
+  "name": "Cave Troll Emissary / Ancient Cave Troll",
+  "base": "Cave Ogre Emissary / Ancient Cave Troll",
+  "types": [
+   "Troll"
+  ]
+ },
+ {
+  "name": "Dwarven Knights / Dwarvish Dragoon",
+  "base": "Dwarven Knights / Dwarvish Dragoon",
+  "types": [
+   "Dwarf"
+  ]
+ },
+ {
+  "name": "Rolling Boulder Elemental / Element of Honor",
+  "base": "Rolling Boulder Elemental / Element of Honor",
+  "types": [
+   "Elemental"
+  ]
+ },
+ {
+  "name": "Dwarvish Expansion",
+  "base": "Dwarvish Expansion"
+ },
+ {
+  "name": "Dwarvish Might",
+  "base": "Giant Growth"
+ },
+ {
+  "name": "Dwarvish Mining",
+  "base": "Dwarvish Mining"
+ },
+ {
+  "name": "Dwarvish Tranquility",
+  "base": "Dwarvish Tranquility"
+ },
+ {
+  "name": "Dwarvish Hegemony",
+  "base": "Biorhythm"
+ },
+ {
+  "name": "Dwarven Artifact",
+  "base": "Dwarven Artifact"
+ },
+ {
+  "name": "Dwarven War Axe",
+  "base": "Dwarven War Axe"
+ },
+ {
+  "name": "Wyrmkin Hero",
+  "base": "Goblin Hero",
+  "types": [
+   "Human"
+  ]
+ },
+ {
+  "name": "Wyrmkin Sky Raider",
+  "base": "Goblin Sky Raider",
+  "types": [
+   "Human"
+  ]
+ },
+ {
+  "name": "Volcanic Wyrmspawn",
+  "base": "Volcanic Dragon",
+  "types": [
+   "Wyrmspawn"
+  ]
+ },
+ {
+  "name": "Gratuitous Violence",
+  "base": "Gratuitous Violence"
+ },
+ {
+  "name": "Fervor",
+  "base": "Fervor"
+ },
+ {
+  "name": "Raging Wyrmkin",
+  "base": "Raging Goblin",
+  "types": [
+   "Human"
+  ]
+ },
+ {
+  "name": "Wyrmkin King",
+  "base": "Goblin King",
+  "types": [
+   "Human"
+  ]
+ },
+ {
+  "name": "Wyrmkin Retromancer",
+  "base": "Retromancer",
+  "types": [
+   "Human"
+  ]
+ },
+ {
+  "name": "Lava Golem",
+  "base": "Magma Giant",
+  "types": [
+   "Human"
+  ]
+ },
+ {
+  "name": "Wyrmkin Eradicator",
+  "base": "Tephraderm",
+  "types": [
+   "Human"
+  ]
+ },
+ {
+  "name": "Engulfing Flame",
+  "base": "Engulfing Flame"
+ },
+ {
+  "name": "Scorching Missile",
+  "base": "Scorching Missile"
+ },
+ {
+  "name": "Reckless Charge",
+  "base": "Reckless Charge"
+ },
+ {
+  "name": "Threaten / Insurrection",
+  "base": "Threaten / Insurrection"
+ },
+ {
+  "name": "Inferno",
+  "base": "Inferno"
+ },
+ {
+  "name": "Bio-Siphon",
+  "base": "Vicious Hunger"
+ },
+ {
+  "name": "Disintegration Ray",
+  "base": "Dark Banishing"
+ },
+ {
+  "name": "Engineered Plague",
+  "base": "Plague Winds"
+ },
+ {
+  "name": "Feeder Specimen",
+  "base": "Carnophage",
+  "types": [
+   "Specimen"
+  ]
+ },
+ {
+  "name": "Isotope Core",
+  "base": "Harbinger of Night",
+  "types": [
+   "Specimen"
+  ]
+ },
+ {
+  "name": "Spore Drone",
+  "base": "Death's-Head Buzzard",
+  "types": [
+   "Specimen"
+  ]
+ },
+ {
+  "name": "Reanimator",
+  "base": "Krovikan Vampire",
+  "types": [
+   "Specimen"
+  ]
+ },
+ {
+  "name": "Unstable Colossus",
+  "base": "Juzam Djinn",
+  "types": [
+   "Specimen"
+  ]
+ },
+ {
+  "name": "Meltdown Horror",
+  "base": "Havoc Demon",
+  "types": [
+   "Specimen"
+  ]
+ },
+ {
+  "name": "Purge Engine",
+  "base": "Reaver Demon",
+  "types": [
+   "Specimen"
+  ]
+ },
+ {
+  "name": "Biofeedback Link",
+  "base": "Liability"
+ },
+ {
+  "name": "Contact Toxin",
+  "base": "No Mercy"
+ },
+ {
+  "name": "Neutron Flash",
+  "base": "Hellfire"
+ },
+ {
+  "name": "Nanite Swarm",
+  "base": "Infest"
+ },
+ {
+  "name": "Vital Transfusion",
+  "base": "Soul Feast"
+ },
+ {
+  "name": "Hemophage Prototype",
+  "base": "Sengir Vampire",
+  "types": [
+   "Specimen"
+  ]
+ },
+ {
+  "name": "World Ravager",
+  "base": "World Ravager",
+  "types": [
+   "Ravager"
+  ]
+ },
+ {
+  "name": "Deus of Calamity",
+  "base": "Deus of Calamity",
+  "types": [
+   "Avatar"
+  ]
+ },
+ {
+  "name": "Thrash / Threat",
+  "base": "Thrash / Threat"
+ },
+ {
+  "name": "Deity of Scars",
+  "base": "Deity of Scars",
+  "types": [
+   "Avatar"
+  ]
+ },
+ {
+  "name": "Demigod of Revenge",
+  "base": "Demigod of Revenge",
+  "types": [
+   "Avatar"
+  ]
+ },
+ {
+  "name": "Wyrm's Guidance",
+  "base": "Guided Strike"
+ },
+ {
+  "name": "Scale Blessing",
+  "base": "Spiritualize"
+ },
+ {
+  "name": "Wyrmkin Honor",
+  "base": "Warrior's Honor"
+ },
+ {
+  "name": "Dispelling Breath",
+  "base": "Demystify"
+ },
+ {
+  "name": "Wrath of the Elder Wyrm",
+  "base": "Wrath of God"
+ },
+ {
+  "name": "Sunscale Wyrmling",
+  "base": "Suntail Hawk",
+  "types": [
+   "Wyrmkin"
+  ]
+ },
+ {
+  "name": "Wyrmkin Squire",
+  "base": "Youthful Knight",
+  "types": [
+   "Wyrmkin"
+  ]
+ },
+ {
+  "name": "Stormwing Wyrmkin",
+  "base": "Thunder Spirit",
+  "types": [
+   "Wyrmkin"
+  ]
+ },
+ {
+  "name": "Wyrmkin Oracle",
+  "base": "Blessed Orator",
+  "types": [
+   "Wyrmkin"
+  ]
+ },
+ {
+  "name": "Wyrmkin Elder",
+  "base": "Venerable Monk",
+  "types": [
+   "Wyrmkin"
+  ]
+ },
+ {
+  "name": "Wyrmkin Paladin",
+  "base": "Warrior Angel",
+  "types": [
+   "Wyrmkin"
+  ]
+ },
+ {
+  "name": "Wyrm of Retribution",
+  "base": "Angel of Retribution",
+  "types": [
+   "Wyrmkin"
+  ]
+ },
+ {
+  "name": "Trial of Scales",
+  "base": "Test of Endurance"
+ },
+ {
+  "name": "Draconic Presence",
+  "base": "Divine Presence"
+ },
+ {
+  "name": "Avatar of the Silver Wyrm",
+  "base": "Serra Avatar",
+  "types": [
+   "Wyrmkin"
+  ]
+ },
+ {
+  "name": "Breath of the Sky Wyrm",
+  "base": "Blessed Wind"
+ },
+ {
+  "name": "Divinity of Pride",
+  "base": "Divinity of Pride",
+  "types": [
+   "Avatar"
+  ]
+ },
+ {
+  "name": "Oversoul of Dusk",
+  "base": "Oversoul of Dusk",
+  "types": [
+   "Spirit"
+  ]
+ },
+ {
+  "name": "Nobilis of War",
+  "base": "Nobilis of War",
+  "types": [
+   "Avatar"
+  ]
+ }
+]

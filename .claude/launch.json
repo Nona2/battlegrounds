@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-build",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8070",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "build/web"
+      ],
+      "port": 8070
+    },
+    {
+      "name": "signaling",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/signaling/server.js"
+      ],
+      "port": 9080
+    },
+    {
+      "name": "web-duo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8071",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "build"
+      ],
+      "port": 8071
+    }
+  ]
+}

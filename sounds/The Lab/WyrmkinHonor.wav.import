@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://713e18jd3u56"
+path="res://.godot/imported/WyrmkinHonor.wav-93b116beb97983ff71507c94688a34ba.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/WyrmkinHonor.wav"
+dest_files=["res://.godot/imported/WyrmkinHonor.wav-93b116beb97983ff71507c94688a34ba.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

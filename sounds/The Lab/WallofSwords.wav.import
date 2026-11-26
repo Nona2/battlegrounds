@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://r31awxb876ax"
+path="res://.godot/imported/WallofSwords.wav-f2a4bf2087b30a5a791558b2584e1a9c.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/WallofSwords.wav"
+dest_files=["res://.godot/imported/WallofSwords.wav-f2a4bf2087b30a5a791558b2584e1a9c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

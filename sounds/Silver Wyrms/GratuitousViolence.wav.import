@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cusw4b3vxs1bv"
+path="res://.godot/imported/GratuitousViolence.wav-cf70dd0aea39243ea90c21a3fb7a6724.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/GratuitousViolence.wav"
+dest_files=["res://.godot/imported/GratuitousViolence.wav-cf70dd0aea39243ea90c21a3fb7a6724.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

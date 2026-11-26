@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b2xaapedirvk4"
+path="res://.godot/imported/Thornblade.wav-eaa6ffc95c9ed31a0835909682019bce.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/Thornblade.wav"
+dest_files=["res://.godot/imported/Thornblade.wav-eaa6ffc95c9ed31a0835909682019bce.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

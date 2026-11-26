@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dv86l8vhac806"
+path="res://.godot/imported/Feedback.wav-5474e92c48cab55080761fce07ec6584.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Feedback.wav"
+dest_files=["res://.godot/imported/Feedback.wav-5474e92c48cab55080761fce07ec6584.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

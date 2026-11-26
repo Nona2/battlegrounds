@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://g5tiftu4ts33"
+path="res://.godot/imported/Threaten.wav-b689ad6542c09ef666afe525120336de.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/Threaten.wav"
+dest_files=["res://.godot/imported/Threaten.wav-b689ad6542c09ef666afe525120336de.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

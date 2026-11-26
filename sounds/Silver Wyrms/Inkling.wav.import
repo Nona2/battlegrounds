@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cqfrn430wm5p5"
+path="res://.godot/imported/Inkling.wav-41ce8d1b964818d61289591750a3c7ba.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Inkling.wav"
+dest_files=["res://.godot/imported/Inkling.wav-41ce8d1b964818d61289591750a3c7ba.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

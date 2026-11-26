@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battlegrounds - two players on one screen (local online test)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0b0c12; color: #9aa3b5; font: 13px/1.4 system-ui, sans-serif; }
+  header { padding: 6px 10px; }
+  main { display: flex; gap: 6px; padding: 0 6px 6px; }
+  section { flex: 1; min-width: 0; }
+  section h2 { margin: 0 0 4px; font-size: 13px; color: #5ad8ff; font-weight: 600; }
+  iframe { width: 100%; aspect-ratio: 16 / 9; border: 2px solid #23283a; display: block; background: #000; }
+  iframe:focus-within, iframe.active { border-color: #5ad8ff; }
+</style>
+</head>
+<body>
+<header>Local online test: two copies of the web build in one tab, so both keep running.
+Click a game to give it the keyboard. Host in one, join with the code in the other.
+Add <code>?cross</code> to load the games from the web-build server on port 8070 instead, so they
+run in frames from another site, like on itch.io. (Not part of the itch.io upload.)</header>
+<main>
+  <section><h2>Player A</h2><iframe id="a" src="web/index.html" allow="autoplay; fullscreen; gamepad"></iframe></section>
+  <section><h2>Player B</h2><iframe id="b" src="web/index.html" allow="autoplay; fullscreen; gamepad"></iframe></section>
+</main>
+<script>
+  if (location.search.indexOf('cross') >= 0) {
+    var src = location.protocol + '//' + location.hostname + ':8070/index.html';
+    document.getElementById('a').src = src;
+    document.getElementById('b').src = src;
+  }
+</script>
+</body>
+</html>

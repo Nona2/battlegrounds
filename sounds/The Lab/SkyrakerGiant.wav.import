@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b0iah0610oalj"
+path="res://.godot/imported/SkyrakerGiant.wav-746cc27ff6f33bd18db6f1de745623bc.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/SkyrakerGiant.wav"
+dest_files=["res://.godot/imported/SkyrakerGiant.wav-746cc27ff6f33bd18db6f1de745623bc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

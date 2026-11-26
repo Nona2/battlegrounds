@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cki60176vcvfv"
+path="res://.godot/imported/WyrmofRetribution.wav-034a50afb257893c5c98daae3b452338.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/WyrmofRetribution.wav"
+dest_files=["res://.godot/imported/WyrmofRetribution.wav-034a50afb257893c5c98daae3b452338.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

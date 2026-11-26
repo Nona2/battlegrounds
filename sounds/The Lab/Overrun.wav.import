@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cr04wt3qqj28h"
+path="res://.godot/imported/Overrun.wav-cd2e248b9e5c18af71f1a1c188bccd22.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/Overrun.wav"
+dest_files=["res://.godot/imported/Overrun.wav-cd2e248b9e5c18af71f1a1c188bccd22.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

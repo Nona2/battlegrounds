@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dmo5fv1jqs0uu"
+path="res://.godot/imported/SpreadingSeas.wav-0d71689302f1a82c12c06297863340b3.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/SpreadingSeas.wav"
+dest_files=["res://.godot/imported/SpreadingSeas.wav-0d71689302f1a82c12c06297863340b3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

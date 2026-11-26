@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b7vvx7s7mp45y"
+path="res://.godot/imported/Pyroclasm.wav-c2b71578ba76c486de06c0fe94c9319e.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/Pyroclasm.wav"
+dest_files=["res://.godot/imported/Pyroclasm.wav-c2b71578ba76c486de06c0fe94c9319e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

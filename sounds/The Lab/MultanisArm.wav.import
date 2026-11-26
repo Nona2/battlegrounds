@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://oiildu1vgwnj"
+path="res://.godot/imported/MultanisArm.wav-3a81f0e07fd6b137dba045be1b52ee77.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/MultanisArm.wav"
+dest_files=["res://.godot/imported/MultanisArm.wav-3a81f0e07fd6b137dba045be1b52ee77.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

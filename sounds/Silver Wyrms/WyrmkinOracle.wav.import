@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ducqnaq8kwod4"
+path="res://.godot/imported/WyrmkinOracle.wav-2ada2ff7e2d81a3842464f9a07b0f017.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/WyrmkinOracle.wav"
+dest_files=["res://.godot/imported/WyrmkinOracle.wav-2ada2ff7e2d81a3842464f9a07b0f017.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

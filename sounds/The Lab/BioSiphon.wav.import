@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cjawedk2mb3g6"
+path="res://.godot/imported/BioSiphon.wav-5eafc4104bfb760e87eb43186e7ddd43.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/BioSiphon.wav"
+dest_files=["res://.godot/imported/BioSiphon.wav-5eafc4104bfb760e87eb43186e7ddd43.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

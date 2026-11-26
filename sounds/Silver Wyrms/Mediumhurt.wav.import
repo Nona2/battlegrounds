@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bco1vvv14qgi2"
+path="res://.godot/imported/Mediumhurt.wav-874c63c92772eba4b546cef2ff499214.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Mediumhurt.wav"
+dest_files=["res://.godot/imported/Mediumhurt.wav-874c63c92772eba4b546cef2ff499214.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

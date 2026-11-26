@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cv68y6b6fa4a6"
+path="res://.godot/imported/WhiteKnight.wav-0be7d4cd050a0ffd7e2d918d514efcf6.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/WhiteKnight.wav"
+dest_files=["res://.godot/imported/WhiteKnight.wav-0be7d4cd050a0ffd7e2d918d514efcf6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

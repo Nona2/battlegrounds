@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bmg83h3o87pqx"
+path="res://.godot/imported/Retromancer.wav-2d402c405c0027fc47fc20d7eb6fadcb.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/Retromancer.wav"
+dest_files=["res://.godot/imported/Retromancer.wav-2d402c405c0027fc47fc20d7eb6fadcb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

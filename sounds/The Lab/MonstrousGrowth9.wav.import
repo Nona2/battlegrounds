@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://m5s77nf22778"
+path="res://.godot/imported/MonstrousGrowth9.wav-0be8995d2840854a4d760aa76a7dde7a.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/MonstrousGrowth9.wav"
+dest_files=["res://.godot/imported/MonstrousGrowth9.wav-0be8995d2840854a4d760aa76a7dde7a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

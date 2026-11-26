@@ -1,0 +1,443 @@
+[
+	{
+		"cards": [
+			"Monstrous Growth",
+			"Untamed Wilds",
+			"Biorhythm",
+			"Defiant Elf / Ezuri, Renegade Leader",
+			"Llanowar Elves / Priestess of Titania",
+			"Elvish Warrior",
+			"Giant Spider",
+			"Gorilla Chieftain / Ancient Silverback",
+			"Rushwood Elemental",
+			"Living Hive",
+			"Avatar of Might"
+		],
+		"colors": [
+			"GREEN"
+		],
+		"head": "geon3",
+		"name": "mulispring",
+		"season": "SPRING",
+		"voice": "Multani"
+	},
+	{
+		"cards": [
+			"Forbidden Focus",
+			"Forced Return",
+			"Elven Archers",
+			"Defiant Elf / Ezuri, Renegade Leader",
+			"Llanowar Elves / Priestess of Titania",
+			"Elvish Warrior",
+			"Avatar of Elves",
+			"Silver Sword",
+			"Silver Mail",
+			"Elvish Prosperity",
+			"Elvish Obsession",
+			"Elvish Tranquility"
+		],
+		"colors": [
+			"GREEN"
+		],
+		"head": "devilsaur",
+		"name": "elfs",
+		"season": "SPRING",
+		"voice": "Tenera"
+	},
+	{
+		"cards": [
+			"Run Wild / Overrun",
+			"Giant Growth",
+			"Serenity",
+			"Untamed Wilds",
+			"Biorhythm",
+			"Woodland Druid",
+			"Tarmogoyf",
+			"Giant Spider",
+			"Rushwood Elemental",
+			"Living Hive",
+			"Avatar of Might",
+			"Multani's Arm"
+		],
+		"colors": [
+			"GREEN"
+		],
+		"head": "geon3",
+		"name": "multani",
+		"season": "SPRING",
+		"voice": ""
+	},
+	{
+		"cards": [
+			"Dwarvish Expansion",
+			"Dwarvish Arm Day",
+			"Dwarvish Mining",
+			"Dwarven Podium",
+			"Apprentice Craftsman / Foreman Craftsman",
+			"Exploring Dwarf / Invading King",
+			"Dwarvish Warrior",
+			"Cave Ogre Emissary / Ancient Cave Troll",
+			"Dwarven Knights / Dwarvish Dragoon",
+			"Rolling Boulder Elemental / Element of Honor",
+			"Dwarven Artifact"
+		],
+		"colors": [
+			"GREEN"
+		],
+		"head": "flymask",
+		"name": "DWARVES",
+		"season": "SPRING",
+		"voice": ""
+	},
+	{
+		"cards": [
+			"Vicious Hunger",
+			"Dark Banishing",
+			"Hellfire",
+			"Soul Feast",
+			"Plague Winds",
+			"Death's-Head Buzzard",
+			"Juzam Djinn",
+			"Sengir Vampire",
+			"Havoc Demon",
+			"Reaver Demon",
+			"Liability",
+			"No Mercy"
+		],
+		"colors": [
+			"BLACK"
+		],
+		"head": "magmanamus",
+		"name": "testB",
+		"season": "SPRING",
+		"voice": ""
+	},
+	{
+		"cards": [
+			"Engulfing Flame",
+			"Reckless Charge",
+			"Scorching Missile",
+			"Threaten / Insurrection",
+			"Inferno",
+			"Raging Goblin",
+			"Goblin King",
+			"Retromancer",
+			"Volcanic Dragon",
+			"Magma Giant",
+			"Fervor",
+			"Gratuitous Violence"
+		],
+		"colors": [
+			"RED"
+		],
+		"head": "boarmonkey",
+		"name": "testR",
+		"season": "SPRING",
+		"voice": ""
+	},
+	{
+		"cards": [
+			"Run Wild",
+			"Giant Growth",
+			"Untamed Wilds",
+			"Vicious Hunger",
+			"Soul Feast",
+			"Elvish Warrior",
+			"Carnophage",
+			"Harbinger of Night",
+			"Death's-Head Buzzard",
+			"Krovikan Vampire"
+		],
+		"colors": [
+			"GREEN",
+			"BLACK"
+		],
+		"head": "boarmonkey",
+		"mode": "TRADITIONAL",
+		"name": "GBmtgBT",
+		"season": "SPRING",
+		"voice": "Maraxus"
+	},
+	{
+		"cards": [
+			"Engulfing Flame",
+			"Giant Growth",
+			"Untamed Wilds",
+			"Scorching Missile",
+			"Threaten",
+			"Elvish Warrior",
+			"Goblin Hero",
+			"Goblin Sky Raider",
+			"Gorilla Chieftain",
+			"Fervor"
+		],
+		"colors": [
+			"GREEN",
+			"RED"
+		],
+		"head": "magmanamus",
+		"mode": "TRADITIONAL",
+		"name": "GRmtgT",
+		"season": "SPRING",
+		"voice": "Maraxus"
+	},
+	{
+		"cards": [
+			"Unsummon",
+			"Counterspell",
+			"Vicious Hunger",
+			"Mana Short",
+			"Soul Feast",
+			"Carnophage",
+			"Horned Turtle",
+			"Harbinger of Night",
+			"Krovikan Vampire",
+			"Fighting Drake"
+		],
+		"colors": [
+			"BLACK",
+			"BLUE"
+		],
+		"head": "magmanamus",
+		"mode": "TRADITIONAL",
+		"name": "BU",
+		"season": "SPRING",
+		"voice": "Maraxus"
+	},
+	{
+		"cards": [
+			"Guided Strike",
+			"Warrior's Honor",
+			"Spiritualize",
+			"Giant Growth",
+			"Tranquility",
+			"Suntail Hawk",
+			"Elvish Warrior",
+			"Trestle Troll",
+			"Krovikan Vampire",
+			"Loxodon Hierarch",
+			"Siege Rhino",
+			"Ink Shield"
+		],
+		"colors": [
+			"GREEN",
+			"BLACK",
+			"WHITE"
+		],
+		"head": "devilsaur",
+		"mode": "SOUTH",
+		"name": "AbzanGWB",
+		"season": "SPRING",
+		"voice": "Maraxus"
+	},
+	{
+		"cards": [
+			"Thoughtseize",
+			"Thrash / Threat",
+			"Slagstorm",
+			"Vicious Hunger",
+			"Raging Goblin",
+			"Llanowar Elves / Priestess of Titania",
+			"Elvish Warrior",
+			"Bloodbraid Elf",
+			"Deity of Scars",
+			"Demigod of Revenge",
+			"Deus of Calamity",
+			"Wild Growth"
+		],
+		"colors": [
+			"BLACK",
+			"GREEN",
+			"RED"
+		],
+		"head": "magmanamus",
+		"mode": "SOUTH",
+		"name": "randomNewJUND",
+		"season": "SPRING",
+		"voice": ""
+	},
+	{
+		"cards": [
+			"Irencrag Feat",
+			"Threaten / Insurrection",
+			"Dragonstorm",
+			"Goblin Hero",
+			"Magma Giant",
+			"Demigod of Revenge",
+			"Deus of Calamity",
+			"Inferno Titan",
+			"Tephraderm",
+			"World Ravager",
+			"Bogardan Hellkite",
+			"Gratuitous Violence"
+		],
+		"colors": [
+			"RED"
+		],
+		"head": "magmanamus",
+		"mode": "SOUTH",
+		"name": "newRedmono",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": ""
+	},
+	{
+		"cards": [
+			"Giant Growth",
+			"Untamed Wilds",
+			"Vicious Hunger",
+			"Golgari Charm: Consumption 2",
+			"Llanowar Elves / Priestess of Titania",
+			"Tarmogoyf",
+			"Elvish Warrior",
+			"Carnophage",
+			"Trestle Troll",
+			"Krovikan Vampire",
+			"Demigod of Revenge",
+			"Primeval Titan"
+		],
+		"colors": [
+			"GREEN",
+			"BLACK"
+		],
+		"head": "boarmonkey",
+		"mode": "SOUTH",
+		"name": "golgari ex",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": ""
+	},
+	{
+		"cards": [
+			"Flash Reincarnation",
+			"Lava Lance",
+			"Egg Morph",
+			"Pupabomb",
+			"Chrysalis Burst",
+			"Rex",
+			"Erratic Raptyr",
+			"Ragebinder",
+			"Dreadnought",
+			"Silithar Elder",
+			"Propagate Rage",
+			"Eternal Heart"
+		],
+		"colors": [
+			"MAGMAR"
+		],
+		"head": "magmanamus",
+		"mode": "DUELYST",
+		"name": "magmarRebirth",
+		"season": "SPRING",
+		"sprite": "f5_tier2general",
+		"voice": "Magmar"
+	},
+	{
+		"cards": [
+			"Polarity",
+			"Flash Freeze",
+			"Frostburn",
+			"Icy",
+			"Crystal Wisp",
+			"Fenrir Warmaster",
+			"Razorback",
+			"Arctic Displacer",
+			"Draugar Lord",
+			"Ancient Grove",
+			"Warbird",
+			"Animus Plate"
+		],
+		"colors": [
+			"VANAR"
+		],
+		"head": "magmanamus",
+		"mode": "DUELYST",
+		"name": "vanar",
+		"season": "SPRING",
+		"sprite": "f6_general",
+		"voice": "Vanar"
+	},
+	{
+		"cards": [
+			"Egg Morph",
+			"Earth Sphere",
+			"Valknu's Seal",
+			"Rex",
+			"Vindicator",
+			"Drogon",
+			"Progenitor",
+			"Lavaslasher",
+			"Armada",
+			"Mandrake",
+			"Overload",
+			"Eternal Heart"
+		],
+		"colors": [
+			"MAGMAR"
+		],
+		"head": "magmanamus",
+		"mode": "DUELYST",
+		"name": "magmar overload",
+		"season": "SPRING",
+		"sprite": "f5_general",
+		"voice": "Magmar"
+	},
+	{
+		"cards": [
+			"Sundrop Elixir",
+			"Call to Arms",
+			"Silverguard Squire",
+			"Slo",
+			"Sunstone Templar",
+			"Pureblade Enforcer",
+			"Radiant Dragoon",
+			"Prominence",
+			"Excelsious",
+			"Sunstone Bracers",
+			"Conscript",
+			"Gold Vitriol"
+		],
+		"colors": [
+			"LYONAR"
+		],
+		"head": "magmanamus",
+		"mode": "DUELYST",
+		"name": "lyonar 3",
+		"season": "SPRING",
+		"sprite": "f1_tier2general",
+		"voice": "Lyonar"
+	},
+	{
+		"cards": [
+			"Azurite Lion",
+			"Decorated Enlistee",
+			"Lysian Brawler",
+			"Afterglow"
+		],
+		"colors": [
+			"LYONAR"
+		],
+		"head": "magmanamus",
+		"mode": "DUELYST",
+		"name": "lyonar 2striZeal",
+		"season": "SPRING",
+		"sprite": "f1_altgeneral",
+		"voice": "Lyonar"
+	},
+	{
+		"cards": [
+			"Giant Growth",
+			"Defiant Elf / Ezuri, Renegade Leader",
+			"Elvish Warrior"
+		],
+		"colors": [
+			"GREEN"
+		],
+		"head": "devilsaur",
+		"mode": "SOUTH",
+		"name": "check",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": ""
+	}
+]

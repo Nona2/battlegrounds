@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://pq5gtunexnbe"
+path="res://.godot/imported/HealingSalve.wav-15d4d5b5c04c927566b15b39d40d9177.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/HealingSalve.wav"
+dest_files=["res://.godot/imported/HealingSalve.wav-15d4d5b5c04c927566b15b39d40d9177.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

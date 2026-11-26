@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cvgja5qggvwwf"
+path="res://.godot/imported/DwarvishRemembrance.wav-9eb0bb6d2c4f82daa7b3162676330459.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/DwarvishRemembrance.wav"
+dest_files=["res://.godot/imported/DwarvishRemembrance.wav-9eb0bb6d2c4f82daa7b3162676330459.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

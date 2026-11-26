@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cb5u1ng531sct"
+path="res://.godot/imported/GrizzlyBears.wav-ecffa171b5fd52b2c5dfcde6de8f6d9e.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/GrizzlyBears.wav"
+dest_files=["res://.godot/imported/GrizzlyBears.wav-ecffa171b5fd52b2c5dfcde6de8f6d9e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

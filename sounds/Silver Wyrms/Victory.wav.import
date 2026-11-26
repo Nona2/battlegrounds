@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://btrj32yk1dx3m"
+path="res://.godot/imported/Victory.wav-108ae9e3300c53af09ab27fa530716dc.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Victory.wav"
+dest_files=["res://.godot/imported/Victory.wav-108ae9e3300c53af09ab27fa530716dc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

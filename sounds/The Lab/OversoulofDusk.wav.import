@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfbaas6pnpt5t"
+path="res://.godot/imported/OversoulofDusk.wav-e196c97bf5be8194b8d08f2477674061.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/OversoulofDusk.wav"
+dest_files=["res://.godot/imported/OversoulofDusk.wav-e196c97bf5be8194b8d08f2477674061.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

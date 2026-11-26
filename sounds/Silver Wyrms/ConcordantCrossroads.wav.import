@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bcmxlhwwbl3v1"
+path="res://.godot/imported/ConcordantCrossroads.wav-03f16ed7861f1fad3275647efce67a2a.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/ConcordantCrossroads.wav"
+dest_files=["res://.godot/imported/ConcordantCrossroads.wav-03f16ed7861f1fad3275647efce67a2a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

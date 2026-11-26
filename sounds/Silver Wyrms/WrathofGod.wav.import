@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bhb2kvlwxm4tg"
+path="res://.godot/imported/WrathofGod.wav-623c77194a4e867d9a5352e05cfb1a9c.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/WrathofGod.wav"
+dest_files=["res://.godot/imported/WrathofGod.wav-623c77194a4e867d9a5352e05cfb1a9c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

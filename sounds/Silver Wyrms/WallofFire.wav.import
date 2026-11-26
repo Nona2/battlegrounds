@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dyrtt12sok2pl"
+path="res://.godot/imported/WallofFire.wav-1fe180e308000f5918075ac5c3a07a8c.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/WallofFire.wav"
+dest_files=["res://.godot/imported/WallofFire.wav-1fe180e308000f5918075ac5c3a07a8c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

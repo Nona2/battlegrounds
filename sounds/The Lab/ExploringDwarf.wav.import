@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://v8025h4v48tq"
+path="res://.godot/imported/ExploringDwarf.wav-be9c3ee6e8c99b9d5314f5365844df02.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/ExploringDwarf.wav"
+dest_files=["res://.godot/imported/ExploringDwarf.wav-be9c3ee6e8c99b9d5314f5365844df02.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

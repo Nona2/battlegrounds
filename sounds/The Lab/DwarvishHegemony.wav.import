@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://5hk5sea3diod"
+path="res://.godot/imported/DwarvishHegemony.wav-f7a257f186859da89ca02199b5aaceac.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/DwarvishHegemony.wav"
+dest_files=["res://.godot/imported/DwarvishHegemony.wav-f7a257f186859da89ca02199b5aaceac.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dyqb48f5na4q7"
+path="res://.godot/imported/Thrash.wav-8da2794878063680cccec8d9d3d5ee88.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/Thrash.wav"
+dest_files=["res://.godot/imported/Thrash.wav-8da2794878063680cccec8d9d3d5ee88.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

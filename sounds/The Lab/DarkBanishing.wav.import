@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://qsgd3vkxlkuo"
+path="res://.godot/imported/DarkBanishing.wav-ed6ffdaaea335b6f0c44e585b4bf683f.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/DarkBanishing.wav"
+dest_files=["res://.godot/imported/DarkBanishing.wav-ed6ffdaaea335b6f0c44e585b4bf683f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

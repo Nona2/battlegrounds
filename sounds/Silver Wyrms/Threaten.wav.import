@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://n13xeibnsmp0"
+path="res://.godot/imported/Threaten.wav-1c31b8959ec1c05eb331cba44fa17d51.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Threaten.wav"
+dest_files=["res://.godot/imported/Threaten.wav-1c31b8959ec1c05eb331cba44fa17d51.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

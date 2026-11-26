@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cp72ip4iigdrp"
+path="res://.godot/imported/GolgariCharmConsumption2.wav-ae04ff1eb316e564f9e61ff0af5b0762.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/GolgariCharmConsumption2.wav"
+dest_files=["res://.godot/imported/GolgariCharmConsumption2.wav-ae04ff1eb316e564f9e61ff0af5b0762.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

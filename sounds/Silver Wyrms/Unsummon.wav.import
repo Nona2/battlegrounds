@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bcr55l74iel8q"
+path="res://.godot/imported/Unsummon.wav-2d825a1217ac2b698cd8093a1ef4aa3b.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Unsummon.wav"
+dest_files=["res://.godot/imported/Unsummon.wav-2d825a1217ac2b698cd8093a1ef4aa3b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

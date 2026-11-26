@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b2b5bh8mcqo3s"
+path="res://.godot/imported/SerraAngel.wav-3122af51b1190f7d9a57ebd1de21fedc.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/SerraAngel.wav"
+dest_files=["res://.godot/imported/SerraAngel.wav-3122af51b1190f7d9a57ebd1de21fedc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

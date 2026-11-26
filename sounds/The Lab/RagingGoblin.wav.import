@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c4hegaubgpuwk"
+path="res://.godot/imported/RagingGoblin.wav-de7c2c8d7858f5c9c0ad887673f90bd2.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/RagingGoblin.wav"
+dest_files=["res://.godot/imported/RagingGoblin.wav-de7c2c8d7858f5c9c0ad887673f90bd2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

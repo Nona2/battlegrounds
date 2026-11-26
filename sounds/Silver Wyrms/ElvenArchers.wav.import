@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://memo7vy7twcc"
+path="res://.godot/imported/ElvenArchers.wav-b33beb8ebd7a3e34014a650b6b6ffeb8.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/ElvenArchers.wav"
+dest_files=["res://.godot/imported/ElvenArchers.wav-b33beb8ebd7a3e34014a650b6b6ffeb8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

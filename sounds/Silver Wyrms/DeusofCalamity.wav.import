@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d1eppf21orm05"
+path="res://.godot/imported/DeusofCalamity.wav-221ddb19d35b3a2f0f9e5c78c7ab54b0.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/DeusofCalamity.wav"
+dest_files=["res://.godot/imported/DeusofCalamity.wav-221ddb19d35b3a2f0f9e5c78c7ab54b0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

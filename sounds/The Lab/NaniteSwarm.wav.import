@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c1al85wkhgrei"
+path="res://.godot/imported/NaniteSwarm.wav-8a46000a5d4b8aa407717aea1df3b6cc.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/NaniteSwarm.wav"
+dest_files=["res://.godot/imported/NaniteSwarm.wav-8a46000a5d4b8aa407717aea1df3b6cc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

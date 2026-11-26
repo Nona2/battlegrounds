@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bkx4nmnq65ho6"
+path="res://.godot/imported/WyrmkinSquire.wav-f2c4d6956ca7e0d5f45a3e44333bfe5a.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/WyrmkinSquire.wav"
+dest_files=["res://.godot/imported/WyrmkinSquire.wav-f2c4d6956ca7e0d5f45a3e44333bfe5a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

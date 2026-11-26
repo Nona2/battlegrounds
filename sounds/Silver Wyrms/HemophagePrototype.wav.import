@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://5h43piolldbm"
+path="res://.godot/imported/HemophagePrototype.wav-b2384f3182e37332215ec11f8744e382.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/HemophagePrototype.wav"
+dest_files=["res://.godot/imported/HemophagePrototype.wav-b2384f3182e37332215ec11f8744e382.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

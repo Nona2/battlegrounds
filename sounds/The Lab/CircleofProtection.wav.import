@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cfn2wyra6te5h"
+path="res://.godot/imported/CircleofProtection.wav-3ecc18ab0df923be21c9f73e7db80d77.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/CircleofProtection.wav"
+dest_files=["res://.godot/imported/CircleofProtection.wav-3ecc18ab0df923be21c9f73e7db80d77.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

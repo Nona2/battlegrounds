@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://7mdbcja6r85l"
+path="res://.godot/imported/MagesGuile.wav-b04901f52b258e0e5a423158c07b2bc8.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/MagesGuile.wav"
+dest_files=["res://.godot/imported/MagesGuile.wav-b04901f52b258e0e5a423158c07b2bc8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

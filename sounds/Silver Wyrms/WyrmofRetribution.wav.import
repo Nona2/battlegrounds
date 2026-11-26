@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://o66owi3ia5ls"
+path="res://.godot/imported/WyrmofRetribution.wav-bf9b3da7a0465c99c3b7a6226314f64e.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/WyrmofRetribution.wav"
+dest_files=["res://.godot/imported/WyrmofRetribution.wav-bf9b3da7a0465c99c3b7a6226314f64e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

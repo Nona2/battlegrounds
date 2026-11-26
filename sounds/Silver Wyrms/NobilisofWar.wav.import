@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d2sl1twhbjxlg"
+path="res://.godot/imported/NobilisofWar.wav-ab9ef1c30329607161d0c76a18822c58.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/NobilisofWar.wav"
+dest_files=["res://.godot/imported/NobilisofWar.wav-ab9ef1c30329607161d0c76a18822c58.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

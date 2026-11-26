@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://xqo8tojhr0vj"
+path="res://.godot/imported/WrathoftheElderWyrm.wav-59f8da9441082775007cfbafcf6dce30.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/WrathoftheElderWyrm.wav"
+dest_files=["res://.godot/imported/WrathoftheElderWyrm.wav-59f8da9441082775007cfbafcf6dce30.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dciyjy1canxte"
+path="res://.godot/imported/GoblinHero.wav-9fd7961886b4870783833cef10e370d8.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/GoblinHero.wav"
+dest_files=["res://.godot/imported/GoblinHero.wav-9fd7961886b4870783833cef10e370d8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://de2kj7idi3phm"
+path="res://.godot/imported/SilverSword.wav-2a250c9eab0d7a9f3e704d22d895dca5.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/SilverSword.wav"
+dest_files=["res://.godot/imported/SilverSword.wav-2a250c9eab0d7a9f3e704d22d895dca5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

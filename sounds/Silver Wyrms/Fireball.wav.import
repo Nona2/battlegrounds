@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dusmteqccxrb5"
+path="res://.godot/imported/Fireball.wav-a80d611536f16234c849f344fd2d33c1.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Fireball.wav"
+dest_files=["res://.godot/imported/Fireball.wav-a80d611536f16234c849f344fd2d33c1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

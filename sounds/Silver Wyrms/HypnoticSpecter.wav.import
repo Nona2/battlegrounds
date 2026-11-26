@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://boeeweefgnryp"
+path="res://.godot/imported/HypnoticSpecter.wav-1fba1024412fa816d1dd9eea15bb93ef.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/HypnoticSpecter.wav"
+dest_files=["res://.godot/imported/HypnoticSpecter.wav-1fba1024412fa816d1dd9eea15bb93ef.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

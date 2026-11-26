@@ -1,0 +1,84 @@
+[
+	{
+		"name": "Maraxus",
+		"head": "warhawg",
+		"colors": [
+			"RED"
+		],
+		"cards": [
+			"Fervor",
+			"Raging Goblin",
+			"Goblin Hero",
+			"Goblin Sky Raider",
+			"Volcanic Dragon",
+			"Goblin King",
+			"Retromancer",
+			"Magma Giant",
+			"Tephraderm",
+			"Engulfing Flame",
+			"Scorching Missile",
+			"Reckless Charge",
+			"Threaten / Insurrection",
+			"Inferno",
+			"Gratuitous Violence"
+		],
+		"note": "The user's deck list, card by card (12 cards in the end, like every book)."
+	},
+	{
+		"name": "Multani",
+		"head": "geon3",
+		"colors": [
+			"GREEN"
+		],
+		"cards": [
+			"Defiant Elf / Ezuri, Renegade Leader",
+			"Llanowar Elves / Priestess of Titania",
+			"Elvish Warrior",
+			"Giant Spider",
+			"Gorilla Chieftain / Ancient Silverback",
+			"Rushwood Elemental",
+			"Avatar of Might",
+			"Living Hive",
+			"Run Wild / Overrun",
+			"Giant Growth",
+			"Untamed Wilds",
+			"Tranquility",
+			"Biorhythm",
+			"Wild Growth",
+			"Regeneration",
+			"Concordant Crossroads",
+			"Multani's Arm"
+		],
+		"note": "The user's deck list. Placeholders to replace later: Wild Growth, Regeneration, Concordant Crossroads.",
+		"placeholders": [
+			"Wild Growth",
+			"Regeneration",
+			"Concordant Crossroads"
+		]
+	},
+	{
+		"name": "Ashkar",
+		"head": "devilsaur",
+		"colors": [
+			"RED"
+		],
+		"cards": [
+			"Goblin Arsonist",
+			"Foundry Street Goblin",
+			"Akroan Sergeant",
+			"Enthralling Victor",
+			"Skyraker Giant",
+			"Ember Maw",
+			"Scab-Clan Berserker",
+			"Subterranean Scout",
+			"Fervor",
+			"Engulfing Flame",
+			"Scorching Missile",
+			"Reckless Charge",
+			"Threaten / Insurrection",
+			"Inferno",
+			"Gratuitous Violence"
+		],
+		"note": "The second red character (placeholder name): Maraxus's sorceries and enchantments, his own creatures."
+	}
+]

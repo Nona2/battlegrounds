@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dcno7nm2mni6b"
+path="res://.godot/imported/BadMoon.wav-29083553d9a3e05b2f139416090be2f8.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/BadMoon.wav"
+dest_files=["res://.godot/imported/BadMoon.wav-29083553d9a3e05b2f139416090be2f8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

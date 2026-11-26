@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bvqjgpwe725q"
+path="res://.godot/imported/Tranquility.wav-dc486807178622dcc5bd1f34443633bd.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/Tranquility.wav"
+dest_files=["res://.godot/imported/Tranquility.wav-dc486807178622dcc5bd1f34443633bd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

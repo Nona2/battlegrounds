@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ly82m70etdte"
+path="res://.godot/imported/ForbiddenFocus.wav-d8ace65a28eac06b9bbf6a59958a7fdd.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/ForbiddenFocus.wav"
+dest_files=["res://.godot/imported/ForbiddenFocus.wav-d8ace65a28eac06b9bbf6a59958a7fdd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

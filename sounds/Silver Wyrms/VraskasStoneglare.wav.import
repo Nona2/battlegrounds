@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bd34odkbrtu1v"
+path="res://.godot/imported/VraskasStoneglare.wav-95b222e997aa3019df82cc658b4a1094.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/VraskasStoneglare.wav"
+dest_files=["res://.godot/imported/VraskasStoneglare.wav-95b222e997aa3019df82cc658b4a1094.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

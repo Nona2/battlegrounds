@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://sjaswxfvluah"
+path="res://.godot/imported/KingofTranquility.wav-9b86da4e0bf836c35899a7465d009e07.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/KingofTranquility.wav"
+dest_files=["res://.godot/imported/KingofTranquility.wav-9b86da4e0bf836c35899a7465d009e07.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

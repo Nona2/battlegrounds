@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://jjooairq2eyq"
+path="res://.godot/imported/ElvishProsperity.wav-1346d4e52da522b4abf6551d4d14606f.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/ElvishProsperity.wav"
+dest_files=["res://.godot/imported/ElvishProsperity.wav-1346d4e52da522b4abf6551d4d14606f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

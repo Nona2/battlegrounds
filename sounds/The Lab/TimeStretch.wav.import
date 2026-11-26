@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dyraydvcd4r0b"
+path="res://.godot/imported/TimeStretch.wav-6ba637812f42274d19fb73acd9bdee77.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/TimeStretch.wav"
+dest_files=["res://.godot/imported/TimeStretch.wav-6ba637812f42274d19fb73acd9bdee77.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

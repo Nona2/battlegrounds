@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://br0tx1emsepne"
+path="res://.godot/imported/SkyrakerGiant.wav-6dc7d166d8d6582a89f37642cba636bd.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/SkyrakerGiant.wav"
+dest_files=["res://.godot/imported/SkyrakerGiant.wav-6dc7d166d8d6582a89f37642cba636bd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c4rfiuw1qjf22"
+path="res://.godot/imported/NeutronFlash.wav-389803d13501d4f2834ebd039641eebd.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/NeutronFlash.wav"
+dest_files=["res://.godot/imported/NeutronFlash.wav-389803d13501d4f2834ebd039641eebd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

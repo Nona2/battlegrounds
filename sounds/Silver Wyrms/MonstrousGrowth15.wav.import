@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://jocprhn5ypun"
+path="res://.godot/imported/MonstrousGrowth15.wav-e34564d8225311491b3cfbe51aac0e53.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/MonstrousGrowth15.wav"
+dest_files=["res://.godot/imported/MonstrousGrowth15.wav-e34564d8225311491b3cfbe51aac0e53.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

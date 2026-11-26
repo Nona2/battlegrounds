@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c0vjwmr1s2fch"
+path="res://.godot/imported/HymntoTourach.wav-be1e40ce4fa3dd8d35b9bb0136f74a68.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/HymntoTourach.wav"
+dest_files=["res://.godot/imported/HymntoTourach.wav-be1e40ce4fa3dd8d35b9bb0136f74a68.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

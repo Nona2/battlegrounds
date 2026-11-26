@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://blrnqlgprejw4"
+path="res://.godot/imported/ScabClanBerserker.wav-d77e931b2dd8ecb8dd5c89771c2029a2.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/ScabClanBerserker.wav"
+dest_files=["res://.godot/imported/ScabClanBerserker.wav-d77e931b2dd8ecb8dd5c89771c2029a2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

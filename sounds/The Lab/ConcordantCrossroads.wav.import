@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://byowilgnt3guo"
+path="res://.godot/imported/ConcordantCrossroads.wav-a0ce41d5ac8b1a6aeb5eab610182a083.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/ConcordantCrossroads.wav"
+dest_files=["res://.godot/imported/ConcordantCrossroads.wav-a0ce41d5ac8b1a6aeb5eab610182a083.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
