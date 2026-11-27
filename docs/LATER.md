@@ -119,6 +119,14 @@ name a file like the card without spaces or punctuation, e.g. `SkyrakerGiant.wav
   Mandrake are done (DESIGN.md).
 - Egg hatch time (12 s, up from 6 s at the user's request) and the Bloodbound cooldown (10 s, cost 1) are first guesses.
 
+## South+ Grudges (the user's note, 2026-11-27)
+
+- Each Grudge in High King of Grudges' slot should deal with a different thing. Scream Grudge already handles
+  small creatures, especially backliners; the High Kings (their thrones) already deal with enchantments. Despair
+  and Hate are taxes for now (the enemy's next sorcery / creature +4): redesign them later to cover other
+  things. Body Grudge is the 7/9 provoke defender (+1/+1 for the next High King of Grudges).
+- A High King's throne leaves the enemy's podium when he dies (done).
+
 ## Other open questions
 
 - **Dwarvish Refining** (Dwarvish Mining's flip side) does nothing yet: it's to interact with

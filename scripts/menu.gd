@@ -85,6 +85,11 @@ func _ready() -> void:
 		if _mode_buttons[Data.MODE_NEW] != null:
 			_mode_buttons[Data.MODE_NEW].text = "Battlegrounds\nThe Battlegrounds cards."
 		_workshop.visible = false
+	if Data.is_south_plus_only():
+		# The Plus South+ build: that mode only, picked already, no way to change it; no Workshop.
+		GameConfig.play_mode = Data.MODE_SOUTH_PLUS
+		_mode_change.visible = false
+		_workshop.visible = false
 	_show_online(false)
 	_show_mode_pick()
 	if not GameConfig.online_message.is_empty():
@@ -122,7 +127,8 @@ func _build_ui() -> void:
 	grid.add_theme_constant_override("v_separation", 8)
 	_mode_pick.add_child(grid)
 	# Duelyst, its own thing, in the middle.
-	var spots := [-1, Data.MODE_NORTH, -1, Data.MODE_TRADITIONAL, Data.MODE_DUELYST, Data.MODE_NEW, -1, Data.MODE_SOUTH, -1]
+	var spots := [-1, Data.MODE_NORTH, -1, Data.MODE_TRADITIONAL, Data.MODE_DUELYST, Data.MODE_NEW, -1, Data.MODE_SOUTH, -1,
+		-1, Data.MODE_SOUTH_PLUS, -1]  # Plus South+ under Plus South.
 	_mode_buttons.resize(Data.MODES.size())
 	for spot in spots:
 		if spot < 0:
@@ -348,6 +354,8 @@ func _start_local(mode: GameConfig.Mode) -> void:
 
 ## Picks the play mode (or, -1, goes back to the mode screen).
 func _pick_mode(k: int) -> void:
+	if Data.is_south_plus_only():
+		k = Data.MODE_SOUTH_PLUS  # (Its only mode.)
 	if Data.is_final() and k >= 0 and k != Data.MODE_DUELYST:
 		k = Data.MODE_NEW  # The final game: Battlegrounds or Duelyst only.
 	GameConfig.play_mode = k

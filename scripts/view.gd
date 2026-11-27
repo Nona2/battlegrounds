@@ -337,25 +337,33 @@ static func voice_line(wiz: int, line: String) -> AudioStream:
 	if folder.is_empty():
 		return null
 	var key := _voice_key(line)
-	key = VOICE_ALIAS.get(key, key)
+	# The card's own clip first; the alias (an odd file name in one pack) only if it has none.
 	var f: String = Voices.FILES[folder].get(key, "")
+	if f.is_empty():
+		f = Voices.FILES[folder].get(VOICE_ALIAS.get(key, key), "")
 	if f.is_empty():
 		return null
 	return load("res://sounds/%s/%s" % [folder, f])
 
 
+## The voice a caster gets when none was chosen (the user's rule: never default to no voice).
+const DEFAULT_VOICE := "Narrator"
+
+
 ## The sounds/ folder of character wiz's voice: the one chosen when it was built (Spell Books), else
-## the pre-made character's own by name, or "".
+## the pre-made character's own by name, else DEFAULT_VOICE ("" only if "None" was picked).
 static func voice_folder(wiz: int) -> String:
 	var pc := Data.precon(wiz)
 	if pc.is_empty():
+		return ""
+	if str(pc.get("voice", "")) == "None":
 		return ""
 	if Voices.FILES.has(pc.get("voice", "")):
 		return pc["voice"]
 	for k in Voices.FILES:
 		if str(k).to_upper() == str(pc["name"]).to_upper():
 			return k
-	return ""
+	return DEFAULT_VOICE if Voices.FILES.has(DEFAULT_VOICE) else ""
 
 
 ## A card name as a voice line key: lower case, letters and digits only, without a multi-spell
@@ -1018,6 +1026,10 @@ func _draw_creature(c: Dictionary, f: int) -> void:
 	draw_set_transform_matrix(_world_xform())
 	if st == Sim.CR_DEAD or st == Sim.CR_VANISH:
 		return
+	if int(c.get("stagger", 0)) > 0:
+		# Hit by a spell: a flash ring as it reacts.
+		var k: float = c["stagger"] / float(Data.SPELL_STAGGER)
+		draw_arc(pos, 26.0 + 10.0 * (1.0 - k), 0, TAU, 24, Color(1, 1, 0.8, 0.8 * k), 3.0)
 	# Power / toughness (toughness left after damage).
 	var p: int = sim.power(c)
 	var tough: int = sim.toughness(c)
@@ -1031,6 +1043,7 @@ func _draw_creature(c: Dictionary, f: int) -> void:
 	draw_rect(Rect2(by + Vector2(10, -11), Vector2(40, 14)), Color(P_COLORS[c["own"]], 0.8), false, 1.5)
 	draw_string(_font, by, label, HORIZONTAL_ALIGNMENT_CENTER, 60, 11, tc)
 	_draw_role(sim.role_of(c), by + Vector2(58, -4), P_COLORS[c["own"]])
+	_draw_counters(c, by)
 	if c.get("dshield", false):
 		# Divine shield: a shimmering golden bubble until the first hit pops it.
 		var r := 30.0 * scale
@@ -1164,6 +1177,10 @@ func _draw_creature_duelyst(c: Dictionary, f: int, cd: Dictionary, unit: String)
 	draw_set_transform_matrix(_world_xform())
 	if st == Sim.CR_DEAD or st == Sim.CR_VANISH:
 		return
+	if int(c.get("stagger", 0)) > 0:
+		# Hit by a spell: a flash ring as it reacts.
+		var k: float = c["stagger"] / float(Data.SPELL_STAGGER)
+		draw_arc(pos - Vector2(0, 20), 26.0 + 10.0 * (1.0 - k), 0, TAU, 24, Color(1, 1, 0.8, 0.8 * k), 3.0)
 	var p: int = sim.power(c)
 	var tough: int = sim.toughness(c)
 	var hp_left: int = tough - c["dmg"]
@@ -1176,11 +1193,25 @@ func _draw_creature_duelyst(c: Dictionary, f: int, cd: Dictionary, unit: String)
 	draw_rect(Rect2(by + Vector2(10, -11), Vector2(40, 14)), Color(P_COLORS[c["own"]], 0.8), false, 1.5)
 	draw_string(_font, by, label, HORIZONTAL_ALIGNMENT_CENTER, 60, 11, tc)
 	_draw_role(sim.role_of(c), by + Vector2(58, -4), P_COLORS[c["own"]])
+	_draw_counters(c, by)
 	if c.get("dshield", false):
 		var rr := 30.0 * scale
 		draw_circle(pos - Vector2(0, 20), rr, Color(1.0, 0.9, 0.45, 0.10 + 0.04 * sin(f * 0.15)))
 		draw_arc(pos - Vector2(0, 20), rr, f * 0.05, f * 0.05 + TAU, 40, Color(1.0, 0.92, 0.55, 0.75), 2.0)
 	_draw_keywords(c, cd, by + Vector2(16, -24))
+
+
+## Counters on a creature: a small round badge left of its power / toughness ("+3", or "-2" for
+## -1/-1 counters).
+func _draw_counters(c: Dictionary, by: Vector2) -> void:
+	var n: int = c.get("ctr", 0)
+	if n == 0:
+		return
+	var at := by + Vector2(2, -4)
+	var col := Color("3fae4a") if n > 0 else Color("8a3a8a")
+	draw_circle(at, 8.0, col)
+	draw_arc(at, 8.0, 0, TAU, 16, Color(0, 0, 0, 0.7), 1.5)
+	draw_string(_font, at + Vector2(-12, 4), ("+%d" if n > 0 else "%d") % n, HORIZONTAL_ALIGNMENT_CENTER, 24, 10, Color.WHITE)
 
 
 ## Two creatures locked in a fight: a dust cloud swirling between them, a spark at each punch, and
@@ -1581,8 +1612,14 @@ func _draw_hud(s: Dictionary, f: int) -> void:
 				if n < p["mana"][k]:
 					draw_circle(pc, 5.5, mc)
 					draw_arc(pc, 5.5, 0, TAU, 12, Color(0, 0, 0, 0.55), 1.0)
-					if k == drain_k and n == p["mana"][k] - 1 and p.get("block_t", 0) > 0:
-						# Guarding eats into this pip: the dark wedge is how much is already owed.
+					var chg: Array = p.get("charge", [])
+					if not chg.is_empty() and n < int(chg[3]) and k == Sim.line_of(p, Data.CARDS[sim.slot_card(i, int(chg[0]), int(chg[1]))]["c"]):
+						# A charge spell being held: the mana it will take, ringed in bright yellow.
+						draw_arc(pc, 7.5, 0, TAU, 14, Color(1.0, 0.95, 0.35, 0.95), 2.0)
+					if k == drain_k and n == p["mana"][k] - 1 and p.get("block_t", 0) > 0 and p["st"] == Sim.ST_BLOCK:
+						# Guarding eats into this pip: the dark wedge is how much is already owed. Only
+						# while the shield is up (the debt carries over, but a full pip with a wedge
+						# looked like mana that never finished filling).
 						var owed: float = p["block_t"] / float(Data.BLOCK_DRAIN_FRAMES)
 						draw_arc(pc, 2.8, -PI / 2, -PI / 2 + TAU * owed, 10, Color(0, 0, 0, 0.75), 5.5)
 				elif n < p["max_mana"][k]:

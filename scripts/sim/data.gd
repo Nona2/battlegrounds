@@ -171,7 +171,7 @@ static func max_colors(mode: int) -> int:
 	match mode:
 		MODE_TRADITIONAL:
 			return TRAD_COLORS
-		MODE_SOUTH:
+		MODE_SOUTH, MODE_SOUTH_PLUS:
 			return 4
 		MODE_DUELYST:
 			return 1  # One faction.
@@ -629,7 +629,7 @@ const BASE_CARDS := [
 	{"n": "Spreading Seas", "c": BLUE, "cost": 2, "k": ENCHANTMENT, "fx": FX_SEAS, "v": 2, "only": [MODE_SOUTH], "txt": "The enemy's newest mana crystal (not a blue one) turns blue while this is in play: it's gone from its line (and added to their blue line, if they play blue). Costs 2 more for each Spreading Seas you already have up (2, 4, 6)."},
 	{"n": "Primeval Titan", "c": GREEN, "cost": 6, "k": CREATURE, "p": 6, "t": 6, "fly": false, "kw": KW_TRAMPLE, "spd": 8, "size": 2, "fx": FX_TITAN, "v": 2, "types": ["Giant"], "txt": "6/6 trample. When it's summoned and each time it respawns, twice: a large mana crystal of the colour you need next appears just behind it, or, once your mana is maxed out, 3 damage to the farthest enemy (creature or general)."},
 	{"n": "Inferno Titan", "c": RED, "cost": 6, "k": CREATURE, "p": 6, "t": 6, "fly": false, "spd": 8, "size": 2, "fx": FX_INFERNO_TITAN, "v": 3, "only": [MODE_SOUTH], "types": ["Giant"], "txt": "6/6. When it's summoned and each time it respawns: 3 damage split at random among up to 3 enemy targets (creatures and the wizard), and it eats all your red mana for +1/+0 each until it respawns."},
-	{"n": "Slagstorm", "c": RED, "cost": 3, "k": SORCERY, "fx": FX_SLAGSTORM, "v": 3, "only": [MODE_SOUTH], "txt": "If you have any creatures: 3 damage to every creature, both sides. If you have none: 3 damage to each wizard."},
+	{"n": "Slagstorm", "c": RED, "cost": 3, "k": SORCERY, "fx": FX_SLAGSTORM, "v": 3, "only": [MODE_SOUTH], "txt": "If you have any creatures: 3 damage to every creature, both sides. If you have none: 3 damage to each wizard. Plus South+: a charge spell: X instead of 3, from 3 red up as long as you hold the button."},
 	{"n": "Eternal Dragon", "c": WHITE, "cost": 2, "k": SORCERY, "fx": FX_ETERNAL, "v": 3, "summons": "Eternal Dragon", "big": 7, "big_after": 5, "only": [MODE_SOUTH], "txt": "With 7 white (5 once one of yours has died): pays that and a 5/5 flying Eternal Dragon comes into play. With less: pays 2 and 3 small mana crystals appear by you."},
 	{"n": "Eternal Dragon", "c": WHITE, "cost": 7, "k": CREATURE, "p": 5, "t": 5, "fly": true, "spd": 10, "size": 2, "fx": FX_NONE, "v": 0, "eternal": true, "hidden": true, "types": ["Dragon"], "txt": "5/5 flying Dragon."},
 	{"n": "Glare of Subdual", "c": GREEN, "cost": 4, "k": ENCHANTMENT, "fx": FX_GLARE, "v": 300, "pay": [[GREEN, 2], [WHITE, 2]], "only": [MODE_SOUTH], "txt": "Gold: 2 green, 2 white; goes on a green or white podium. Whenever an enemy creature crosses onto your half, it respawns (like Unsummon), and so does your creature closest to it, if you have one. Then it rests for 5 s."},
@@ -659,7 +659,7 @@ const BASE_CARDS := [
 	# The original game's blue pool (costs as listed: 1U is one blue). Spelljack goes off almost at
 	# once ("ct") so it can catch a spell being cast; Counterspell takes the usual 1 s.
 	{"n": "Mage's Guile", "c": BLUE, "cost": 1, "k": SORCERY, "fx": FX_GUILE, "v": 0, "txt": "Your creature closest to you can't be targeted by enemy spells until it respawns (spells that hit several creatures still hit it)."},
-	{"n": "Counterspell", "c": BLUE, "cost": 2, "k": SORCERY, "fx": FX_COUNTER, "v": 0, "txt": "Cancels the spell the enemy wizard is casting right now (their mana is spent)."},
+	{"n": "Counterspell", "c": BLUE, "cost": 2, "k": SORCERY, "fx": FX_COUNTER, "v": 0, "txt": "Cancels the spell the enemy wizard is casting right now (their mana is spent). Plus South+: only a sorcery (not creatures or enchantments)."},
 	{"n": "Deluge", "c": BLUE, "cost": 3, "k": SORCERY, "fx": FX_DELUGE, "v": 300, "txt": "Every creature on the ground, both sides, is frozen for 5 s."},
 	{"n": "Spelljack", "c": BLUE, "cost": 4, "k": SORCERY, "fx": FX_SPELLJACK, "v": 0, "ct": 6, "txt": "Steals the spell the enemy wizard is casting right now: it goes off for you instead."},
 	{"n": "Clone", "c": BLUE, "cost": 5, "k": SORCERY, "fx": FX_CLONE, "v": 0, "txt": "Summons a copy of the creature closest to you (either side; not a legendary one) for you."},
@@ -742,11 +742,11 @@ const BASE_CARDS := [
 	{"n": "Subterranean Scout", "c": RED, "cost": 2, "k": CREATURE, "p": 2, "t": 1, "fly": false, "spd": 10, "size": 0, "fx": FX_SCOUT, "v": 2, "types": ["Goblin"], "txt": "2/1. Goblin. When it's summoned, your closest other creature with 2 or less power becomes unblockable until it respawns."},
 	{"n": "Goblin King", "c": RED, "cost": 3, "k": CREATURE, "p": 2, "t": 2, "fly": false, "spd": 10, "size": 0, "fx": FX_GOBLIN_KING, "v": 0, "types": ["Goblin"], "txt": "2/2. Goblin. Every other Goblin gets +1/+1 while it's alive (Goblin Kings never get it)."},
 	{"n": "Retromancer", "c": RED, "cost": 4, "k": CREATURE, "p": 3, "t": 3, "fly": false, "spd": 10, "size": 1, "fx": FX_RETRO, "v": 3, "types": ["Viashino"], "txt": "3/3. Whenever a sorcery targets it, it deals 3 damage to that sorcery's caster (even you)."},
-	{"n": "Magma Giant", "c": RED, "cost": 5, "k": CREATURE, "p": 5, "t": 5, "fly": false, "spd": 9, "size": 2, "fx": FX_MAGMA, "v": 2, "types": ["Giant"], "txt": "5/5. When it's summoned, 2 damage to every creature (itself too) and both wizards."},
+	{"n": "Magma Giant", "c": RED, "cost": 5, "k": CREATURE, "p": 5, "t": 5, "fly": false, "spd": 9, "size": 2, "fx": FX_MAGMA, "v": 2, "charge_from": 3, "types": ["Giant"], "txt": "5/5. When it's summoned, 2 damage to every creature (itself too) and both wizards. Plus South+: a charge spell from 3 red: it comes in X/X for X red, as high as your red goes (still 2 damage; the enemy wizard can guard it, its caster can't)."},
 	{"n": "Tephraderm", "c": RED, "cost": 7, "k": CREATURE, "p": 4, "t": 5, "fly": false, "spd": 10, "size": 2, "fx": FX_REFLECT, "v": 0, "types": ["Beast"], "txt": "4/5. Whatever damages it takes that much damage back (a creature, or the caster of the spell)."},
 	{"n": "Engulfing Flame", "c": RED, "cost": 1, "k": SORCERY, "fx": FX_FLAME, "v": 1, "aim": T_ENEMY | T_CLOSEST, "txt": "1 damage to the closest enemy, creature or wizard. No projectile: it just hits (a shield can block it)."},
-	{"n": "Scorching Missile", "c": RED, "cost": 4, "k": SORCERY, "fx": FX_MISSILES, "v": 4, "aim": T_ENEMY | T_WIZARD, "txt": "A homing missile of 4 damage at the enemy wizard. Can't be dodged, only blocked (guarding halves it)."},
-	{"n": "Reckless Charge", "c": RED, "cost": 1, "k": SORCERY, "fx": FX_RECKLESS, "v": 3, "txt": "Your creature closest to you gets +3/+0 and haste until it respawns."},
+	{"n": "Scorching Missile", "c": RED, "cost": 4, "k": SORCERY, "fx": FX_MISSILES, "v": 4, "aim": T_ENEMY | T_WIZARD, "txt": "A homing missile of 4 damage at the enemy wizard. Can't be dodged, only blocked (guarding halves it). Plus South+: a charge spell: X damage instead of 4: from 4 red, 2 more for every step you hold the button (always even)."},
+	{"n": "Reckless Charge", "c": RED, "cost": 1, "k": SORCERY, "fx": FX_RECKLESS, "v": 3, "txt": "Your creature closest to you gets +3/+0 and haste and becomes an attacker until it respawns."},
 	# Winds of Fate pool (colourless, costs 1-10; dealt by winds_deal, never in a colour's list):
 	# the user's sorceries, creatures and enchantments.
 	{"n": "Fate Sorcery 1", "c": COLORLESS, "cost": 1, "k": SORCERY, "fx": FX_BOLT, "v": 1, "aim": T_ENEMY | T_CREATURE | T_CLOSEST, "winds": true, "txt": "1 damage to the nearest enemy creature."},
@@ -789,10 +789,14 @@ const BASE_CARDS := [
 	{"n": "Threaten", "c": RED, "cost": 4, "k": SORCERY, "fx": FX_THREATEN, "v": 0, "hidden": true, "txt": "Take the closest enemy creature until it respawns. It gets haste and attacks its owner."},
 	{"n": "Insurrection", "c": RED, "cost": 8, "k": SORCERY, "fx": FX_INSURRECTION, "v": 0, "hidden": true, "txt": "Take every enemy creature until they respawn. They get haste and attack their owner."},
 	{"n": "Threaten / Insurrection", "c": RED, "cost": 4, "k": SORCERY, "fx": FX_NONE, "v": 0, "multi": ["Threaten", "Insurrection"], "txt": "Multi-spell. 4-7 red: Threaten. 8+ red: Insurrection."},
-	{"n": "Inferno", "c": RED, "cost": 6, "k": SORCERY, "fx": FX_INFERNO, "v": 6, "txt": "6 damage to every creature and both wizards, yours too."},
+	{"n": "Inferno", "c": RED, "cost": 6, "k": SORCERY, "fx": FX_INFERNO, "v": 6, "charge_from": 3, "txt": "6 damage to every creature and both wizards, yours too. Plus South+: a charge spell costing 3: X instead of 6, from 3 red up as long as you hold the button."},
 	# Green.
 	{"n": "Llanowar Elves", "c": GREEN, "cost": 1, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 9, "size": 0, "fx": FX_MANA_ELF, "v": 300, "role": BACKLINE, "types": ["Elf"], "hidden": true, "txt": "1/1. Elf. Backliner: every 5 s drops a green mana shard in front of it."},
 	{"n": "Tranquility", "c": GREEN, "cost": 4, "k": SORCERY, "fx": FX_TRANQUILITY, "v": 0, "txt": "Destroy every enchantment in play (not equipment)."},
+	# Plus South+ (the user's, 2026-11-27): Tranquility as a legendary artifact, the Book of Tranquility
+	# (SOUTH_PLUS_SWAP).
+	{"n": "Book of Tranquility", "c": GREEN, "cost": 4, "k": ENCHANTMENT, "fx": FX_ARTIFACT, "v": 0, "dur": 2, "legend_alt": "Tranquility", "artifact": true, "breaks_into": "Tranquility Placeholder", "wear_guard": true, "wear_punch": true, "breaks_book": ["High King of Prosperity", "High King of Combat", "High King of Obsession", "High King of the Pact"], "only": [MODE_SOUTH_PLUS], "txt": "Legendary artifact (once a game), Plus South+ only. Lasts 2 (3 if it was enabled when cast): it loses 1 for each hit you take that gets through your guard, each hit you block, and each punch of yours that lands. While you have it on, its slot casts Tranquility (4: destroy every enchantment in play, not equipment), as often as you like. When it breaks, the four High Kings (of Prosperity, Combat, Obsession and the Pact) join your spell book's enchantment page (4 each, legendary), and its own slot becomes a placeholder."},
+	{"n": "Tranquility Placeholder", "c": GREEN, "cost": 4, "k": SORCERY, "fx": FX_NONE, "v": 0, "hidden": true, "placeholder": true, "txt": "Placeholder: what the Book of Tranquility's slot becomes once it breaks (still to be designed). It can be enabled, but can't be cast yet."},
 	{"n": "Grizzly Bears", "c": GREEN, "cost": 2, "k": CREATURE, "p": 2, "t": 3, "fly": false, "spd": 10, "size": 1, "fx": FX_NONE, "v": 0, "types": ["Beast"], "txt": "2/3. Beast."},
 	{"n": "Wild Growth", "c": GREEN, "cost": 1, "k": ENCHANTMENT, "fx": FX_WILD_GROWTH, "v": 360, "txt": "+1 green mana every 6 s. Overgrown (your green line at its full maximum): it takes all your green mana instead and summons a random Winds of Fate creature that isn't in this duel's Winds, costing that much or less."},
 	{"n": "Craw Wurm", "c": GREEN, "cost": 6, "k": CREATURE, "p": 6, "t": 4, "fly": false, "spd": 7, "size": 2, "fx": FX_NONE, "v": 0, "types": ["Wurm"], "txt": "6/4."},
@@ -842,10 +846,10 @@ const BASE_CARDS := [
 	# Legendaries can be played once a game; "elusive" ones (Ezuri) again after they die.
 	{"n": "Ezuri, Renegade Leader", "c": GREEN, "cost": 8, "k": CREATURE, "p": 2, "t": 2, "fly": false, "spd": 10, "size": 1, "fx": FX_RENEGADE, "v": 3, "unique": true, "elusive": true, "hidden": true, "types": ["Elf"], "txt": "2/2. Legendary Elf. When it's summoned and each time it respawns: your Elves, itself included, get +3/+3 and trample and attack until they respawn. While it's in play, another Elf of yours that dies regenerates for 1 green (not itself)."},
 	{"n": "Defiant Elf / Ezuri, Renegade Leader", "c": GREEN, "cost": 1, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 10, "size": 0, "fx": FX_NONE, "v": 0, "multi": ["Defiant Elf", "Ezuri, Renegade Leader"], "txt": "Multi-spell. 1-7 green: Defiant Elf (1/1 Elf, trample). 8+ green: Ezuri, Renegade Leader (legendary 2/2 that rallies your Elves; only one at a time)."},
-	{"n": "Priestess of Titania", "c": GREEN, "cost": 3, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 9, "size": 0, "fx": FX_ELF_MANA, "v": 300, "role": BACKLINE, "hidden": true, "types": ["Druid"], "txt": "1/1. Backliner (not an Elf): every 5 s drops a mana shard in front of it for each of your Elves in play."},
+	{"n": "Priestess of Titania", "c": GREEN, "cost": 3, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 9, "size": 0, "fx": FX_ELF_MANA, "v": 300, "role": BACKLINE, "hidden": true, "types": ["Elf", "Druid"], "txt": "1/1. Elf Druid. Backliner: every 5 s drops a mana shard in front of it for each of your other Elves in play (not Priestesses)."},
 	# A multi-spell: one card, cast as the biggest of its forms you can afford.
 	{"n": "Llanowar Elves / Priestess of Titania", "c": GREEN, "cost": 1, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 9, "size": 0, "fx": FX_NONE, "v": 0, "multi": ["Llanowar Elves", "Priestess of Titania"], "txt": "Multi-spell. 1-2 green: Llanowar Elves. 3+ green: Priestess of Titania."},
-	{"n": "Elvish Warrior", "c": GREEN, "cost": 2, "k": CREATURE, "p": 2, "t": 3, "fly": false, "spd": 10, "size": 0, "fx": FX_NONE, "v": 0, "types": ["Elf"], "txt": "2/3. Elf."},
+	{"n": "Elvish Warrior", "c": GREEN, "cost": 2, "k": CREATURE, "p": 2, "t": 3, "fly": false, "spd": 10, "size": 0, "fx": FX_NONE, "v": 0, "types": ["Elf", "Warrior"], "txt": "2/3. Elf Warrior."},
 	# Multani's Dwarves: copies of the Elf cards above. "tribe": the creature type a leader rallies
 	# or a Foreman counts (Data.tribe; Elf when not given).
 	{"n": "Exploring Dwarf", "c": GREEN, "cost": 1, "k": CREATURE, "p": 1, "t": 1, "fly": false, "kw": KW_TRAMPLE, "spd": 10, "size": 0, "fx": FX_NONE, "v": 0, "types": ["Dwarf"], "hidden": true, "txt": "1/1. Dwarf. Trample."},
@@ -910,11 +914,39 @@ const BASE_CARDS := [
 	{"n": "Shard of Despair", "c": GREEN, "cost": 5, "k": SORCERY, "fx": FX_DESPAIR, "v": 7, "hidden": true, "avatar_shard": true, "txt": "The enemy wizard loses up to 7 mana (the fullest lines first). An Avatar shard."},
 	{"n": "Shard of Hate", "c": GREEN, "cost": 5, "k": SORCERY, "fx": FX_HATE, "v": 0, "hidden": true, "avatar_shard": true, "txt": "Destroys every enemy enchantment (not their equipment). An Avatar shard."},
 	{"n": "Avatar Reconstituted", "c": GREEN, "cost": 1, "k": CREATURE, "p": 6, "t": 6, "fly": false, "kw": KW_TRAMPLE, "regen": 3, "spd": 10, "size": 2, "fx": FX_RECONSTITUTED, "v": 1, "unique": true, "hidden": true, "types": ["Elf"], "txt": "6/6 legendary Elf Avatar with trample and regenerate 3 (neither can be taken away). +1/+1 for each different Elf card you've summoned this duel (+2/+2 for a King). Summoned and each time it respawns: a 1-damage bolt per point of power at random enemies. When it arrives every enchantment on both sides is destroyed, and none can be cast while it's in play (equipment can). Your other Elves get +1/+1 and you get +1 maximum green mana. If it dies, you lose."},
+	# Plus South+ (the user's, 2026-11-27): the Dwarves' copies of the Elf cards above ("tribe": Dwarf;
+	# SOUTH_PLUS_SWAP puts them in for the Elf ones there).
+	{"n": "High King of Prosperity", "c": GREEN, "cost": 4, "k": CREATURE, "p": 3, "t": 3, "fly": false, "kw": KW_REACH | KW_LIFESTEAL, "spd": 10, "size": 0, "fx": FX_KING_PROSPERITY, "v": 0, "role": DEFENDER, "unique": true, "high_king": true, "no_shards": true, "overflow": [GREEN, WHITE], "hidden": true, "types": ["Dwarf", "High King", "Ghost"], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "3/X legendary Dwarven High King Ghost defender with reach: X is your other Dwarves in play - 3 when he comes into play (at least 3, no cap). Lifelink: the damage he deals heals you; anything past 20 life refills your green mana first, then white. Legendary: once a game (when he dies, he's gone). While he's in play he puts a throne on one of the enemy's podiums and one of yours (a free one, else that side's oldest enchantment is destroyed for it); nothing can go on them while he lives. One of the four High Kings that join your spell book's enchantment page when the Book of Tranquility breaks."},
+	{"n": "High King of Combat", "c": GREEN, "cost": 4, "k": CREATURE, "p": 3, "t": 3, "fly": false, "kw": KW_REACH, "spd": 10, "size": 0, "fx": FX_KING_TRANQ, "v": 0, "role": DEFENDER, "unique": true, "high_king": true, "hidden": true, "types": ["Dwarf", "High King", "Ghost"], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "X/3 legendary Dwarven High King Ghost defender with reach: X is your other Dwarves in play - 3 when he comes into play (at least 3). Sorcery damage to him is 0. Legendary: once a game (when he dies, he's gone). While he's in play he puts a throne on one of the enemy's podiums and one of yours (a free one, else that side's oldest enchantment is destroyed for it); nothing can go on them while he lives. One of the four High Kings that join your spell book's enchantment page when the Book of Tranquility breaks."},
+	{"n": "High King of Obsession", "c": GREEN, "cost": 4, "k": CREATURE, "p": 3, "t": 3, "fly": false, "kw": KW_REACH, "spd": 10, "size": 0, "fx": FX_KING_OBSESSION, "v": 0, "role": DEFENDER, "unique": true, "high_king": true, "hidden": true, "types": ["Dwarf", "High King", "Ghost"], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "X/Y legendary Dwarven High King Ghost defender with reach: X is your highest-power Dwarf's power - 3, Y the same from your highest-toughness Dwarf, when he comes into play (at least 3). While he's in play your other Dwarves get +1/+1 to their base. Legendary: once a game (when he dies, he's gone). While he's in play he puts a throne on one of the enemy's podiums and one of yours (a free one, else that side's oldest enchantment is destroyed for it); nothing can go on them while he lives. One of the four High Kings that join your spell book's enchantment page when the Book of Tranquility breaks."},
+	{"n": "High King of the Pact", "c": GREEN, "cost": 4, "k": CREATURE, "p": 8, "t": 8, "fly": false, "spd": 8, "size": 2, "fx": FX_NONE, "v": 0, "regen": 2, "respawn_ctr": -1, "unique": true, "high_king": true, "tribe": "Ogre", "lord": 1, "lord_tribes": ["Ogre", "Dwarf"], "lord_self": true, "hidden": true, "types": ["Ogre", "High King"], "breaks_into": "High King of Memory", "only": [MODE_SOUTH_PLUS], "txt": "8/8 legendary Ogre High King. While it's in play every Ogre and Dwarf of yours, itself included, gets +1/+1. Regenerate 2 (pay 2 green when it dies to re-form at its portal). Each time it respawns or regenerates it gets a -1/-1 counter, for good. While it's in play it puts a throne on one of the enemy's podiums and one of yours. When it dies for good, its slot becomes High King of Memory. One of the four High Kings that join your enchantment page when the Book of Tranquility breaks."},
+	{"n": "High King of Memory", "c": GREEN, "cost": 12, "k": CREATURE, "p": 6, "t": 6, "fly": false, "kw": KW_REACH, "spd": 8, "size": 2, "fx": FX_NONE, "v": 0, "role": DEFENDER, "unique": true, "elusive": true, "high_king": true, "legend_discount": 2, "memory_rattle": true, "hidden": true, "types": ["Spirit"], "only": [MODE_SOUTH_PLUS], "txt": "6/6 legendary Spirit defender with reach. While it's in play it puts a throne on one of the enemy's podiums and one of yours. Costs 12, 2 less for each different legendary creature of yours that has died this duel (High King of the Pact's death makes it 10; with the three other High Kings dead too, 4). Deathrattle: when it dies, everything starts over from the Book of Tranquility: the Book is whole and castable again, and the High Kings leave your enchantment page until it breaks again."},
+	{"n": "High King of Grudges", "c": GREEN, "cost": 8, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 10, "size": 2, "fx": FX_ELF_AVATAR, "v": 1, "unique": true, "high_king": true, "page": SORCERY, "grudge_cycle": true, "blank": "Grudges Placeholder", "types": ["Dwarf"], "tribe": "Dwarf", "grudge": 2, "hybrid": [GREEN, RED], "only": [MODE_SOUTH_PLUS], "memories": true, "shards": ["Body Grudge", "Scream Grudge", "Despair Grudge", "Hate Grudge"], "txt": "Sits on the sorcery page. Its slot shows one of its four Grudges (Body, Scream, Despair, Hate) at random; each one cast (once each) turns it to another random one, and when the fourth is cast High King of Grudges comes into play on his own (never cast): a 1/1 legendary Dwarf with +1/+1 for each different Dwarf card in your graveyard (died this duel; each Thane, and a High King of Grudges that died before, counts +2/+2) and +1/+1 for each Body Grudge cast before him. While he's in play he puts a throne on one of the enemy's podiums and one of yours. When he arrives he fires a 1-damage bolt per point of power at random enemies. While he's out the slot is blank; when he dies it starts over with the four Grudges in a new random order."},
+	{"n": "Scream Grudge", "c": GREEN, "cost": 5, "k": SORCERY, "fx": FX_SCREAM, "v": 3, "hidden": true, "avatar_shard": true, "grudge_memory": true, "hybrid": [GREEN, RED], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "Costs 5 green or red (any mix). 3 damage to every creature that isn't an Dwarf, both sides (not wizards). A Grudge in High King of Grudges' slot (once each; after all four, the High King comes)."},
+	{"n": "Body Grudge", "c": GREEN, "cost": 5, "k": CREATURE, "p": 7, "t": 9, "fly": false, "kw": KW_REACH | KW_PROVOKE, "spd": 10, "size": 1, "fx": FX_NONE, "v": 0, "role": DEFENDER, "hidden": true, "avatar_shard": true, "grudge_memory": true, "hybrid": [GREEN, RED], "types": ["Avatar"], "tribe": "Dwarf", "grudge_next": 1, "only": [MODE_SOUTH_PLUS], "txt": "Costs 5 green or red (any mix). 7/9 defender with reach and provoke (enemy creatures go for it instead of your wizard). The next High King of Grudges gets +1/+1. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes)."},
+	{"n": "Despair Grudge", "c": GREEN, "cost": 5, "k": SORCERY, "fx": FX_NONE, "v": 0, "next_tax": [SORCERY, 4], "hidden": true, "avatar_shard": true, "grudge_memory": true, "hybrid": [GREEN, RED], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "Costs 5 green or red (any mix). The next sorcery the enemy casts costs 4 more. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes)."},
+	{"n": "Hate Grudge", "c": GREEN, "cost": 5, "k": SORCERY, "fx": FX_NONE, "v": 0, "next_tax": [CREATURE, 4], "hidden": true, "avatar_shard": true, "grudge_memory": true, "hybrid": [GREEN, RED], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "Costs 5 green or red (any mix). The next creature the enemy casts costs 4 more. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes)."},
+	{"n": "Grudges Placeholder", "c": GREEN, "cost": 8, "k": SORCERY, "fx": FX_NONE, "v": 0, "hidden": true, "placeholder": true, "only": [MODE_SOUTH_PLUS], "txt": "Blank: High King of Grudges is out. When he dies the slot starts over with his four Grudges."},
+	# Plus South+ Giants (the user's, 2026-11-27; name to come): cost 12, 1 less for each different
+	# creature type you've cast this duel ("giant", Sim._cost_mod, p["cast_types"]). All 8/8.
+	{"n": "Green Giant", "c": GREEN, "cost": 12, "k": CREATURE, "p": 8, "t": 8, "fly": false, "spd": 8, "size": 2, "fx": FX_NONE, "v": 0, "giant": true, "types": ["Giant"], "only": [MODE_SOUTH_PLUS], "txt": "8/8 Giant. Costs 12, 1 less for each different creature type among the creatures you've cast this duel (Elf, Dwarf, Spider...; every type on a card counts; at least 1). Casting a Giant starts the count again, from its own type (so the next costs 11)."},
+	{"n": "Essence Warden", "c": GREEN, "cost": 2, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 10, "size": 0, "fx": FX_NONE, "v": 0, "role": BACKLINE, "warden_life": 1, "types": ["Elf", "Shaman"], "only": [MODE_SOUTH_PLUS], "txt": "1/1 Elf Shaman. Backliner. While it's in play, whenever another creature comes into play (either side's, tokens too), you gain 1 life."},
+	# Shapeshifter (the user's, 2026-11-27): every creature type at once (Data.has_type), and always a new
+	# one: each cast counts for a Giant, each one in a graveyard for Tarmogoyf.
+	{"n": "Changeling Realm Walker", "c": GREEN, "cost": 3, "k": CREATURE, "p": 2, "t": 3, "fly": false, "spd": 10, "size": 1, "fx": FX_NONE, "v": 0, "types": ["Shapeshifter"], "only": [MODE_SOUTH_PLUS], "txt": "2/3 Shapeshifter: it's every creature type at once (an Elf, a Dwarf, a Goblin...), so everything for a type works for it (and Scream Grudge spares it). It always counts as a type of its own: each one you cast makes Green Giant 1 cheaper, and each one in a graveyard is +1 for Tarmogoyf. It's also every colour when that helps it (Bad Moon, red sources hitting harder) and no colour when that would hurt it (non-black creatures being destroyed, Terror)."},
+	# Plus South+ Thanes (the user's names, 2026-11-27): the Dwarf set's Kings / upgrades renamed, copies.
+	{"n": "Invading Thane", "c": GREEN, "cost": 8, "k": CREATURE, "p": 2, "t": 2, "fly": false, "spd": 10, "size": 1, "fx": FX_RENEGADE, "v": 3, "tribe": "Dwarf", "unique": true, "elusive": true, "hidden": true, "types": ["Dwarf"], "grudge": 2, "only": [MODE_SOUTH_PLUS], "txt": "2/2. Legendary Dwarf. When it's summoned and each time it respawns: your Dwarves, itself included, get +3/+3 and trample and attack until they respawn. While it's in play, another Dwarf of yours that dies regenerates for 1 green (not itself)."},
+	{"n": "Exploring Dwarf / Invading Thane", "c": GREEN, "cost": 1, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 10, "size": 0, "fx": FX_NONE, "v": 0, "multi": ["Exploring Dwarf", "Invading Thane"], "only": [MODE_SOUTH_PLUS], "txt": "Multi-spell. 1-7 green: Exploring Dwarf (1/1 Dwarf, trample). 8+ green: Invading Thane (legendary 2/2 that rallies your Dwarves; only one at a time)."},
+	{"n": "Dwarven Knight", "c": GREEN, "cost": 4, "k": CREATURE, "p": 2, "t": 4, "fly": false, "kw": KW_REACH, "spd": 7, "size": 1, "fx": FX_NONE, "v": 0, "role": DEFENDER, "types": ["Dwarf"], "hidden": true, "only": [MODE_SOUTH_PLUS], "txt": "2/4. Dwarf. Reach: fights flyers. Defender."},
+	{"n": "Thane of Knights", "c": GREEN, "cost": 7, "k": CREATURE, "p": 6, "t": 6, "fly": false, "kw": KW_TRAMPLE | KW_REACH, "spd": 9, "size": 2, "fx": FX_HIVE, "v": 0, "types": ["Dwarf"], "token_card": "Dwarven Cavalry", "hidden": true, "grudge": 2, "only": [MODE_SOUTH_PLUS], "txt": "6/6. Dwarf. Trample, reach. When it damages the enemy wizard, a 1/1 Dwarven Cavalry token appears behind its portal for each point of damage."},
+	{"n": "Dwarven Knight / Thane of Knights", "c": GREEN, "cost": 4, "k": CREATURE, "p": 2, "t": 4, "fly": false, "spd": 7, "size": 1, "fx": FX_NONE, "v": 0, "types": ["Dwarf"], "multi": ["Dwarven Knight", "Thane of Knights"], "only": [MODE_SOUTH_PLUS], "txt": "Multi-spell. 4-6 green: Dwarven Knight (2/4 reach defender). 7+ green: Thane of Knights (6/6 trample; Dwarven Cavalry tokens when it hits the wizard)."},
+	{"n": "Thane of Training", "c": GREEN, "cost": 6, "k": CREATURE, "p": 5, "t": 5, "fly": false, "spd": 10, "size": 1, "fx": FX_NONE, "v": 0, "tribe": "Dwarf", "double_next": 1, "unique": true, "hidden": true, "types": ["Dwarf"], "grudge": 2, "only": [MODE_SOUTH_PLUS], "txt": "5/5. Legendary Dwarf. When he comes into play, the next Dwarf you summon comes in with +3/+3 (three +1/+1 counters, for good)."},
+	{"n": "Dwarvish Warrior / Thane of Training", "c": GREEN, "cost": 2, "k": CREATURE, "p": 2, "t": 3, "fly": false, "spd": 10, "size": 0, "fx": FX_NONE, "v": 0, "types": ["Dwarf"], "multi": ["Dwarvish Warrior", "Thane of Training"], "only": [MODE_SOUTH_PLUS], "txt": "Multi-spell. 2-5 green: Dwarvish Warrior (2/3 Dwarf). 6+ green: Thane of Training (legendary 5/5; the next Dwarf you summon comes in with +3/+3)."},
 	# "x_cost": it takes all the mana of its colour (at least "cost"); X is what was paid (Sim._start_cast).
 	{"n": "Forbidden Focus", "c": GREEN, "cost": 1, "k": SORCERY, "fx": FX_FOCUS, "v": 0, "x_cost": true, "txt": "Uses all your green mana (X): your nearest creature gets +X/+X until it dies. Doesn't stack: it replaces a smaller Focus; a creature whose Focus is as big or bigger is skipped for the next nearest. With nobody left it fizzles."},
 	{"n": "Forced Return", "c": GREEN, "cost": 1, "k": SORCERY, "fx": FX_FORCE_RESPAWN, "v": 0, "aim": T_ENEMY | T_CREATURE | T_CLOSEST, "txt": "The nearest enemy creature vanishes and re-forms at its portal, losing everything it had until it respawns. For each point of its power, the top (most recent) card of your graveyard is removed."},
 	{"n": "Woodland Druid", "c": GREEN, "cost": 1, "k": CREATURE, "p": 1, "t": 2, "fly": false, "spd": 10, "size": 0, "fx": FX_NONE, "v": 0, "types": ["Human"], "dies_on_respawn": true, "txt": "1/2. Human. When it would respawn, it dies instead."},
-	{"n": "Tarmogoyf", "c": GREEN, "cost": 2, "k": CREATURE, "p": 0, "t": 1, "fly": false, "spd": 10, "size": 1, "fx": FX_GOYF, "v": 0, "types": ["Goyf"], "txt": "*/1+*: its power is the number of types among the cards in all graveyards (sorcery, enchantment, and each different creature type: Goblin, Elf, Hawk...; not \"creature\" itself), and its toughness that plus 1. No top."},
+	{"n": "Tarmogoyf", "c": GREEN, "cost": 2, "k": CREATURE, "p": 0, "t": 1, "fly": false, "spd": 10, "size": 1, "fx": FX_GOYF, "v": 0, "types": ["Goyf"], "txt": "*/1+*: its power is the number of types among the cards in all graveyards (sorcery, enchantment, and each different creature type: Goblin, Elf, Hawk...; not \"creature\" itself), and its toughness that plus 1. No top. Plus South+: instead, when it's summoned it gets that many +1/+1 counters (kept for good) from the cards put in the graveyards since your last Tarmogoyf, and the count starts again."},
 	{"n": "Serenity", "c": GREEN, "cost": 2, "k": SORCERY, "fx": FX_SERENITY, "v": 180, "txt": "The enemy's podium enchantments do nothing for 3 s (their equipment still works)."},
 ]
 
@@ -1035,9 +1067,10 @@ const BACKLINE_MARGIN := 40
 const BACKLINE_RANGE := 900
 const HOME_SLACK := 6
 ## Creature against creature is fought in rounds until one dies. A round is a brawl of
-## ROUND_PUNCHES punches lasting ROUND_FRAMES (1.5 s); at the end of it both deal their power at
+## ROUND_PUNCHES punches lasting ROUND_FRAMES (80 frames, ~1.33 s: timed from the original game's video,
+## 2026-11-27); at the end of it both deal their power at
 ## the same moment (first strike resolves first and can win before the other strikes back).
-const ROUND_FRAMES := 90
+const ROUND_FRAMES := 80
 const ROUND_PUNCHES := 3
 ## Defenders and backliners strike enemy creatures this far (px) past touching.
 const GUARD_REACH := 14
@@ -1102,6 +1135,12 @@ static var EGG_ID := -1
 
 static func is_final() -> bool:
 	return OS.has_feature("final") or "--final" in OS.get_cmdline_user_args()
+
+
+## The Plus South+ build (preset "Web South+", feature south_plus; `-- --southplus` in the editor):
+## Battlegrounds Plus South+ only, no other modes, no Card Workshop.
+static func is_south_plus_only() -> bool:
+	return OS.has_feature("south_plus") or "--southplus" in OS.get_cmdline_user_args()
 
 
 ## Duelyst: the simple units of data/duelyst_cards.json (tools/duelyst_cards.py): those whose text
@@ -1352,6 +1391,9 @@ const BLOODBOUND_COOLDOWN := 600
 const NEXT_CAST := 300
 ## Irencrag Feat's lock: 5 s of one more spell, no refill of its line, then that line drops back.
 const FEAT_FRAMES := 300
+## A creature a spell lands on (buff or damage) stands still this long, reacting (the user's, from the
+## original game, 2026-11-27).
+const SPELL_STAGGER := 30
 ## Enabling (the user's draw mechanic, 2026-11-16): a random card of the book is enabled (picking
 ## up a large mana crystal does it, and "enable" effects); the next cast of an enabled creature comes
 ## in with +ENABLE_BONUS/+ENABLE_BONUS. A card can be enabled at most ENABLE_MAX times a duel.
@@ -1623,7 +1665,7 @@ static func winds_deal(deal_seed: int) -> Array:
 
 static func has_type(id: int, type: String) -> bool:
 	var types: Array = CARDS[id].get("types", [])
-	return type in types or "All" in types  # "All": every creature type.
+	return type in types or "All" in types or "Shapeshifter" in types  # Every creature type (Changelings).
 
 
 ## The form a multi-spell comes out as with `mana` of its colour: the most expensive one that's
@@ -1742,8 +1784,12 @@ static func read_precons(path: String, built := false) -> Array:
 		var ids := []
 		for name in e.get("cards", []):
 			# Traditional books name the single cards themselves (hidden elsewhere).
-			var id := card_id_any(str(name)) if mode == MODE_TRADITIONAL else book_card_id(str(name))
-			if id >= 0 and fits_order(id, order) and not id in ids:
+			if mode == MODE_SOUTH_PLUS:
+				name = SOUTH_PLUS_SWAP.get(str(name), name)  # Tranquility -> the Book of Tranquility.
+			var id := card_id_any(str(name)) if mode == MODE_TRADITIONAL or (mode == MODE_SOUTH_PLUS and str(name) in SOUTH_PLUS_SINGLES) else book_card_id(str(name))
+			if mode == MODE_SOUTH_PLUS and id >= 0 and SOUTH_PLUS_SWAP.has(CARDS[id]["n"]):
+				id = book_card_id(SOUTH_PLUS_SWAP[CARDS[id]["n"]])  # (A form's name found its Elf multi-spell.)
+			if id >= 0 and fits_order(id, order) and not id in ids and not (mode == MODE_SOUTH_PLUS and CARDS[id]["n"] in SOUTH_PLUS_OUT):
 				ids.append(id)  # (Both old single forms of a multi-spell give it once.)
 		var season := maxi(SEASONS.find(str(e.get("season", "SPRING")).to_upper()), 0)  # Old "NONE": Spring.
 		var pc := {"name": str(e.get("name", "?")).to_upper(), "head": str(e.get("head", "")), "order": order, "cards": ids, "built": built, "season": season, "voice": str(e.get("voice", "")), "mode": mode}
@@ -1873,15 +1919,77 @@ const MODE_NEW := 3
 ## Duelyst: the six Duelyst factions (their own colours, one per caster; neutral units kept apart),
 ## with the Open Duelyst sprites (data/duelyst_cards.json). Its own thing: no Magic cards.
 const MODE_DUELYST := 4
+## Plus South+ (the user's, 2026-11-27): Plus South's rules and cards, with its own casters (the 0731
+## net decks to start). Under Plus South on the title menu.
+const MODE_SOUTH_PLUS := 5
 ## Saved names; an old "PLUS" reads as South.
-const MODE_KEYS := ["TRADITIONAL", "NORTH", "SOUTH", "NEW", "DUELYST"]
+const MODE_KEYS := ["TRADITIONAL", "NORTH", "SOUTH", "NEW", "DUELYST", "SOUTH_PLUS"]
 const MODES := [
 	["TRADITIONAL BATTLEGROUNDS", "The original game's cards. No Winds of Fate."],
 	["BATTLEGROUNDS PLUS NORTH", "The original game plus Hearthstone cards."],
 	["BATTLEGROUNDS PLUS SOUTH", "The original game, Magic expanded."],
 	["MODERN BATTLEGROUNDS", "New cards and sets, like the Dwarves."],
 	["DUELYST", "The six Duelyst factions."],
+	["BATTLEGROUNDS PLUS SOUTH+", "Plus South's rules, its own decks."],
 ]
+
+
+## Plus South+'s own versions of cards: a book card by the left name plays as the right one there.
+## The Elf cards are the Dwarves there (the user's, 2026-11-27): the Dwarf set's versions of them.
+const SOUTH_PLUS_SWAP := {
+	"Tranquility": "Book of Tranquility",
+	"Tranquility Artifact": "Book of Tranquility",  # (Its first name; decks saved with it.)
+	"Dwarvish Warrior / Thane of Warriors": "Dwarvish Warrior / Thane of Training",  # (Renamed.)
+	"Defiant Elf / Ezuri, Renegade Leader": "Exploring Dwarf / Invading Thane",
+	"Llanowar Elves / Priestess of Titania": "Apprentice Craftsman / Foreman Craftsman",
+	"Gorilla Chieftain / Ancient Silverback": "Cave Ogre Emissary / Ancient Cave Troll",
+}
+
+
+## Plus South+ charge spells (the user's, 2026-11-27): press to start at CHARGE_START mana, hold the
+## button and X goes up 1 every CHARGE_FRAMES while there's mana for it; let go and it casts in
+## CHARGE_CAST frames, paying X, with X as its number (Slagstorm X to every creature...).
+const CHARGE_CARDS := ["Slagstorm", "Scorching Missile", "Inferno", "Magma Giant"]
+const CHARGE_START := 3
+const CHARGE_FRAMES := 30
+const CHARGE_CAST := 30
+
+
+## Scorching Missile charges in twos (the user's: never an odd X): it starts at 4 and goes up 2 a step.
+static func charge_step(id: int) -> int:
+	return 2 if CARDS[id]["n"] == "Scorching Missile" else 1
+
+
+## The X a charge spell starts at: CHARGE_START, rounded up to its step (Scorching Missile 4); a
+## creature (Magma Giant) starts at its own cost.
+static func charge_start(id: int) -> int:
+	if CARDS[id].has("charge_from"):
+		return int(CARDS[id]["charge_from"])  # (Magma Giant, Inferno: from 3.)
+	if CARDS[id]["k"] == CREATURE:
+		return int(CARDS[id]["cost"])
+	var st := charge_step(id)
+	return (CHARGE_START + st - 1) / st * st
+
+
+## True if card id is a charge spell in play mode `mode` (Plus South+ only).
+static func is_charge(id: int, mode: int) -> bool:
+	return mode == MODE_SOUTH_PLUS and id >= 0 and CARDS[id]["n"] in CHARGE_CARDS
+
+
+## The Elves' single cards, offered in Plus South+ next to the Dwarves (the user's, 2026-11-27): no
+## multi-spell upgrades, like Traditional's.
+const SOUTH_PLUS_SINGLES := ["Llanowar Elves", "Priestess of Titania", "Defiant Elf", "Elvish Warrior", "Giant Spider", "Living Hive",
+	"Rushwood Elemental", "Avatar of Might", "Gorilla Chieftain", "Ancient Silverback",
+	"Rolling Boulder Elemental / Element of Honor"]  # (And the Dwarves' Rolling Boulder stays.)
+
+
+## Cards Plus South+ leaves out altogether (the user's, 2026-11-27).
+const SOUTH_PLUS_OUT := ["Lightning Bolt", "Shock", "Elvish Prosperity", "Elvish Tranquility", "Elvish Obsession", "Avatar of Elves"]
+
+
+## The mode whose rules and card pool `mode` plays by (Plus South+ is Plus South's).
+static func rules_mode(mode: int) -> int:
+	return MODE_SOUTH if mode == MODE_SOUTH_PLUS else mode
 
 
 ## The colours a caster can pick in play mode `mode`: Magic's five, or the six Duelyst factions.
@@ -1933,6 +2041,17 @@ const DWARF_CARDS := [
 ## True if card id can go in a book built for play mode `mode`.
 static func in_mode(id: int, mode: int) -> bool:
 	var cd: Dictionary = CARDS[id]
+	if mode == MODE_SOUTH_PLUS and cd["n"] in SOUTH_PLUS_SINGLES:
+		return true  # The Elves' single cards (hidden in Plus South, where they're multi-spell forms).
+	if mode == MODE_SOUTH_PLUS and cd["n"] in SOUTH_PLUS_OUT:
+		return false  # Not in Plus South+ at all.
+	if mode == MODE_SOUTH_PLUS and SOUTH_PLUS_SWAP.has(cd["n"]):
+		return false  # Plus South+ has its own version (the Book of Tranquility, the Dwarves).
+	if mode == MODE_SOUTH_PLUS and cd["n"] in SOUTH_PLUS_SWAP.values():
+		return not cd.get("hidden", false)  # Its versions (Dwarf cards aren't in Plus South).
+	if cd.has("only") and MODE_SOUTH_PLUS in cd["only"]:
+		return mode == MODE_SOUTH_PLUS and not cd.get("hidden", false)
+	mode = rules_mode(mode)
 	if cd.get("token", false) or cd.get("winds", false):
 		return false
 	# Duelyst is its own set: its cards only there, and only its cards there.
@@ -1955,6 +2074,11 @@ static func in_mode(id: int, mode: int) -> bool:
 static func mode_cards_of_color(c: int, mode: int) -> Array:
 	if mode != MODE_TRADITIONAL:
 		var out := cards_of_color(c).filter(func(id): return in_mode(id, mode))
+		if mode == MODE_SOUTH_PLUS:
+			for n in SOUTH_PLUS_SINGLES:
+				var sid := card_id_any(str(n))
+				if sid >= 0 and CARDS[sid]["c"] == c and not sid in out:
+					out.append(sid)  # The Elves' single cards (hidden in the priority lists).
 		# Either-colour cards (Deus of Calamity: red or green) show under their other colour too.
 		for i in CARDS.size():
 			if CARDS[i].has("hybrid") and CARDS[i]["c"] != c and c in CARDS[i]["hybrid"] 					and not CARDS[i].get("hidden", false) and in_mode(i, mode):

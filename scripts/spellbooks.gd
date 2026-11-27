@@ -28,8 +28,9 @@ var _mode := Data.MODE_NEW
 ## Which entries of _casters the list shows (this mode's), in list order.
 var _shown := []
 var _voice: OptionButton
-## Voice choices: none, then every character folder in sounds/ (see Voices).
-var _voice_names := [""]
+## Voice choices: none ("None", only when picked), then every character folder in sounds/ (see Voices).
+## A caster without a voice gets View.DEFAULT_VOICE (the user's rule: never default to none).
+var _voice_names := ["None"]
 var _count: Label
 ## The text of the card last tapped / pointed at (a phone has no hover for the tooltips).
 var _detail: Label
@@ -295,7 +296,10 @@ func _show(e: Dictionary) -> void:
 	for k in _head_buttons.size():
 		_head_buttons[k].button_pressed = k == _head
 	_season.select(maxi(Data.SEASONS.find(str(e.get("season", "SPRING")).to_upper()), 0))
-	_voice.select(maxi(_voice_names.find(str(e.get("voice", ""))), 0))
+	var vn := str(e.get("voice", ""))
+	if vn.is_empty() or not vn in _voice_names:
+		vn = View.DEFAULT_VOICE
+	_voice.select(maxi(_voice_names.find(vn), 0))
 	var order: Array = e.get("colors", [])
 	for k in Data.MAX_COLORS:
 		var ci := Data.mode_colors(_mode).find(Data.COLOR_NAMES.find(str(order[k]).to_upper())) if k < order.size() else -1

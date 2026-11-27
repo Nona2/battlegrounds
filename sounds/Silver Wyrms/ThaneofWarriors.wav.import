@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ca1kqgpln3rqh"
+path="res://.godot/imported/ThaneofWarriors.wav-5cfec19ec7dd2142455dd10c6b6aff82.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/ThaneofWarriors.wav"
+dest_files=["res://.godot/imported/ThaneofWarriors.wav-5cfec19ec7dd2142455dd10c6b6aff82.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

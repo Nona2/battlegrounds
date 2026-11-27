@@ -137,75 +137,6 @@
 	},
 	{
 		"cards": [
-			"Run Wild",
-			"Giant Growth",
-			"Untamed Wilds",
-			"Vicious Hunger",
-			"Soul Feast",
-			"Elvish Warrior",
-			"Carnophage",
-			"Harbinger of Night",
-			"Death's-Head Buzzard",
-			"Krovikan Vampire"
-		],
-		"colors": [
-			"GREEN",
-			"BLACK"
-		],
-		"head": "boarmonkey",
-		"mode": "TRADITIONAL",
-		"name": "GBmtgBT",
-		"season": "SPRING",
-		"voice": "Maraxus"
-	},
-	{
-		"cards": [
-			"Engulfing Flame",
-			"Giant Growth",
-			"Untamed Wilds",
-			"Scorching Missile",
-			"Threaten",
-			"Elvish Warrior",
-			"Goblin Hero",
-			"Goblin Sky Raider",
-			"Gorilla Chieftain",
-			"Fervor"
-		],
-		"colors": [
-			"GREEN",
-			"RED"
-		],
-		"head": "magmanamus",
-		"mode": "TRADITIONAL",
-		"name": "GRmtgT",
-		"season": "SPRING",
-		"voice": "Maraxus"
-	},
-	{
-		"cards": [
-			"Unsummon",
-			"Counterspell",
-			"Vicious Hunger",
-			"Mana Short",
-			"Soul Feast",
-			"Carnophage",
-			"Horned Turtle",
-			"Harbinger of Night",
-			"Krovikan Vampire",
-			"Fighting Drake"
-		],
-		"colors": [
-			"BLACK",
-			"BLUE"
-		],
-		"head": "magmanamus",
-		"mode": "TRADITIONAL",
-		"name": "BU",
-		"season": "SPRING",
-		"voice": "Maraxus"
-	},
-	{
-		"cards": [
 			"Guided Strike",
 			"Warrior's Honor",
 			"Spiritualize",
@@ -439,5 +370,179 @@
 		"season": "SPRING",
 		"sprite": "",
 		"voice": ""
+	},
+	{
+		"cards": [
+			"Engulfing Flame",
+			"Giant Growth",
+			"Untamed Wilds",
+			"Threaten / Insurrection",
+			"Scorching Missile",
+			"Goblin Hero",
+			"Elvish Warrior",
+			"Goblin Sky Raider",
+			"Retromancer",
+			"Deus of Calamity",
+			"Primeval Titan",
+			"Tranquility Artifact"
+		],
+		"colors": [
+			"RED",
+			"GREEN"
+		],
+		"head": "magmanamus",
+		"mode": "SOUTH_PLUS",
+		"name": "0731RG",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": "Dwarves"
+	},
+	{
+		"cards": [
+			"Guided Strike",
+			"Spiritualize",
+			"Warrior's Honor",
+			"Soul Feast",
+			"Suntail Hawk",
+			"Youthful Knight",
+			"Carnophage",
+			"Death's-Head Buzzard",
+			"Blessed Orator",
+			"Krovikan Vampire"
+		],
+		"colors": [
+			"WHITE",
+			"BLACK"
+		],
+		"head": "magmanamus",
+		"mode": "SOUTH_PLUS",
+		"name": "0731WB",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": "The Lab"
+	},
+	{
+		"cards": [
+			"Giant Growth",
+			"Untamed Wilds",
+			"Apprentice Craftsman / Foreman Craftsman",
+			"Defiant Elf",
+			"Tarmogoyf",
+			"Changeling Realm Walker",
+			"Cave Ogre Emissary / Ancient Cave Troll",
+			"Giant Spider",
+			"Rushwood Elemental",
+			"Deity of Scars",
+			"Ancient Silverback",
+			"Green Giant"
+		],
+		"colors": [
+			"GREEN"
+		],
+		"head": "devilsaur",
+		"mode": "SOUTH_PLUS",
+		"name": "0731monoG/TARM",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": "Dwarves"
+	},
+	{
+		"cards": [
+			"Run Wild / Overrun",
+			"Guided Strike",
+			"Warrior's Honor",
+			"Spiritualize",
+			"Giant Growth",
+			"Untamed Wilds",
+			"Suntail Hawk",
+			"Llanowar Elves / Priestess of Titania",
+			"Elvish Warrior",
+			"Warrior Angel"
+		],
+		"colors": [
+			"GREEN",
+			"WHITE"
+		],
+		"head": "flymask",
+		"mode": "SOUTH_PLUS",
+		"name": "0713GW",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": "Narrator"
+	},
+	{
+		"cards": [
+			"Guided Strike",
+			"Reckless Charge",
+			"Engulfing Flame",
+			"Spiritualize",
+			"Giant Growth",
+			"Threaten / Insurrection",
+			"Suntail Hawk",
+			"Llanowar Elves / Priestess of Titania",
+			"Tarmogoyf",
+			"Youthful Knight",
+			"Goblin Hero",
+			"Deus of Calamity"
+		],
+		"colors": [
+			"GREEN",
+			"RED",
+			"WHITE"
+		],
+		"head": "beetlehead",
+		"mode": "SOUTH_PLUS",
+		"name": "0731triple1st",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": "Narrator"
+	},
+	{
+		"cards": [
+			"Giant Growth",
+			"Untamed Wilds",
+			"High King of Grudges",
+			"Apprentice Craftsman / Foreman Craftsman",
+			"Exploring Dwarf / Invading Thane",
+			"Dwarvish Warrior / Thane of Warriors",
+			"Cave Ogre Emissary / Ancient Cave Troll",
+			"Dwarven Knight / Thane of Knights",
+			"Rolling Boulder Elemental / Element of Honor",
+			"Book of Tranquility"
+		],
+		"colors": [
+			"GREEN"
+		],
+		"head": "magmanamus",
+		"mode": "SOUTH_PLUS",
+		"name": "0731dwarves",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": "Narrator"
+	},
+	{
+		"cards": [
+			"Engulfing Flame",
+			"Slagstorm",
+			"Irencrag Feat",
+			"Scorching Missile",
+			"Threaten / Insurrection",
+			"Inferno",
+			"Raging Goblin",
+			"Goblin Hero",
+			"Magma Giant",
+			"Inferno Titan",
+			"Tephraderm",
+			"World Ravager"
+		],
+		"colors": [
+			"RED"
+		],
+		"head": "warhawg",
+		"mode": "SOUTH_PLUS",
+		"name": "monored",
+		"season": "SPRING",
+		"sprite": "",
+		"voice": "Narrator"
 	}
 ]

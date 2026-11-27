@@ -1,7 +1,9 @@
 """Exports the Web build and zips it for itch.io (index.html at the zip root).
 
 Usage, from the project folder:
-    python tools/build_web.py [--final] [path/to/Godot.exe]
+    python tools/build_web.py [--final | --southplus] [path/to/Godot.exe]
+--southplus builds Battlegrounds Plus South+ alone ("Web South+" preset): build/southplus/ and
+build/battlegrounds-southplus.zip.
 --final builds the final game instead (the "Web Final" preset: only the spreadsheet's Final Game
 cards, no modes; it re-reads the spreadsheet's Final Game tab first, without writing the spreadsheet):
 build/final/ and build/battlegrounds-final.zip.
@@ -21,21 +23,24 @@ WEB_DIR = os.path.join(ROOT, "build", "web")
 ZIP_PATH = os.path.join(ROOT, "build", "battlegrounds-web.zip")
 FINAL_DIR = os.path.join(ROOT, "build", "final")
 FINAL_ZIP = os.path.join(ROOT, "build", "battlegrounds-final.zip")
+SOUTH_DIR = os.path.join(ROOT, "build", "southplus")
+SOUTH_ZIP = os.path.join(ROOT, "build", "battlegrounds-southplus.zip")
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--final"]
+    args = [a for a in sys.argv[1:] if a not in ("--final", "--southplus")]
     final = "--final" in sys.argv[1:]
+    south = "--southplus" in sys.argv[1:]  # Battlegrounds Plus South+ only (preset "Web South+").
     godot = args[0] if args else os.environ.get("GODOT", DEFAULT_GODOT)
-    web_dir = FINAL_DIR if final else WEB_DIR
-    zip_path = FINAL_ZIP if final else ZIP_PATH
+    web_dir = FINAL_DIR if final else (SOUTH_DIR if south else WEB_DIR)
+    zip_path = FINAL_ZIP if final else (SOUTH_ZIP if south else ZIP_PATH)
     if final:
         subprocess.run([sys.executable, os.path.join(ROOT, "tools", "export_spells.py"), "--final-json"], check=True)
     os.makedirs(web_dir, exist_ok=True)
     subprocess.run([godot, "--headless", "--path", ROOT, "--import"], check=False,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     result = subprocess.run([godot, "--headless", "--path", ROOT, "--export-release",
-                             "Web Final" if final else "Web", os.path.join(web_dir, "index.html")])
+                             "Web Final" if final else ("Web South+" if south else "Web"), os.path.join(web_dir, "index.html")])
     if result.returncode != 0 or not os.path.exists(os.path.join(web_dir, "index.wasm")):
         sys.exit("Export failed (exit code %d)." % result.returncode)
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:

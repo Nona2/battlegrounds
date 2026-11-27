@@ -1,0 +1,75 @@
+ELF CARDS - what they do in the game right now
+(copied from the card text in scripts/sim/data.gd, 2026-11-27; all green, every mode but Traditional)
+
+How the Kings work: each Elvish enchantment's spell-book slot turns into its King while one of
+those enchantments is on a podium. Casting the King uses that slot until the King dies.
+"X" on a King is worked out once, when he's cast.
+
+
+ELVISH PROSPERITY - 3 green, enchantment
+  - While it's in play you have +1 maximum green mana.
+  - While one is on a podium, this slot casts King of Prosperity (until he dies).
+
+KING OF PROSPERITY - 3 green, creature, 1/X
+  - Legendary Elf. Defender. Reach.
+  - X = your other Elves in play - 3 + your Elvish Prosperities, when he's cast
+    (at least 1, no cap).
+  - Each fight round he deals his damage, he drops mana shards behind him equal to the
+    health he has left.
+
+
+ELVISH TRANQUILITY - 4 green, enchantment
+  - While it's in play it also takes up one of the enemy's podiums (a free one; if none is
+    free, it destroys their oldest enchantment to take it). They can't cast anything onto
+    that podium.
+  - While one is on a podium, this slot casts King of Tranquility (until he dies).
+
+KING OF TRANQUILITY - 4 green, creature, X/1
+  - Legendary Elf. Defender. Reach.
+  - X = your other Elves in play - 3 + your Elvish Tranquilities, when he's cast (at least 1).
+  - Sorcery damage to him is 0.
+
+
+ELVISH OBSESSION - 3 green, enchantment
+  - While it's in play your Elves get +1/+1 to their base power and toughness.
+  - While one is on a podium, this slot casts King of Obsession (until he dies).
+
+KING OF OBSESSION - 3 green, creature, X/Y
+  - Legendary Elf. Defender. Reach.
+  - X = your highest-power Elf's power - 3 + your Elvish Obsessions;
+    Y = the same from your highest-toughness Elf. Worked out when he's cast (at least 1 each).
+  - While he's in play your other Elves get +1/+1 to their base (like one more Elvish
+    Obsession). Obsessions don't pump him.
+
+
+AVATAR OF ELVES - 8 green, creature, 1/1 base
+  - Legendary Elf Avatar.
+  - +1/+1 for each different Elf card in your graveyard (Elves of yours that died this duel),
+    +2/+2 for each different King there.
+  - When she's summoned she fires a 1-damage bolt per point of her power at random enemies.
+  - While she's out, her slot casts Elvish Memory.
+  - When she dies she splits into four shards (below).
+
+ELVISH MEMORY - 8 green, creature, 6/6 (her slot's other card)
+  - Legendary flying Elf. Defender.
+  - Casting it deals a random Avatar shard into its slot (once the Avatar has died; it can be
+    cast while she lives).
+  - When it dies with all four shards cast, the slot is Avatar of Elves again.
+
+THE FOUR AVATAR SHARDS - 5 green each
+  - Shard of the Body (creature): 7/9 defender with reach and provoke (enemy creatures go for
+    it instead of your wizard).
+  - Shard of the Scream (sorcery): 3 damage to every creature that isn't an Elf, both sides
+    (not wizards).
+  - Shard of Despair (sorcery): the enemy wizard loses up to 7 mana (fullest colours first).
+  - Shard of Hate (sorcery): destroys every enemy enchantment (not their equipment).
+
+AVATAR RECONSTITUTED - 1 green, creature, 6/6 base (hidden: comes from the shards)
+  - Legendary Elf Avatar. Trample and regenerate 3 (neither can be taken away).
+  - +1/+1 for each different Elf card you've summoned this duel (+2/+2 for a King).
+  - When it's summoned and each time it respawns: a 1-damage bolt per point of power at random
+    enemies.
+  - When it arrives, every enchantment on both sides is destroyed, and none can be cast while
+    it's in play (equipment still can).
+  - Your other Elves get +1/+1, and you get +1 maximum green mana.
+  - If it dies, you lose.

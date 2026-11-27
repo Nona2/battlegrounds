@@ -182,6 +182,7 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 			theirs += 1
 			their_fly += int(Data.CARDS[c["card"]]["fly"])
 			near_theirs += int(close)
+	var saving := _saving_for(sim, i, me)
 	for cat in [0, 1, 2, Sim.MENU_WINDS]:
 		var count: int = me["winds"].size() if cat == Sim.MENU_WINDS else me["book"][cat].size()
 		for k in count:
@@ -191,12 +192,23 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 			if _stacked_next(sim, me, cd):
 				continue  # A "the next one you cast" boost it already has waiting: don't pile them up.
 			var line := Sim.line_of(me, cd["c"])
-			# A multi-spell is worth the form it would come out as.
-			if line >= 0:
-				cd = Data.CARDS[Data.cast_form(sim.slot_card(i, cat, k), me["mana"][line])]
+			var form_id := sim.slot_card(i, cat, k)
+			# A multi-spell is worth the form it would come out as (-1: none affordable, keep the card).
+			if line >= 0 and Data.cast_form(form_id, me["mana"][line]) >= 0:
+				form_id = Data.cast_form(form_id, me["mana"][line])
+				cd = Data.CARDS[form_id]
 			var score: int = 12 + cd["cost"] * 3
 			if cd.has("up_cost") and line >= 0 and me["mana"][line] >= cd["up_cost"]:
 				score = 12 + cd["up_cost"] * 3  # It would come out empowered.
+			if cd["k"] == Data.CREATURE and cd.has("p"):
+				# Worth what it would come out as (Tarmogoyf's count, a Giant's 8/8), not only its price.
+				var st: Array = sim.summon_stats(i, form_id, true)
+				score = maxi(score, 12 + (int(st[0]) + int(st[1])) * 2)
+				var copies := 0
+				for c in s["cr"]:
+					if c["own"] == i and c["st"] != Sim.CR_DEAD and c["card"] == cd_id(sim, i, cat, k):
+						copies += 1
+				score -= 8 * copies  # Spread out: a third Deity of Scars is worth less than something new.
 			if cd["k"] == Data.CREATURE and _count_mine(s, i) < 2:
 				score += 6  # An empty board wants creatures first.
 			if cd["k"] != Data.CREATURE:
@@ -204,7 +216,9 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 					Data.FX_GAIN_LIFE:
 						score = 24 if me["life"] <= 12 else 0
 					Data.FX_NONE:
-						score = 0  # A placeholder that does nothing (the Winds of Fate pool, for now).
+						# A placeholder that does nothing (the Winds of Fate pool, for now); a Despair / Hate
+						# Grudge (a tax on the enemy's next spell) is worth casting.
+						score = 24 if cd.has("next_tax") else 0
 					Data.FX_SHIELD:
 						score = 40 if me["life"] <= 10 and (theirs > 0 or foe_d < 150) else 0
 					Data.FX_HYMN, Data.FX_MANA_SHORT:
@@ -215,7 +229,9 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 						var theirs_e: int = foe["ench"].filter(func(e): return not Data.is_equipment(e[0])).size()
 						var mine_e: int = me["ench"].filter(func(e): return not Data.is_equipment(e[0])).size()
 						score = 30 if theirs_e > mine_e else 0
-					Data.FX_BOLT, Data.FX_FIREBALL, Data.FX_FLAME, Data.FX_MISSILES:
+					Data.FX_FLAME:
+						score = _burn_score(sim, i, me, cd)
+					Data.FX_BOLT, Data.FX_FIREBALL, Data.FX_MISSILES:
 						score = 18 + cd["v"]
 					Data.FX_PYROCLASM:
 						score = 30 if near_theirs >= 2 and near_theirs > near_mine else 0
@@ -314,12 +330,66 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 				score = 0
 			# Save each colour up (to its maximum, or 5) before spending it, so the big cards get
 			# cast too; only something urgent (score 30+) jumps the queue.
-			if me["mana"][line] < mini(me["max_mana"][line], 5) and score < 30:
+			var pl: int = Sim.pay_line(me, cd) if cd["c"] != Data.COLORLESS else line
+			if pl < 0:
+				pl = line
+			if pl >= 0 and me["mana"][pl] < mini(me["max_mana"][pl], 5) and score < 30:
 				score = 0
+			if not saving.is_empty() and pl == int(saving[0]) and cd_id(sim, i, cat, k) != int(saving[1]) and score < 40:
+				score = 0  # Saving this colour for the Giant, nearly affordable.
 			if score > best_score:
 				best_score = score
 				best = [cat, k]
 	return best
+
+
+## Engulfing Flame and the like (it just hits the closest enemy): worth a lot when that's a creature
+## in our face, more when it kills it or leaves it low enough for a punch or two to finish, so the
+## bot burns down what's on it before punching (the user's ask, 2026-11-27). Scores of 30+ jump the
+## mana-saving queue.
+static func _burn_score(sim: Sim, i: int, me: Dictionary, cd: Dictionary) -> int:
+	var v: int = cd["v"]
+	var tg: Array = sim.targets(i, me["x"], me["y"], cd.get("aim", Data.T_ENEMY | Data.T_CLOSEST))
+	if tg.is_empty():
+		return 0
+	var t: int = tg[0]
+	if t == Sim.TARGET_ENEMY_WIZARD:
+		return 60 if sim.s["players"][1 - i]["life"] <= v else 18 + v
+	if t < 0:
+		return 0
+	var c := sim.find_creature(t)
+	if c.is_empty():
+		return 0
+	var left: int = sim.toughness(c) - int(c["dmg"])
+	var d := FMath.isqrt(FMath.dist2(me["x"] / Sim.ONE, me["y"] / Sim.ONE, c["x"] / Sim.ONE, c["y"] / Sim.ONE))
+	if left <= v:
+		return 40  # It dies.
+	if d < 240:
+		if left - v <= 2 * sim.punch_damage(i):
+			return 36  # Then a punch or two finishes it.
+		return 31  # In our face: wear it down.
+	return 18 + v
+
+
+## The card in book slot (cat, k) of player i (as cast).
+static func cd_id(sim: Sim, i: int, cat: int, k: int) -> int:
+	return sim.slot_card(i, cat, k)
+
+
+## [line, card] a Giant in player i's book is worth saving that line for: its price now fits the line's
+## maximum but not the mana there yet. [] if none.
+static func _saving_for(sim: Sim, i: int, me: Dictionary) -> Array:
+	for k in me["book"][Data.CREATURE].size():
+		var id := sim.slot_card(i, Data.CREATURE, k)
+		if id < 0 or not Data.CARDS[id].get("giant", false):
+			continue
+		var line := Sim.pay_line(me, Data.CARDS[id])
+		if line < 0:
+			continue
+		var price: int = int(Data.CARDS[id]["cost"]) + sim._cost_mod(i, id)
+		if price <= int(me["max_mana"][line]) and me["mana"][line] < price and sim.creatures_toward_cap(i) < Sim.MAX_CREATURES:
+			return [line, id]
+	return []
 
 
 ## A Workshop sorcery's worth now, by its effect.

@@ -1,0 +1,2479 @@
+[
+	{
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Savannah Lions",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/1. Quick.",
+		"tough": 1,
+		"types": "Cat"
+	},
+	{
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Disenchant",
+		"source": "In spell books",
+		"text": "Destroy the enemy's newest enchantment.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "White Knight",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. First strike, divine shield.",
+		"tough": 2,
+		"types": "Knight"
+	},
+	{
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Crusade",
+		"source": "In spell books",
+		"text": "Your creatures get +1/+1.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Serra Angel",
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/4. Flying.",
+		"tough": 4,
+		"types": "Angel"
+	},
+	{
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Swords to Plowshares",
+		"source": "In spell books",
+		"text": "Exile nearest enemy creature. Its owner gains life = power.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Wall of Swords",
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/5. Flying. Defender.",
+		"tough": 5,
+		"types": "Wall"
+	},
+	{
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Healing Salve",
+		"source": "In spell books",
+		"text": "Gain 3 life.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Aura of Light",
+		"source": "In spell books",
+		"text": "Gain 4 aura (extra life above 20 that takes damage first and slowly fades; guarding stops it fading).",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Mesa Pegasus",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Flying.",
+		"tough": 1,
+		"types": "Pegasus"
+	},
+	{
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Circle of Protection",
+		"source": "In spell books",
+		"text": "Creatures deal 1 less damage to you.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Ivory Tower",
+		"source": "In spell books",
+		"text": "Gain 1 life every 8 s.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Guided Strike",
+		"source": "In spell books",
+		"text": "Your creature closest to you gets +1/+0 and first strike until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Spiritualize",
+		"source": "In spell books",
+		"text": "Your creature closest to you gains you life equal to the damage it deals (lifesteal) until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Warrior's Honor",
+		"source": "In spell books",
+		"text": "Each of your creatures gets +1/+1 until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Demystify",
+		"source": "In spell books",
+		"text": "Destroy the enemy's last-cast enchantment.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 9,
+		"kind": "Sorcery",
+		"name": "Blessed Wind",
+		"source": "In spell books",
+		"text": "Your life becomes 20 (up or down).",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 5,
+		"kind": "Sorcery",
+		"name": "Wrath of God",
+		"source": "In spell books",
+		"text": "Destroy every creature, both sides (no regenerating).",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Suntail Hawk",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Flying.",
+		"tough": 1,
+		"types": "Bird"
+	},
+	{
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Youthful Knight",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/1. First strike.",
+		"tough": 1,
+		"types": "Knight"
+	},
+	{
+		"color": "WHITE",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Thunder Spirit",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. Flying, first strike.",
+		"tough": 2,
+		"types": "Spirit"
+	},
+	{
+		"color": "WHITE",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Blessed Orator",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/4 defender. Your other creatures get +0/+1 while it lives.",
+		"tough": 4,
+		"types": "Cleric"
+	},
+	{
+		"color": "WHITE",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Venerable Monk",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. When it's summoned you gain 2 life.",
+		"tough": 2,
+		"types": "Monk"
+	},
+	{
+		"color": "WHITE",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Warrior Angel",
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/4. Flying. You gain life equal to the damage it deals.",
+		"tough": 4,
+		"types": "Angel"
+	},
+	{
+		"color": "WHITE",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Angel of Retribution",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/5. Flying, first strike.",
+		"tough": 5,
+		"types": "Angel"
+	},
+	{
+		"color": "WHITE",
+		"cost": 9,
+		"kind": "Creature",
+		"name": "Serra Avatar",
+		"power": 0,
+		"source": "In spell books",
+		"text": "*/*: its power and toughness are always your life plus aura (it shrinks as you take damage).",
+		"tough": 0,
+		"types": "Avatar"
+	},
+	{
+		"color": "WHITE",
+		"cost": 4,
+		"kind": "Enchantment",
+		"name": "Test of Endurance",
+		"source": "In spell books",
+		"text": "While it's in play, a wizard with 50 or more life (life plus aura) wins.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 5,
+		"kind": "Enchantment",
+		"name": "Divine Presence",
+		"source": "In spell books",
+		"text": "While it's in play, any damage of 4 or more (to anything, either side) is cut to 3.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Eternal Dragon",
+		"source": "In spell books",
+		"text": "With 7 white (5 once one of yours has died): pays that and a 5/5 flying Eternal Dragon comes into play. With less: pays 2 and 3 small mana crystals appear by you.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Holy Day",
+		"source": "In spell books",
+		"text": "Take no damage for 4 s.",
+		"types": ""
+	},
+	{
+		"color": "WHITE",
+		"cost": 5,
+		"hybrid": [
+			"WHITE",
+			"BLACK"
+		],
+		"kind": "Creature",
+		"name": "Divinity of Pride",
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/4 flying, lifelink. Costs 5 white or black (any mix). While you have 15 or more life it gets +4/+4 (an 8/8).",
+		"tough": 4,
+		"types": "Avatar"
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"hybrid": [
+			"GREEN",
+			"WHITE"
+		],
+		"kind": "Creature",
+		"name": "Oversoul of Dusk",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/5. Costs 5 green or white (any mix). Protection from blue, black and red: spells and enchantments of those colours can't target, damage, destroy or shrink it.",
+		"tough": 5,
+		"types": "Spirit"
+	},
+	{
+		"color": "RED",
+		"cost": 5,
+		"hybrid": [
+			"RED",
+			"WHITE"
+		],
+		"kind": "Creature",
+		"name": "Nobilis of War",
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/4 flying. Costs 5 red or white (any mix). While it lives, your creatures on the enemy's half get +2/+0 (itself too).",
+		"tough": 4,
+		"types": "Avatar"
+	},
+	{
+		"color": "BLUE",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Sower of Temptation",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2 flying backliner. When it's summoned you take the closest enemy creature for as long as the Sower is in play (like Threaten, but it lasts).",
+		"tough": 2,
+		"types": "Faerie"
+	},
+	{
+		"color": "BLUE",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Spreading Seas",
+		"source": "In spell books",
+		"text": "The enemy's newest mana crystal (not a blue one) turns blue while this is in play: it's gone from its line (and added to their blue line, if they play blue). Costs 2 more for each Spreading Seas you already have up (2, 4, 6).",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 9,
+		"kind": "Sorcery",
+		"name": "Esper Charm",
+		"pay": [
+			[
+				"WHITE",
+				3
+			],
+			[
+				"BLUE",
+				3
+			],
+			[
+				"BLACK",
+				3
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 3 white, 3 blue, 3 black. All three: you gain 5 life; destroy the enemy's newest enchantment (like Disenchant); and every gold (multicoloured) creature and enchantment in your graveyard comes back into play.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Prodigal Sorcerer",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Backliner: pings 1 damage across the court.",
+		"tough": 1,
+		"types": "Wizard"
+	},
+	{
+		"color": "BLUE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Unsummon",
+		"source": "In spell books",
+		"text": "The nearest enemy creature respawns now (it vanishes and re-forms at its portal, losing its until-it-respawns buffs).",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Phantom Warrior",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. Unblockable: hunts the wizard.",
+		"tough": 2,
+		"types": "Illusion"
+	},
+	{
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Enchantment",
+		"name": "Levitation",
+		"source": "In spell books",
+		"text": "Your creatures fly.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Air Elemental",
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/4. Flying.",
+		"tough": 4,
+		"types": "Elemental"
+	},
+	{
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Frost Breath",
+		"source": "In spell books",
+		"text": "Freeze the enemy wizard 2 s and two creatures 4 s.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Wall of Air",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/5. Flying. Defender.",
+		"tough": 5,
+		"types": "Wall"
+	},
+	{
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Psionic Blast",
+		"source": "In spell books",
+		"text": "4 damage to the enemy wizard.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Wind Drake",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. Flying.",
+		"tough": 2,
+		"types": "Drake"
+	},
+	{
+		"color": "BLUE",
+		"cost": 5,
+		"kind": "Enchantment",
+		"name": "Control Magic",
+		"source": "In spell books",
+		"text": "Take the nearest enemy creature (back if dispelled).",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 5,
+		"kind": "Sorcery",
+		"name": "Mana Short",
+		"source": "In spell books",
+		"text": "Empty all the enemy wizard's mana.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Mage's Guile",
+		"source": "In spell books",
+		"text": "Your creature closest to you can't be targeted by enemy spells until it respawns (spells that hit several creatures still hit it).",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Counterspell",
+		"source": "In spell books",
+		"text": "Cancels the spell the enemy wizard is casting right now (their mana is spent). Plus South+: only a sorcery (not creatures or enchantments).",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Deluge",
+		"source": "In spell books",
+		"text": "Every creature on the ground, both sides, is frozen for 5 s.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Spelljack",
+		"source": "In spell books",
+		"text": "Steals the spell the enemy wizard is casting right now: it goes off for you instead.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 5,
+		"kind": "Sorcery",
+		"name": "Clone",
+		"source": "In spell books",
+		"text": "Summons a copy of the creature closest to you (either side; not a legendary one) for you.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Horned Turtle",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/4 defender.",
+		"tough": 4,
+		"types": "Turtle"
+	},
+	{
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Winged Drake",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. Flying.",
+		"tough": 2,
+		"types": "Drake"
+	},
+	{
+		"color": "BLUE",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Fighting Drake",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/4. Flying.",
+		"tough": 4,
+		"types": "Drake"
+	},
+	{
+		"color": "BLUE",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Mahamoti Djinn",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/6. Flying.",
+		"tough": 6,
+		"types": "Djinn"
+	},
+	{
+		"color": "BLUE",
+		"cost": 9,
+		"kind": "Creature",
+		"name": "Tidal Kraken",
+		"power": 6,
+		"source": "In spell books",
+		"text": "6/6. Unblockable: no creature can fight it; it goes straight for the enemy wizard.",
+		"tough": 6,
+		"types": "Kraken"
+	},
+	{
+		"color": "BLUE",
+		"cost": 12,
+		"kind": "Sorcery",
+		"name": "Time Stretch",
+		"source": "In spell books",
+		"text": "The enemy wizard is stopped in time for 10 s: they can't move or act, their mana doesn't refill and the spell they're casting waits (it carries on after).",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 4,
+		"kind": "Enchantment",
+		"name": "Pendrell Mists",
+		"source": "In spell books",
+		"text": "Every creature, both sides, takes 1 mana from its controller each time it respawns; with none to take, it's destroyed.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 5,
+		"kind": "Enchantment",
+		"name": "Cowardice",
+		"source": "In spell books",
+		"text": "Any creature a spell targets (either side's) respawns instead, and the spell does nothing to it.",
+		"types": ""
+	},
+	{
+		"color": "BLUE",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Feedback",
+		"source": "In spell books",
+		"text": "Enemy loses 1 life whenever they cast.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Thoughtseize",
+		"source": "In spell books",
+		"text": "Goes on a podium and locks the card the enemy last cast (only that version of a two-way card): they can't cast it while this is in play. You lose 2 life.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 5,
+		"kind": "Enchantment",
+		"name": "Ink Shield",
+		"pay": [
+			[
+				"BLACK",
+				3
+			],
+			[
+				"WHITE",
+				2
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 3 black, 2 white; goes on a black or white podium. The next time you take damage with no shield and no guard up, all of it is prevented and this goes to the graveyard: a 2/1 flying Inkling token appears by you for each 1 damage prevented.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 6,
+		"kind": "Sorcery",
+		"name": "Vraska's Stoneglare",
+		"pay": [
+			[
+				"BLACK",
+				3
+			],
+			[
+				"GREEN",
+				3
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 3 black, 3 green. Destroy the nearest enemy creature (it can't regenerate). You gain life equal to its toughness, and its mana shards drop behind you.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Trestle Troll",
+		"pay": [
+			[
+				"BLACK",
+				2
+			],
+			[
+				"GREEN",
+				1
+			]
+		],
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/4. Troll. Gold: 2 black, 1 green. Defender, reach. Regenerate: 2 green and 1 black.",
+		"tough": 4,
+		"types": "Troll"
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Golgari Charm: Withering",
+		"pay": [
+			[
+				"BLACK",
+				1
+			],
+			[
+				"GREEN",
+				1
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 1 black, 1 green. Every creature (both sides) gets -1/-1 until it respawns. Any left with no toughness dies.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Golgari Charm: Consumption",
+		"pay": [
+			[
+				"BLACK",
+				1
+			],
+			[
+				"GREEN",
+				1
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 1 black, 1 green. Destroy the enemy's oldest enchantment on a podium (not equipment).",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Golgari Charm: Consumption 2",
+		"pay": [
+			[
+				"BLACK",
+				2
+			],
+			[
+				"GREEN",
+				2
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 2 black, 2 green. Destroy the enemy's oldest enchantment on a podium (not equipment).",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Drudge Skeletons",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Comes back once.",
+		"tough": 1,
+		"types": "Skeleton"
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Hymn to Tourach",
+		"source": "In spell books",
+		"text": "Enemy wizard loses 2 mana.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Hypnotic Specter",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. Flying. Hits drain 1 mana.",
+		"tough": 2,
+		"types": "Specter"
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Bad Moon",
+		"source": "In spell books",
+		"text": "Your black creatures get +1/+1.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Sengir Vampire",
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/4. Vampire. Flying. Each enemy creature it destroys in combat gives it +1/+1 for good.",
+		"tough": 4,
+		"types": "Vampire"
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Terror",
+		"source": "In spell books",
+		"text": "Destroy nearest non-black enemy creature.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Wall of Bone",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/4. Defender. Comes back once.",
+		"tough": 4,
+		"types": "Wall"
+	},
+	{
+		"color": "BLACK",
+		"cost": 7,
+		"kind": "Sorcery",
+		"name": "Soul Feast",
+		"source": "In spell books",
+		"text": "Drain 4 from the enemy wizard: they lose 4 (no block, armor or shield stops it), you gain 4.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Black Knight",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. First strike, lifesteal.",
+		"tough": 2,
+		"types": "Knight"
+	},
+	{
+		"color": "BLACK",
+		"cost": 4,
+		"kind": "Enchantment",
+		"name": "Pestilence",
+		"source": "In spell books",
+		"text": "Every 2 s: 1 damage to every creature and wizard. Ends when no creatures are left.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Unholy Strength",
+		"source": "In spell books",
+		"text": "Your creatures get +2/+0.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Drain Life",
+		"source": "In spell books",
+		"text": "Enemy wizard loses 2 life. You gain 2.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Vicious Hunger",
+		"source": "In spell books",
+		"text": "Drain 2 from the closest enemy creature: it takes 2, you gain what it took.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 5,
+		"kind": "Sorcery",
+		"name": "Dark Banishing",
+		"source": "In spell books",
+		"text": "Destroy the closest non-black enemy creature (it can't regenerate).",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 7,
+		"kind": "Sorcery",
+		"name": "Plague Winds",
+		"source": "In spell books",
+		"text": "Destroy every creature, both sides (no regenerating).",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Carnophage",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. Each time it respawns, you lose 1 life (nothing stops it; not when first summoned).",
+		"tough": 2,
+		"types": "Zombie"
+	},
+	{
+		"color": "BLACK",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Harbinger of Night",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/3. Backliner. While it's in play, every 3 s every creature (itself too) gets a permanent -1/-1.",
+		"tough": 3,
+		"types": "Spirit"
+	},
+	{
+		"color": "BLACK",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Death's-Head Buzzard",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/1. Bird. Flying. Deathrattle: when it dies, every creature gets -1/-1 until it respawns.",
+		"tough": 1,
+		"types": "Bird"
+	},
+	{
+		"color": "BLACK",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Krovikan Vampire",
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/3. Vampire. A creature it kills dies as usual; the next time the vampire respawns, that creature is cast for free for you at its own portal (where its owner summoned it). It stays yours while the vampire lives: when the vampire dies, so does it.",
+		"tough": 3,
+		"types": "Vampire"
+	},
+	{
+		"color": "BLACK",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Juzam Djinn",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/5. Djinn. Each time it respawns, you lose 1 life (nothing stops it; not when first summoned).",
+		"tough": 5,
+		"types": "Djinn"
+	},
+	{
+		"color": "BLACK",
+		"cost": 7,
+		"kind": "Creature",
+		"name": "Havoc Demon",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/5. Demon. Flying. Deathrattle: when it dies, every creature gets -5/-5 until it respawns.",
+		"tough": 5,
+		"types": "Demon"
+	},
+	{
+		"color": "BLACK",
+		"cost": 8,
+		"kind": "Creature",
+		"name": "Reaver Demon",
+		"power": 6,
+		"source": "In spell books",
+		"text": "6/6. Demon. Flying. When it's summoned (not on respawn), every non-black creature is destroyed.",
+		"tough": 6,
+		"types": "Demon"
+	},
+	{
+		"color": "BLACK",
+		"cost": 4,
+		"kind": "Enchantment",
+		"name": "Liability",
+		"source": "In spell books",
+		"text": "Whenever a creature dies, its owner loses 1 life (both sides; nothing stops it).",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 5,
+		"kind": "Enchantment",
+		"name": "No Mercy",
+		"source": "In spell books",
+		"text": "Any creature that damages you is destroyed (not if you shielded the hit).",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 6,
+		"kind": "Sorcery",
+		"name": "Hellfire",
+		"source": "In spell books",
+		"text": "Destroy every non-black creature (both sides, no regenerating). You lose 3 life, +1 for each one destroyed.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Infest",
+		"source": "In spell books",
+		"text": "Every creature (both sides) gets -2/-2 until it respawns. Any left with no toughness dies.",
+		"types": ""
+	},
+	{
+		"color": "BLACK",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Death's Shadow",
+		"power": 13,
+		"source": "In spell books",
+		"text": "13/13, minus your life total from both (-X/-X, X = your life, always up to date). With 13 or more life it dies at once.",
+		"tough": 13,
+		"types": "Avatar"
+	},
+	{
+		"color": "BLACK",
+		"cost": 5,
+		"hybrid": [
+			"GREEN",
+			"BLACK"
+		],
+		"kind": "Creature",
+		"name": "Deity of Scars",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/5 trample. Costs 5 green or black (paid from whichever you have more of). Regenerate: 1 green or black, 1 more each time it regenerates (1, 2, 3...), and every regenerate gives it +1/+1 for good.",
+		"tough": 5,
+		"types": "Avatar"
+	},
+	{
+		"color": "BLACK",
+		"cost": 5,
+		"hybrid": [
+			"BLACK",
+			"RED"
+		],
+		"kind": "Creature",
+		"name": "Demigod of Revenge",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/4 flying, haste. Costs 5 black or red (paid from whichever you have more of). When you cast it, a Demigod of Revenge in your graveyard comes back into play with it. One that came back that way goes to your Remembrance pile if it dies again.",
+		"tough": 4,
+		"types": "Avatar"
+	},
+	{
+		"color": "RED",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Lightning Helix",
+		"pay": [
+			[
+				"RED",
+				1
+			],
+			[
+				"WHITE",
+				1
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 1 red, 1 white. 1 damage to the closest enemy, creature or wizard (like Engulfing Flame), and you gain 1 life.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 8,
+		"kind": "Creature",
+		"name": "Bogardan Hellkite",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/5 flying Dragon. Casts in 0.5 s. When it comes into play (cast or Dragonstorm), 5 damage split at random among enemy creatures and the enemy wizard (all to the wizard if they have no creatures).",
+		"tough": 5,
+		"types": "Dragon"
+	},
+	{
+		"color": "RED",
+		"cost": 9,
+		"kind": "Sorcery",
+		"name": "Dragonstorm",
+		"source": "In spell books",
+		"text": "The most expensive Dragon in your spell book comes into play. Storm: it happens once more for each spell (creature, sorcery or enchantment) you cast in the 5 s before it (up to 3 more).",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Bloodbraid Elf",
+		"pay": [
+			[
+				"RED",
+				2
+			],
+			[
+				"GREEN",
+				2
+			]
+		],
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/2 haste. Gold: 2 red, 2 green. Cascade: when it's summoned, a random card from your spell book costing less than 4 is cast with it for free.",
+		"tough": 2,
+		"types": "Elf"
+	},
+	{
+		"color": "RED",
+		"cost": 5,
+		"kind": "Sorcery",
+		"name": "Bituminous Blast",
+		"pay": [
+			[
+				"RED",
+				3
+			],
+			[
+				"BLACK",
+				2
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 3 red, 2 black. 4 damage to the farthest enemy creature (it just hits, like Engulfing Flame). Cascade: a random card from your spell book costing less than 5 is cast with it for free.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Inferno Titan",
+		"power": 6,
+		"source": "In spell books",
+		"text": "6/6. When it's summoned and each time it respawns: 3 damage split at random among up to 3 enemy targets (creatures and the wizard), and it eats all your red mana for +1/+0 each until it respawns.",
+		"tough": 6,
+		"types": "Giant"
+	},
+	{
+		"color": "RED",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Slagstorm",
+		"source": "In spell books",
+		"text": "If you have any creatures: 3 damage to every creature, both sides. If you have none: 3 damage to each wizard. Plus South+: a charge spell: X instead of 3, from 3 red up as long as you hold the button.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 9,
+		"kind": "Sorcery",
+		"name": "Jund Charm",
+		"pay": [
+			[
+				"BLACK",
+				3
+			],
+			[
+				"RED",
+				3
+			],
+			[
+				"GREEN",
+				3
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 3 black, 3 red, 3 green. In order: a random creature from your spell book comes into play with +5/+5 for good; 3 damage to the closest enemy; the enemy's most expensive creature or enchantment is destroyed; 2 damage to every creature; and the enemy's graveyard is removed (to their Remembrance pile).",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Raging Goblin",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Goblin. Haste.",
+		"tough": 1,
+		"types": "Goblin"
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Irencrag Feat",
+		"source": "In spell books",
+		"text": "Your red mana goes up by 7 (no higher than your red maximum). For the next 5 s: you can cast only one more spell (any colour), your red mana doesn't refill and you can't pick up red crystals or shards (your other colours carry on as usual). After the 5 s, your red mana drops back to what you had when the Feat went off (if you have more).",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Hill Giant",
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/3.",
+		"tough": 3,
+		"types": "Giant"
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Enchantment",
+		"name": "Fervor",
+		"source": "In spell books",
+		"text": "Your creatures have haste.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 5,
+		"hybrid": [
+			"RED",
+			"GREEN"
+		],
+		"kind": "Creature",
+		"name": "Deus of Calamity",
+		"power": 6,
+		"source": "In spell books",
+		"text": "6/6 trample. Costs 5 red or green (paid from whichever you have more of). Each time it damages the enemy wizard, one of their mana crystals is destroyed.",
+		"tough": 6,
+		"types": "Avatar"
+	},
+	{
+		"color": "RED",
+		"cost": 2,
+		"hybrid": [
+			"RED",
+			"GREEN"
+		],
+		"kind": "Sorcery",
+		"name": "Thrash / Threat",
+		"source": "In spell books",
+		"text": "Two-way. With 2 red and 2 green to spend: Threat (a 4/4 trample Beast token). Otherwise, for 2 red or green: Thrash (your nearest creature deals its power to the enemy's farthest target).",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 2,
+		"hybrid": [
+			"RED",
+			"GREEN"
+		],
+		"kind": "Sorcery",
+		"name": "Thrash",
+		"source": "Form of Thrash / Threat",
+		"text": "2 red or green. Your creature closest to you deals damage equal to its power to the enemy's farthest target (a creature, or the wizard if they're farthest). You need a creature in play.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Threat",
+		"pay": [
+			[
+				"RED",
+				2
+			],
+			[
+				"GREEN",
+				2
+			]
+		],
+		"source": "Form of Thrash / Threat",
+		"text": "Gold: 2 red, 2 green. A 4/4 Beast token with trample comes into play (a token: it never goes to the graveyard).",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 8,
+		"kind": "Creature",
+		"name": "World Ravager",
+		"power": 10,
+		"source": "In spell books",
+		"text": "10/10 trample. Once one of yours has died this duel, it costs only 5.",
+		"tough": 10,
+		"types": "Ravager"
+	},
+	{
+		"color": "RED",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Shivan Dragon",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/5. Dragon. Flying.",
+		"tough": 5,
+		"types": "Dragon"
+	},
+	{
+		"color": "RED",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Pyroclasm",
+		"source": "In spell books",
+		"text": "2 damage to every creature near you.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Goblin Balloon Brigade",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Flying.",
+		"tough": 1,
+		"types": "Goblin"
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Fireball",
+		"source": "In spell books",
+		"text": "5 damage to the farthest enemy creature (else the wizard), 2 to all nearby.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Wall of Fire",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/4. Defender.",
+		"tough": 4,
+		"types": "Wall"
+	},
+	{
+		"color": "RED",
+		"cost": 5,
+		"kind": "Enchantment",
+		"name": "Gratuitous Violence",
+		"source": "In spell books",
+		"text": "Your creatures deal double damage (fights, hits, shots, Tephraderm's reflection).",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Manabarbs",
+		"source": "In spell books",
+		"text": "Enemy loses 1 life whenever they cast.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Goblin Hero",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. Goblin.",
+		"tough": 2,
+		"types": "Goblin"
+	},
+	{
+		"color": "RED",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Goblin Sky Raider",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/2. Goblin. Flying.",
+		"tough": 2,
+		"types": "Goblin"
+	},
+	{
+		"color": "RED",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Volcanic Dragon",
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/4. Dragon. Flying, haste.",
+		"tough": 4,
+		"types": "Dragon"
+	},
+	{
+		"color": "RED",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Goblin Arsonist",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Goblin. Deathrattle: when it dies, it casts Engulfing Flame from where it fell (1 damage to the closest enemy).",
+		"tough": 1,
+		"types": "Goblin"
+	},
+	{
+		"color": "RED",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Foundry Street Goblin",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Goblin. Whenever another red creature of yours is summoned, +1/+0 until it respawns.",
+		"tough": 1,
+		"types": "Goblin"
+	},
+	{
+		"color": "RED",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Akroan Sergeant",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. First strike. Renown 1: the first time it damages the enemy wizard, +1/+1 for good.",
+		"tough": 2,
+		"types": "Soldier"
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Enthralling Victor",
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/2. When it's summoned: Threaten the closest enemy creature with 2 or less power (it fights for you until it respawns).",
+		"tough": 2,
+		"types": "Giant"
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Skyraker Giant",
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/3. Giant. Reach (it can fight flyers). An attacker.",
+		"tough": 3,
+		"types": "Giant"
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Ember Maw",
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/5. Legendary backliner. While it's in play, every red spell and creature (both sides) deals +1 damage. Its slot casts Unruly Wilds meanwhile.",
+		"tough": 5,
+		"types": "Hellion"
+	},
+	{
+		"color": "RED",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Unruly Wilds",
+		"source": "Its slot while Ember Maw is out",
+		"text": "Ember Maw's slot spell. A large red mana crystal appears just in front of you (an extra one: your usual crystals keep coming).",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Scab-Clan Berserker",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. Haste. Renown 1. While it's in play, whoever casts a non-creature spell takes 2 (you too).",
+		"tough": 2,
+		"types": "Berserker"
+	},
+	{
+		"color": "RED",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Subterranean Scout",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/1. Goblin. When it's summoned, your closest other creature with 2 or less power becomes unblockable until it respawns.",
+		"tough": 1,
+		"types": "Goblin"
+	},
+	{
+		"color": "RED",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Goblin King",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/2. Goblin. Every other Goblin gets +1/+1 while it's alive (Goblin Kings never get it).",
+		"tough": 2,
+		"types": "Goblin"
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Retromancer",
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/3. Whenever a sorcery targets it, it deals 3 damage to that sorcery's caster (even you).",
+		"tough": 3,
+		"types": "Viashino"
+	},
+	{
+		"color": "RED",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Magma Giant",
+		"power": 5,
+		"source": "In spell books",
+		"text": "5/5. When it's summoned, 2 damage to every creature (itself too) and both wizards. Plus South+: a charge spell from 3 red: it comes in X/X for X red, as high as your red goes (still 2 damage; the enemy wizard can guard it, its caster can't).",
+		"tough": 5,
+		"types": "Giant"
+	},
+	{
+		"color": "RED",
+		"cost": 7,
+		"kind": "Creature",
+		"name": "Tephraderm",
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/5. Whatever damages it takes that much damage back (a creature, or the caster of the spell).",
+		"tough": 5,
+		"types": "Beast"
+	},
+	{
+		"color": "RED",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Engulfing Flame",
+		"source": "In spell books",
+		"text": "1 damage to the closest enemy, creature or wizard. No projectile: it just hits (a shield can block it).",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Scorching Missile",
+		"source": "In spell books",
+		"text": "A homing missile of 4 damage at the enemy wizard. Can't be dodged, only blocked (guarding halves it). Plus South+: a charge spell: X damage instead of 4: from 4 red, 2 more for every step you hold the button (always even).",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Reckless Charge",
+		"source": "In spell books",
+		"text": "Your creature closest to you gets +3/+0 and haste and becomes an attacker until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Threaten / Insurrection",
+		"source": "In spell books",
+		"text": "Multi-spell. 4-7 red: Threaten. 8+ red: Insurrection.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Threaten",
+		"source": "Form of Threaten / Insurrection",
+		"text": "Take the closest enemy creature until it respawns. It gets haste and attacks its owner.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 8,
+		"kind": "Sorcery",
+		"name": "Insurrection",
+		"source": "Form of Threaten / Insurrection",
+		"text": "Take every enemy creature until they respawn. They get haste and attack their owner.",
+		"types": ""
+	},
+	{
+		"color": "RED",
+		"cost": 6,
+		"kind": "Sorcery",
+		"name": "Inferno",
+		"source": "In spell books",
+		"text": "6 damage to every creature and both wizards, yours too. Plus South+: a charge spell costing 3: X instead of 6, from 3 red up as long as you hold the button.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 8,
+		"hybrid": [
+			"GREEN",
+			"RED"
+		],
+		"kind": "Creature",
+		"name": "High King of Grudges",
+		"power": 1,
+		"source": "In spell books",
+		"text": "Sits on the sorcery page. Its slot shows one of its four Grudges (Body, Scream, Despair, Hate) at random; each one cast (once each) turns it to another random one, and when the fourth is cast High King of Grudges comes into play on his own (never cast): a 1/1 legendary Dwarf with +1/+1 for each different Dwarf card in your graveyard (died this duel; each Thane, and a High King of Grudges that died before, counts +2/+2) and +1/+1 for each Body Grudge cast before him. While he's in play he puts a throne on one of the enemy's podiums and one of yours. When he arrives he fires a 1-damage bolt per point of power at random enemies. While he's out the slot is blank; when he dies it starts over with the four Grudges in a new random order.",
+		"tough": 1,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Siege Rhino",
+		"pay": [
+			[
+				"GREEN",
+				2
+			],
+			[
+				"BLACK",
+				2
+			],
+			[
+				"WHITE",
+				1
+			]
+		],
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/5 trample. Gold: 2 green, 2 black, 1 white. When it's summoned the enemy wizard takes 3 damage. Deathrattle: when it dies you gain 3 life.",
+		"tough": 5,
+		"types": "Rhino"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Loxodon Hierarch",
+		"pay": [
+			[
+				"GREEN",
+				2
+			],
+			[
+				"WHITE",
+				2
+			]
+		],
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/4 defender. Gold: 2 green, 2 white. When it's summoned you gain 4 life. While it's in play your creatures can regenerate for 1 white and 1 green (with their own regenerate too: theirs while you have more green than white, else this one).",
+		"tough": 4,
+		"types": "Loxodon"
+	},
+	{
+		"color": "GREEN",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Primeval Titan",
+		"power": 6,
+		"source": "In spell books",
+		"text": "6/6 trample. When it's summoned and each time it respawns, twice: a large mana crystal of the colour you need next appears just behind it, or, once your mana is maxed out, 3 damage to the farthest enemy (creature or general).",
+		"tough": 6,
+		"types": "Giant"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Enchantment",
+		"name": "Glare of Subdual",
+		"pay": [
+			[
+				"GREEN",
+				2
+			],
+			[
+				"WHITE",
+				2
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 2 green, 2 white; goes on a green or white podium. Whenever an enemy creature crosses onto your half, it respawns (like Unsummon), and so does your creature closest to it, if you have one. Then it rests for 5 s.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 6,
+		"kind": "Sorcery",
+		"name": "Golgari Charm: Dominance",
+		"pay": [
+			[
+				"BLACK",
+				3
+			],
+			[
+				"GREEN",
+				3
+			]
+		],
+		"source": "In spell books",
+		"text": "Gold: 3 black, 3 green. Every creature of yours gets one free regenerate: the next time it would die it regenerates at no cost. It keeps the charge (through respawns) until it's used.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Enchantment",
+		"name": "Book of Tranquility",
+		"source": "In spell books",
+		"text": "Legendary artifact (once a game), Plus South+ only. Lasts 2 (3 if it was enabled when cast): it loses 1 for each hit you take that gets through your guard, each hit you block, and each punch of yours that lands. While you have it on, its slot casts Tranquility (4: destroy every enchantment in play, not equipment), as often as you like. When it breaks, the four High Kings (of Prosperity, Combat, Obsession and the Pact) join your spell book's enchantment page (4 each, legendary), and its own slot becomes a placeholder.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Tranquility",
+		"source": "Its slot while Book of Tranquility is out",
+		"text": "Destroy every enchantment in play (not equipment).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Tranquility Placeholder",
+		"source": "Its slot once Book of Tranquility breaks",
+		"text": "Placeholder: what the Book of Tranquility's slot becomes once it breaks (still to be designed). It can be enabled, but can't be cast yet.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "High King of Prosperity",
+		"power": 3,
+		"source": "Joins the enchantment page when Book of Tranquility breaks",
+		"text": "3/X legendary Dwarven High King Ghost defender with reach: X is your other Dwarves in play - 3 when he comes into play (at least 3, no cap). Lifelink: the damage he deals heals you; anything past 20 life refills your green mana first, then white. Legendary: once a game (when he dies, he's gone). While he's in play he puts a throne on one of the enemy's podiums and one of yours (a free one, else that side's oldest enchantment is destroyed for it); nothing can go on them while he lives. One of the four High Kings that join your spell book's enchantment page when the Book of Tranquility breaks.",
+		"tough": 3,
+		"types": "Dwarf, High King, Ghost"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "High King of Combat",
+		"power": 3,
+		"source": "Joins the enchantment page when Book of Tranquility breaks",
+		"text": "X/3 legendary Dwarven High King Ghost defender with reach: X is your other Dwarves in play - 3 when he comes into play (at least 3). Sorcery damage to him is 0. Legendary: once a game (when he dies, he's gone). While he's in play he puts a throne on one of the enemy's podiums and one of yours (a free one, else that side's oldest enchantment is destroyed for it); nothing can go on them while he lives. One of the four High Kings that join your spell book's enchantment page when the Book of Tranquility breaks.",
+		"tough": 3,
+		"types": "Dwarf, High King, Ghost"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "High King of Obsession",
+		"power": 3,
+		"source": "Joins the enchantment page when Book of Tranquility breaks",
+		"text": "X/Y legendary Dwarven High King Ghost defender with reach: X is your highest-power Dwarf's power - 3, Y the same from your highest-toughness Dwarf, when he comes into play (at least 3). While he's in play your other Dwarves get +1/+1 to their base. Legendary: once a game (when he dies, he's gone). While he's in play he puts a throne on one of the enemy's podiums and one of yours (a free one, else that side's oldest enchantment is destroyed for it); nothing can go on them while he lives. One of the four High Kings that join your spell book's enchantment page when the Book of Tranquility breaks.",
+		"tough": 3,
+		"types": "Dwarf, High King, Ghost"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "High King of the Pact",
+		"power": 8,
+		"source": "Joins the enchantment page when Book of Tranquility breaks",
+		"text": "8/8 legendary Ogre High King. While it's in play every Ogre and Dwarf of yours, itself included, gets +1/+1. Regenerate 2 (pay 2 green when it dies to re-form at its portal). Each time it respawns or regenerates it gets a -1/-1 counter, for good. While it's in play it puts a throne on one of the enemy's podiums and one of yours. When it dies for good, its slot becomes High King of Memory. One of the four High Kings that join your enchantment page when the Book of Tranquility breaks.",
+		"tough": 8,
+		"types": "Ogre, High King"
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Grizzly Bears",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/3. Beast.",
+		"tough": 3,
+		"types": "Beast"
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Wild Growth",
+		"source": "In spell books",
+		"text": "+1 green mana every 6 s. Overgrown (your green line at its full maximum): it takes all your green mana instead and summons a random Winds of Fate creature that isn't in this duel's Winds, costing that much or less.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Craw Wurm",
+		"power": 6,
+		"source": "In spell books",
+		"text": "6/4.",
+		"tough": 4,
+		"types": "Wurm"
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Monstrous Growth",
+		"source": "In spell books",
+		"text": "Multi-spell. 2-3 green: +3/+3. 4-5: +6/+6. 6-7: +9/+9. 8-9: +12/+12. 10-11: +15/+15. 12: +18/+18 (your closest creature, until it respawns).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Monstrous Growth +3",
+		"source": "Form of Monstrous Growth",
+		"text": "Your creature closest to you gets +3/+3 until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Monstrous Growth +6",
+		"source": "Form of Monstrous Growth",
+		"text": "Your creature closest to you gets +6/+6 until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 6,
+		"kind": "Sorcery",
+		"name": "Monstrous Growth +9",
+		"source": "Form of Monstrous Growth",
+		"text": "Your creature closest to you gets +9/+9 until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 8,
+		"kind": "Sorcery",
+		"name": "Monstrous Growth +12",
+		"source": "Form of Monstrous Growth",
+		"text": "Your creature closest to you gets +12/+12 until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 10,
+		"kind": "Sorcery",
+		"name": "Monstrous Growth +15",
+		"source": "Form of Monstrous Growth",
+		"text": "Your creature closest to you gets +15/+15 until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 12,
+		"kind": "Sorcery",
+		"name": "Monstrous Growth +18",
+		"source": "Form of Monstrous Growth",
+		"text": "Your creature closest to you gets +18/+18 until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Giant Growth",
+		"source": "In spell books",
+		"text": "Your creature closest to you gets +3/+3 until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Giant Spider",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/4. Reach: fights flyers. Defender.",
+		"tough": 4,
+		"types": "Spider"
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Stream of Life",
+		"source": "In spell books",
+		"text": "Gain 5 life.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Ironroot Treefolk",
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/5.",
+		"tough": 5,
+		"types": "Treefolk"
+	},
+	{
+		"color": "GREEN",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Hurricane",
+		"source": "In spell books",
+		"text": "4 damage to every flyer, 1 to each wizard.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Regeneration",
+		"source": "In spell books",
+		"text": "Your creatures heal 1 every 3 s.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Concordant Crossroads",
+		"source": "In spell books",
+		"text": "Your creatures re-form at their portals at once.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Thornblade",
+		"source": "In spell books",
+		"text": "Equip: weapon, +1 punch damage. Each punch that hits uses 1 durability (2).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Barkhide Armor",
+		"source": "In spell books",
+		"text": "Equip: armor. When you're hit it soaks up to 4 of that hit and uses 1 durability (2).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 3,
+		"kind": "Enchantment",
+		"name": "Multani's Arm",
+		"source": "In spell books",
+		"text": "Legendary shield (its slot then casts Multani's Hand). When it's cast it notes every card in both wizards' spell books (not the Winds); each comes off as its owner casts it. N = those left. A guarded hit loses N damage and N goes back at the creature that dealt it. Uses 1 durability per guarded hit (3).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Oakheart Shield",
+		"source": "In spell books",
+		"text": "Equip: shield. When you block a hit it cancels all of it and uses 1 durability (2).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 3,
+		"kind": "Enchantment",
+		"name": "Silver Sword",
+		"source": "In spell books",
+		"text": "Equip: weapon, +0 punch damage. Each Elf you summon raises it to half that Elf's base power (rounded up), if higher. 3 durability, used when you're hit.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 3,
+		"kind": "Enchantment",
+		"name": "Silver Mail",
+		"source": "In spell books",
+		"text": "Equip: armor, takes 0 off each hit. Each Elf you summon raises it to half that Elf's toughness (rounded up), if higher. 3 durability, used when you're hit.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Elven Archers",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Elf. Defender with reach and first strike.",
+		"tough": 1,
+		"types": "Elf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Elvish Warrior",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/3. Elf Warrior.",
+		"tough": 3,
+		"types": "Elf, Warrior"
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Apprentice Craftsman / Foreman Craftsman",
+		"power": 1,
+		"source": "In spell books",
+		"text": "Multi-spell. 1-2 green: Apprentice Craftsman. 3+ green: Foreman Craftsman.",
+		"tough": 1,
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Apprentice Craftsman",
+		"power": 1,
+		"source": "Form of Apprentice Craftsman / Foreman Craftsman",
+		"text": "1/1. Dwarf. Backliner: every 5 s drops a green mana shard in front of it.",
+		"tough": 1,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Foreman Craftsman",
+		"power": 1,
+		"source": "Form of Apprentice Craftsman / Foreman Craftsman",
+		"text": "1/1. Dwarf. Backliner: every 5 s drops a mana shard in front of it for each of your other Dwarves in play (not Foremen).",
+		"tough": 1,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Run Wild / Overrun",
+		"source": "In spell books",
+		"text": "Multi-spell. 1-5 green: Run Wild. 6+ green: Overrun.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Run Wild",
+		"source": "Form of Run Wild / Overrun",
+		"text": "Your creature closest to you gains trample and regenerate 2 and becomes an attacker until it respawns.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 6,
+		"kind": "Sorcery",
+		"name": "Overrun",
+		"source": "Form of Run Wild / Overrun",
+		"text": "Your creatures get +3/+3 and trample, and become attackers, until they respawn.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Rushwood Elemental",
+		"power": 4,
+		"source": "In spell books",
+		"text": "4/4. Elemental. Trample. Permanent +1/+1 every time it respawns.",
+		"tough": 4,
+		"types": "Elemental"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Cave Ogre Emissary / Ancient Cave Troll",
+		"power": 3,
+		"source": "In spell books",
+		"text": "Multi-spell. 4-5 green: Cave Ogre Emissary (3/3). 6+ green: Ancient Cave Troll (6/5). Both Ogres with regenerate 2.",
+		"tough": 3,
+		"types": "Ogre"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Cave Ogre Emissary",
+		"power": 3,
+		"source": "Form of Cave Ogre Emissary / Ancient Cave Troll",
+		"text": "3/3. Ogre. Regenerate 2: when it dies, pay 2 green to re-form at its portal.",
+		"tough": 3,
+		"types": "Ogre"
+	},
+	{
+		"color": "GREEN",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Ancient Cave Troll",
+		"power": 6,
+		"source": "Form of Cave Ogre Emissary / Ancient Cave Troll",
+		"text": "6/5. Ogre. Regenerate 2: when it dies, pay 2 green to re-form at its portal.",
+		"tough": 5,
+		"types": "Ogre"
+	},
+	{
+		"color": "GREEN",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Untamed Wilds",
+		"source": "In spell books",
+		"text": "A large green mana crystal appears just in front of you (an extra one: your usual crystals keep coming).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 7,
+		"kind": "Creature",
+		"name": "Living Hive",
+		"power": 6,
+		"source": "In spell books",
+		"text": "6/6. Insect. Trample. When it damages the enemy wizard, a 1/1 Insect token appears behind its portal for each point of damage.",
+		"tough": 6,
+		"types": "Insect"
+	},
+	{
+		"color": "GREEN",
+		"cost": 9,
+		"kind": "Sorcery",
+		"name": "Biorhythm",
+		"source": "In spell books",
+		"text": "Each wizard's life becomes the number of creatures they control (0 creatures: 0 life).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 7,
+		"kind": "Creature",
+		"name": "Avatar of Might",
+		"power": 8,
+		"source": "In spell books",
+		"text": "8/8. Avatar. Trample. Costs 2 while the enemy has 4 or more creatures more than you.",
+		"tough": 8,
+		"types": "Avatar"
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Rolling Boulder Elemental / Element of Honor",
+		"power": 4,
+		"source": "In spell books",
+		"text": "Multi-spell. 5+ green: Rolling Boulder Elemental (4/4 trample, +1/+1 every respawn). While the enemy has 4 or more creatures more than you, 2-4 green: Element of Honor (8/8 trample) for 2.",
+		"tough": 4,
+		"types": "Elemental"
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Rolling Boulder Elemental",
+		"power": 4,
+		"source": "Form of Rolling Boulder Elemental / Element of Honor",
+		"text": "4/4. Elemental. Trample. Permanent +1/+1 every time it respawns.",
+		"tough": 4,
+		"types": "Elemental"
+	},
+	{
+		"color": "GREEN",
+		"cost": 7,
+		"kind": "Creature",
+		"name": "Element of Honor",
+		"power": 8,
+		"source": "Form of Rolling Boulder Elemental / Element of Honor",
+		"text": "8/8. Elemental. Trample. Costs 2 while the enemy has 4 or more creatures more than you.",
+		"tough": 8,
+		"types": "Elemental"
+	},
+	{
+		"color": "GREEN",
+		"cost": 12,
+		"kind": "Creature",
+		"name": "Green Giant",
+		"power": 8,
+		"source": "In spell books",
+		"text": "8/8 Giant. Costs 12, 1 less for each different creature type among the creatures you've cast this duel (Elf, Dwarf, Spider...; every type on a card counts; at least 1). Casting a Giant starts the count again, from its own type (so the next costs 11).",
+		"tough": 8,
+		"types": "Giant"
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Essence Warden",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1 Elf Shaman. Backliner. While it's in play, whenever another creature comes into play (either side's, tokens too), you gain 1 life.",
+		"tough": 1,
+		"types": "Elf, Shaman"
+	},
+	{
+		"color": "GREEN",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Changeling Realm Walker",
+		"power": 2,
+		"source": "In spell books",
+		"text": "2/3 Shapeshifter: it's every creature type at once (an Elf, a Dwarf, a Goblin...), so everything for a type works for it (and Scream Grudge spares it). It always counts as a type of its own: each one you cast makes Green Giant 1 cheaper, and each one in a graveyard is +1 for Tarmogoyf. It's also every colour when that helps it (Bad Moon, red sources hitting harder) and no colour when that would hurt it (non-black creatures being destroyed, Terror).",
+		"tough": 3,
+		"types": "Shapeshifter"
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Exploring Dwarf / Invading Thane",
+		"power": 1,
+		"source": "In spell books",
+		"text": "Multi-spell. 1-7 green: Exploring Dwarf (1/1 Dwarf, trample). 8+ green: Invading Thane (legendary 2/2 that rallies your Dwarves; only one at a time).",
+		"tough": 1,
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Exploring Dwarf",
+		"power": 1,
+		"source": "Form of Exploring Dwarf / Invading Thane",
+		"text": "1/1. Dwarf. Trample.",
+		"tough": 1,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 8,
+		"kind": "Creature",
+		"name": "Invading Thane",
+		"power": 2,
+		"source": "Form of Exploring Dwarf / Invading Thane",
+		"text": "2/2. Legendary Dwarf. When it's summoned and each time it respawns: your Dwarves, itself included, get +3/+3 and trample and attack until they respawn. While it's in play, another Dwarf of yours that dies regenerates for 1 green (not itself).",
+		"tough": 2,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Dwarven Knight / Thane of Knights",
+		"power": 2,
+		"source": "In spell books",
+		"text": "Multi-spell. 4-6 green: Dwarven Knight (2/4 reach defender). 7+ green: Thane of Knights (6/6 trample; Dwarven Cavalry tokens when it hits the wizard).",
+		"tough": 4,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Dwarven Knight",
+		"power": 2,
+		"source": "Form of Dwarven Knight / Thane of Knights",
+		"text": "2/4. Dwarf. Reach: fights flyers. Defender.",
+		"tough": 4,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 7,
+		"kind": "Creature",
+		"name": "Thane of Knights",
+		"power": 6,
+		"source": "Form of Dwarven Knight / Thane of Knights",
+		"text": "6/6. Dwarf. Trample, reach. When it damages the enemy wizard, a 1/1 Dwarven Cavalry token appears behind its portal for each point of damage.",
+		"tough": 6,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Dwarvish Warrior / Thane of Training",
+		"power": 2,
+		"source": "In spell books",
+		"text": "Multi-spell. 2-5 green: Dwarvish Warrior (2/3 Dwarf). 6+ green: Thane of Training (legendary 5/5; the next Dwarf you summon comes in with +3/+3).",
+		"tough": 3,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Dwarvish Warrior",
+		"power": 2,
+		"source": "Form of Dwarvish Warrior / Thane of Training",
+		"text": "2/3. Dwarf.",
+		"tough": 3,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Thane of Training",
+		"power": 5,
+		"source": "Form of Dwarvish Warrior / Thane of Training",
+		"text": "5/5. Legendary Dwarf. When he comes into play, the next Dwarf you summon comes in with +3/+3 (three +1/+1 counters, for good).",
+		"tough": 5,
+		"types": "Dwarf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Forbidden Focus",
+		"source": "In spell books",
+		"text": "Uses all your green mana (X): your nearest creature gets +X/+X until it dies. Doesn't stack: it replaces a smaller Focus; a creature whose Focus is as big or bigger is skipped for the next nearest. With nobody left it fizzles.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Forced Return",
+		"source": "In spell books",
+		"text": "The nearest enemy creature vanishes and re-forms at its portal, losing everything it had until it respawns. For each point of its power, the top (most recent) card of your graveyard is removed.",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Woodland Druid",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/2. Human. When it would respawn, it dies instead.",
+		"tough": 2,
+		"types": "Human"
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Tarmogoyf",
+		"power": 0,
+		"source": "In spell books",
+		"text": "*/1+*: its power is the number of types among the cards in all graveyards (sorcery, enchantment, and each different creature type: Goblin, Elf, Hawk...; not \"creature\" itself), and its toughness that plus 1. No top. Plus South+: instead, when it's summoned it gets that many +1/+1 counters (kept for good) from the cards put in the graveyards since your last Tarmogoyf, and the count starts again.",
+		"tough": 1,
+		"types": "Goyf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Serenity",
+		"source": "In spell books",
+		"text": "The enemy's podium enchantments do nothing for 3 s (their equipment still works).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Llanowar Elves",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Elf. Backliner: every 5 s drops a green mana shard in front of it.",
+		"tough": 1,
+		"types": "Elf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Priestess of Titania",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Elf Druid. Backliner: every 5 s drops a mana shard in front of it for each of your other Elves in play (not Priestesses).",
+		"tough": 1,
+		"types": "Elf, Druid"
+	},
+	{
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Defiant Elf",
+		"power": 1,
+		"source": "In spell books",
+		"text": "1/1. Elf. Trample.",
+		"tough": 1,
+		"types": "Elf"
+	},
+	{
+		"color": "GREEN",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Gorilla Chieftain",
+		"power": 3,
+		"source": "In spell books",
+		"text": "3/3. Ape. Regenerate 2: when it dies, pay 2 green to re-form at its portal.",
+		"tough": 3,
+		"types": "Ape"
+	},
+	{
+		"color": "GREEN",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Ancient Silverback",
+		"power": 6,
+		"source": "In spell books",
+		"text": "6/5. Ape. Regenerate 2: when it dies, pay 2 green to re-form at its portal.",
+		"tough": 5,
+		"types": "Ape"
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"hybrid": [
+			"GREEN",
+			"RED"
+		],
+		"kind": "Creature",
+		"name": "Body Grudge",
+		"power": 7,
+		"source": "Its slot after High King of Grudges dies",
+		"text": "Costs 5 green or red (any mix). 7/9 defender with reach and provoke (enemy creatures go for it instead of your wizard). The next High King of Grudges gets +1/+1. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes).",
+		"tough": 9,
+		"types": "Avatar"
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"hybrid": [
+			"GREEN",
+			"RED"
+		],
+		"kind": "Sorcery",
+		"name": "Scream Grudge",
+		"source": "Its slot after High King of Grudges dies",
+		"text": "Costs 5 green or red (any mix). 3 damage to every creature that isn't an Dwarf, both sides (not wizards). A Grudge in High King of Grudges' slot (once each; after all four, the High King comes).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"hybrid": [
+			"GREEN",
+			"RED"
+		],
+		"kind": "Sorcery",
+		"name": "Despair Grudge",
+		"source": "Its slot after High King of Grudges dies",
+		"text": "Costs 5 green or red (any mix). The next sorcery the enemy casts costs 4 more. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes).",
+		"types": ""
+	},
+	{
+		"color": "GREEN",
+		"cost": 5,
+		"hybrid": [
+			"GREEN",
+			"RED"
+		],
+		"kind": "Sorcery",
+		"name": "Hate Grudge",
+		"source": "Its slot after High King of Grudges dies",
+		"text": "Costs 5 green or red (any mix). The next creature the enemy casts costs 4 more. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes).",
+		"types": ""
+	}
+]

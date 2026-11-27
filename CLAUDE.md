@@ -14,7 +14,9 @@
   It must print `ROLLBACK TESTS PASS`.
 - Screenshots of a bot duel: `Godot --path . res://tools/screenshots.tscn` (needs a window), saved to
   `%APPDATA%/Godot/app_userdata/Battlegrounds/shots`.
-- Web build: `python tools/build_web.py` -> `build/battlegrounds-web.zip` for itch.io.
+- Web build: `python tools/build_web.py` -> `build/battlegrounds-web.zip` for itch.io. South+ alone:
+  `python tools/build_web.py --southplus` -> `build/battlegrounds-southplus.zip` (preset "Web South+", feature
+  `south_plus`, `Data.is_south_plus_only()`: the menu skips the mode pick, no Workshop; `-- --southplus` in the editor).
 - Final game (what goes on itch.io now): `python tools/build_web.py --final` -> `build/battlegrounds-final.zip`
   (preset "Web Final", feature `final`; run the editor/headless with `-- --final` for the same). It
   plays only the spreadsheet's hand-edited "Final Game" tab (`data/final_cards.json`, written by
@@ -73,7 +75,7 @@
   dual 6, tri 4). Cards cost their own colour. Enchantments are permanent
   (`p["ench"]`: [card, frames, extra]) until `Sim._dispel`.
 - Creature roles (`Data.role_of`): attacker / defender / backliner (`Sim._tick_holder`). Creature vs
-  creature is `CR_FIGHT` rounds of `Data.ROUND_FRAMES` (1.5 s, damage at the end) (`Sim._engage`, `_fight_round`); every role
+  creature is `CR_FIGHT` rounds of `Data.ROUND_FRAMES` (80 frames, ~1.33 s, from the original's video; damage at the end) (`Sim._engage`, `_fight_round`); every role
   vanishes and re-forms at its portal after a fight, keeping its damage. Books sort cheapest first.
 - `Data.CARDS` is built at runtime (`Data.load_cards`): `BASE_CARDS` plus Card Workshop cards from
   `data/custom_creatures.json` (and `user://custom_creatures.json`, left out online so both peers have
@@ -83,6 +85,55 @@
   `data/spell_books.json` (`Data.book_for`, colours locked on select). The Workshop
   (`scripts/workshop.gd`) is on the title menu in every build; it saves to `res://data/` from the editor,
   else to `user://` (the browser's storage on itch.io), which stays out of online matches.
+- Plus South+ (`Data.MODE_SOUTH_PLUS`, key "SOUTH_PLUS", under Plus South on the title menu): Plus South's
+  rules and card pool (`Data.rules_mode` maps it to South) with its own casters only, starting with the
+  user's "0731" net decks (0731RG, 0731WB, 0731monoGreen) - the base of a future pre-made-decks demo.
+  South+ only: a buff spell is on a creature at most once until it respawns (`c["tspells"]`, keys from
+  `Sim._spell_key`: card x2 + empowered, multi-spell forms count as one); single-target buffs skip to
+  the next-closest creature without it, Warrior's Honor / Overrun skip the ones that have it.
+  South+ only: life over 20 refills white mana instead (`Sim._gain_life`, every life gain goes through it).
+  South+ own card versions: `Data.SOUTH_PLUS_SWAP` (book name -> South+ card, used by `in_mode` and
+  `read_precons`); cards with `"only": [MODE_SOUTH_PLUS]` exist only there. Tranquility -> Book of Tranquility; the Elf cards -> Dwarves: the Dwarf set's (Craftsmen, Cave Ogre / Troll, Rolling Boulder) or South+-only copies
+  with "tribe": Dwarf (the High Kings of Prosperity / Combat / Obsession, 4 each, they join the enchantment page when the Book of
+  Tranquility breaks (`breaks_book`; legendary, seal an enemy podium while alive; the Elvish enchantments are out of South+), High King of the Pact (4th High King: Ogre 8/8, regen 2, -1/-1 counter
+  each respawn (`respawn_ctr`); dies for good -> slot is High King of Memory (12, -2 per dead legendary creature,
+  `legend_discount`; deathrattle `memory_rattle` -> `Sim._tranquility_again`: the Book is whole again, the High Kings leave the page)); High King of
+  Grudges (its own South+ card on the sorcery page, `grudge_cycle` / `Sim._grudge_slot`: a random Grudge
+  (Body / Scream / Despair / Hate Grudge, `grudge_memory`, `p["gr_cast"]`; Despair / Hate: `next_tax`, the enemy's
+  next sorcery / creature +4, `p["tax_next_<kind>"]`) until all four are cast, then the High King comes into play on his own (`_grudges_come`), the slot is blank
+  while he's out and starts the Grudges over when he dies; every different dead Dwarf +1/+1, Thanes +2 (`grudge`);
+  when it dies its slot deals its 4 Memories (`memories`, `shards`), then it's the Avatar again);
+  Invading Thane, Dwarven Knight / Thane of Knights, Dwarvish Warrior / Thane of Training (`double_next`: the next Dwarf summoned comes in
+  with three +1/+1 counters, `p["double_next"]`)).
+  The Elf code reads the card's tribe (`Data.tribe`, default Elf); the Avatar's "memory" / "reconstituted" / "shards"
+  (legendary FX_ARTIFACT, dur 2 / 3 if enabled, slot casts Tranquility while worn via `legend_alt`, breaks
+  into the `placeholder` card, which can be enabled but not cast).
+- Spell stagger (every mode): a creature a spell changes (cast: `Sim._spell_marks` before / `_stagger_changed`
+  after `_resolve`; spell shots and fireball splash directly) stands still `Data.SPELL_STAGGER` (30) frames
+  (`c["stagger"]`, pauses CR_MOVE / CR_ATTACK, not fights); the View flashes a ring.
+- South+ charge spells (`Data.CHARGE_CARDS`: Slagstorm, Scorching Missile, Inferno; `Data.is_charge`): pressing
+  one starts `p["charge"]` = [menu, slot, button, X, frames]; holding raises X by `Data.charge_step` (Missile 2,
+  from 4; else 1, from 3) every `CHARGE_FRAMES` up to that colour's mana (`Sim._tick_charge`); letting go casts in
+  `CHARGE_CAST` paying X, and the spell's number is X. The View rings the X pips yellow. South+ leaves out
+  `Data.SOUTH_PLUS_OUT` (Lightning Bolt, Shock).
+- South+ green offers both the Dwarves and the Elves' single cards (`Data.SOUTH_PLUS_SINGLES`: Llanowar Elves,
+  Priestess of Titania, Defiant Elf, Elvish Warrior, Giant Spider, Living Hive, Rushwood Elemental, Avatar of Might,
+  Gorilla Chieftain, Ancient Silverback; no upgrades). Decks naming those
+  load the Elves; the Elf multi-spell names still load the Dwarves.
+- South+: a dodge's invulnerability doesn't stop a creature's blow on the wizard (`_creature_strike`, sure); guarding does.
+- South+ has no Winds of Fate. The High Kings' seals are "thrones": one on an enemy podium and one on their owner's
+  (`c["seal"]`, `c["seal_mine"]`), freed when the High King dies.
+- South+ Giants ("giant": Green Giant, 12, 8/8): 1 less per different creature type cast this duel
+  (`p["cast_types"]`, from `_start_cast`; every type on a card counts; at least 1); casting a Giant resets the count to its own type.
+- Shapeshifter type (Changeling Realm Walker): `Data.has_type` is true for every type; each cast is a new type for
+  the Giants and each one in a graveyard a new type for Tarmogoyf; colours: `Sim.color_is(id, col, helps)` (every
+  colour when it helps, none when it hurts) - use it for any new colour check on creatures.
+- Runic creatures (the user's term): creatures cast from the enchantment page (the High Kings...); they get
+  `c["runic"] = true` (`p["cast_runic"]` from `_start_cast`). South+ Counterspell only counters sorceries
+  (`Sim.counterable`); High King of Grudges is never cast (no cast, nothing to counter).
+- Counters: `c["ctr"]` = net +1/+1 counters (negative for -1/-1), in power and toughness, kept through
+  respawns (`Sim.add_counters`; the View's round badge). South+ Tarmogoyf: counters on summon from
+  `Sim.goyf_meter` (types in cards put in graveyards since its owner's last Goyf, `p["goyf_mark"]`).
 - Pre-constructed decks (Maraxus, Multani...) are named characters in `data/precons.json` (name, head art
   folder, colours, card names), after the 7 wizard heads on the select screen (`Data.PRECONS`,
   `Data.precon`, `Data.fixed_book`, `View.wiz_name`). Their colours lock like Workshop books.
@@ -121,6 +172,8 @@
 - Cards: 12 per colour in `BASE_CARDS`, in priority order (a book takes the top 12 / 6 / 4 of each
   colour). After changing cards, run `python tools/export_spells.py` to regenerate
   `spell_data/battlegrounds_spells.xlsx`.
+  It also writes the "South+" tab from `data/south_plus_cards.json`, which it refreshes by running
+  `tools/south_plus_list.gd` headless (every card South+ plays and where it comes from).
 - The camera is fixed on the whole court (`View.COURT_ZOOM`, `View.COURT_TOP`); the life panels sit
   above it and the spell menus below. If the court size in `Data` changes, re-fit those.
 - The rollback test also fails if any main script doesn't compile (the View and menu aren't run

@@ -163,6 +163,23 @@ func _set_phase(ph: int) -> void:
 ## Left / right: colour cursor; A: pick or drop that colour; up / down: wizard; X: ready.
 ## The most life a wizard can heal up to: 20 (Data.MAX_LIFE), or no limit in Traditional
 ## Battlegrounds (where Test of Endurance's 50 can be reached with life alone).
+## Wizard w gains n life, up to life_cap(). Plus South+ (the user's rule, 2026-11-27): whatever
+## would go past it refills w's white mana instead (up to its maximum); with no white, it's lost.
+## `overflow`: the colours the extra goes to, in order (white alone unless a card says otherwise:
+## High King of Prosperity's lifelink fills green first, then white).
+func _gain_life(w: Dictionary, n: int, overflow := [Data.WHITE]) -> void:
+	var over: int = w["life"] + n - life_cap()
+	w["life"] = mini(w["life"] + n, life_cap())
+	if over > 0 and s["mode"] == Data.MODE_SOUTH_PLUS:
+		for col in overflow:
+			var k := line_of(w, col)
+			if over > 0 and k >= 0 and w["mana"][k] < w["max_mana"][k]:
+				var add: int = mini(over, w["max_mana"][k] - w["mana"][k])
+				w["mana"][k] += add
+				over -= add
+				_fx(w["x"], w["y"], FX_MANA, col)
+
+
 func life_cap() -> int:
 	if s["mode"] == Data.MODE_DUELYST:
 		return Data.DUELYST_LIFE  # Generals start at 25 and heal back up to it.
@@ -246,7 +263,7 @@ func _start_duel() -> void:
 	# The Winds of Fate: each direction's colourless cards (the same for both wizards), and where the
 	# wind starts.
 	s["winds"] = Data.winds_deal(FMath.hash2(s["duels"], s["frame"]))
-	if s["mode"] in [Data.MODE_TRADITIONAL, Data.MODE_DUELYST] or Data.is_final():
+	if s["mode"] in [Data.MODE_TRADITIONAL, Data.MODE_DUELYST, Data.MODE_SOUTH_PLUS] or Data.is_final():
 		s["winds"] = []  # Traditional Battlegrounds has no Winds of Fate, nor (for now) the final game.
 	s["wind"] = FMath.hash2(s["duels"], 9191) % Data.WIND_NAMES.size()
 	s["wind_t"] = _wind_time()
@@ -481,7 +498,10 @@ func _tick_wizard(i: int, inp: int, pr: int) -> void:
 			_spell_colors = Data.card_colors(id)
 			_spell_cost = p.get("cast_paid", 0) if _sorcery_now else 0
 			p["guard_held"] = (inp & InputBits.BLOCK) != 0  # Multani's Hand: guard held as it lands.
+			var before := _spell_marks()
 			_resolve(i, p, id)
+			_stagger_changed(before)
+			p["cast_runic"] = false
 			p["cast_en"] = 0  # An enabled sorcery / enchantment just uses it up (nothing more, for now).
 			_spell_cost = 0
 			_spell_colors = []
@@ -489,7 +509,8 @@ func _tick_wizard(i: int, inp: int, pr: int) -> void:
 			_sorcery_now = false
 			if Data.CARDS[id]["k"] == Data.SORCERY:
 				p["graveyard"].append(id)  # A sorcery goes to the graveyard once it's gone off.
-	var casting: bool = p["cast"] >= 0
+	_tick_charge(i, p, inp, want)
+	var casting: bool = p["cast"] >= 0 or not p.get("charge", []).is_empty()
 	match p["st"]:
 		ST_IDLE, ST_WALK, ST_BLOCK:
 			var act_inp: int = inp & ~(InputBits.BTN_X | InputBits.BTN_A | InputBits.BTN_B) if opened else inp
@@ -573,6 +594,18 @@ func _cost_mod(i: int, id: int) -> int:
 	if cd.has("cost_dead") and id in s["players"][i].get("died", []):
 		mod += cd["cost_dead"] - cd["cost"]  # World Ravager: cheaper once one of yours has died.
 	var me_p: Dictionary = s["players"][i]
+	if cd.has("charge_from") and Data.is_charge(id, s["mode"]):
+		mod += int(cd["charge_from"]) - int(cd["cost"])  # A charged creature starts cheaper (Magma Giant: 3).
+	mod += int(me_p.get("tax_next_%d" % int(cd["k"]), 0))  # Despair / Hate Grudge on us.
+	if cd.get("giant", false):
+		mod -= mini(me_p.get("cast_types", []).size(), int(cd["cost"]) - 1)  # A Giant: 1 less per type cast.
+	if int(cd.get("legend_discount", 0)) > 0:
+		# High King of Memory: 2 less for each different legendary creature of ours that has died.
+		var dead := 0
+		for did in me_p.get("died", []):
+			if Data.CARDS[did].get("unique", false) or Data.CARDS[did].get("legend", false):
+				dead += 1
+		mod -= mini(dead * int(cd["legend_discount"]), cd["cost"])
 	if cd["k"] == Data.CREATURE and next_stacks(me_p, "devourer") > 0:
 		mod = 1 - cd["cost"]  # Arcane Devourer: the next creature costs 1.
 	if cd["k"] == Data.CREATURE and int(cd.get("backstab", 0)) > 0:
@@ -677,6 +710,48 @@ static func pages_of(p: Dictionary, cat: int) -> int:
 	return maxi(1, (p["book"][cat].size() + Data.SLOTS - 1) / Data.SLOTS)
 
 
+## True if lord card lord_id's +1/+1 covers creature card id: its "lord_tribes" (High King of the Pact:
+## Ogres and Dwarves), else its tribe.
+static func _lord_covers(lord_id: int, id: int) -> bool:
+	for ty in Data.CARDS[lord_id].get("lord_tribes", [Data.tribe(lord_id)]):
+		if Data.has_type(id, str(ty)):
+			return true
+	return false
+
+
+## Plus South+ (the user's rule, 2026-11-27): Counterspell only counters sorceries; creatures (runic
+## ones too) and enchantments can't be countered. Elsewhere it counters anything being cast.
+func counterable(cast_id: int, counter_id: int) -> bool:
+	if s["mode"] != Data.MODE_SOUTH_PLUS or Data.CARDS[counter_id]["fx"] != Data.FX_COUNTER:
+		return true
+	return Data.CARDS[cast_id]["k"] == Data.SORCERY
+
+
+## A Plus South+ charge spell being held (p["charge"]): while its button is held, X goes up 1 every
+## Data.CHARGE_FRAMES as far as the mana of its colour goes; let go and it's cast with X.
+func _tick_charge(i: int, p: Dictionary, inp: int, want: int) -> void:
+	var ch: Array = p.get("charge", [])
+	if ch.is_empty():
+		return
+	if p["st"] in [ST_DEAD, ST_STUN] or p["cast"] >= 0 or s["phase"] != PH_FIGHT:
+		p["charge"] = []
+		return
+	var id := slot_card(i, int(ch[0]), int(ch[1]))
+	var cl := line_of(p, Data.CARDS[id]["c"]) if id >= 0 else -1
+	var step := Data.charge_step(id)
+	if cl < 0 or p["mana"][cl] < Data.charge_start(id):
+		p["charge"] = []  # The mana's gone (a drain): nothing to cast.
+		return
+	ch[3] = mini(int(ch[3]), int(p["mana"][cl]) / step * step)  # (Missile: whole twos only.)
+	if inp & InputBits.SLOT_BUTTONS[int(ch[2])]:
+		ch[4] = int(ch[4]) + 1
+		if int(ch[4]) % Data.CHARGE_FRAMES == 0 and int(ch[3]) + step <= int(p["mana"][cl]):
+			ch[3] = int(ch[3]) + step
+		return
+	_start_cast(i, p, int(ch[0]), int(ch[1]), want)
+	p["charge"] = []
+
+
 ## Cast, attack or dodge from a free state. True if one started.
 func _try_actions(i: int, p: Dictionary, inp: int, pr: int, want: int) -> bool:
 	if s["phase"] != PH_FIGHT:
@@ -695,6 +770,10 @@ func _try_actions(i: int, p: Dictionary, inp: int, pr: int, want: int) -> bool:
 		for k in Data.SLOTS:
 			var slot: int = p["page"] * Data.SLOTS + k
 			if InputBits.just_pressed(inp, pr, InputBits.SLOT_BUTTONS[k]) and can_cast(i, p["menu"], slot):
+				if Data.is_charge(slot_card(i, p["menu"], slot), s["mode"]):
+					# Plus South+ charge spell: [menu, slot, button, X, frames held]; cast on release.
+					p["charge"] = [p["menu"], slot, k, Data.charge_start(slot_card(i, p["menu"], slot)), 0]
+					return true
 				_start_cast(i, p, p["menu"], slot, want)
 				return true
 	if InputBits.just_pressed(inp, pr, InputBits.ATTACK):
@@ -725,6 +804,8 @@ func _melee(i: int, p: Dictionary) -> void:
 	var killed := false
 	var dealt := 0
 	var target := _punch_target(i, p)
+	if not target.is_empty():
+		_wear_artifacts_on(p, "wear_punch")  # The Book of Tranquility wears when you hit something.
 	if target.is_empty() and _punch_crystal(i, p):
 		pass  # Only with nothing else in reach: the punch went into our crystal (it turned colour).
 	if not target.is_empty() and not target.has("card"):
@@ -758,11 +839,11 @@ func _melee(i: int, p: Dictionary) -> void:
 		killed = killed or not _alive(c)
 	if dealt > 0 and ench_field(i, "lifesteal") > 0:
 		# A lifesteal weapon: the punch heals the wizard for what it dealt.
-		p["life"] = mini(p["life"] + dealt, life_cap())
+		_gain_life(p, dealt)
 		_fx(p["x"], p["y"], FX_HEAL, -1)
 	if killed and ench_field(i, "kill_heal") > 0:
 		# Spectral Blade: a kill heals.
-		p["life"] = mini(p["life"] + ench_field(i, "kill_heal"), life_cap())
+		_gain_life(p, ench_field(i, "kill_heal"))
 		_fx(p["x"], p["y"], FX_HEAL, -1)
 	if dealt > 0:
 		_artifact_effects(i, "on_hit")  # Horn of the Forsaken.
@@ -895,9 +976,10 @@ func hurt_wizard(i: int, dmg: int, sx: int, sy: int, blockable: bool, sure := fa
 		if absi(FMath.angle_diff(p["face"], a)) <= block_arc(i):
 			_fx((p["x"] + sx) / 2, (p["y"] + sy) / 2, FX_BLOCK, -1)
 			p["guard_hit"] = s["frame"]  # Shielded this frame (No Mercy lets the attacker off).
+			_wear_artifacts_on(p, "wear_guard")  # The Book of Tranquility wears when you block.
 			var heal := ench_field(i, "block_heal")
 			if heal > 0:
-				p["life"] = mini(p["life"] + heal, life_cap())
+				_gain_life(p, heal)
 				_fx(p["x"], p["y"], FX_HEAL, -1)
 			var sh_item := item_of(p, Data.FX_SHIELD_ITEM)
 			if not sh_item.is_empty() and Data.CARDS[sh_item[0]].get("shoulder", 0) and dmg > 0:
@@ -1138,7 +1220,7 @@ func _tick_enchantments_inner(i: int, p: Dictionary) -> void:
 					_fx(p["x"], p["y"], FX_MANA, cd["c"])
 			Data.FX_IVORY_TOWER:
 				if e[1] % cd["v"] == 0:
-					p["life"] = mini(p["life"] + 1, life_cap())
+					_gain_life(p, 1)
 					_fx(p["x"], p["y"], FX_HEAL, Data.WHITE)
 			Data.FX_GLARE:
 				# Glare of Subdual: rests e[2] frames after going off; then the first enemy creature
@@ -1329,7 +1411,7 @@ func _deathrattle(c: Dictionary) -> void:
 		Data.FX_RHINO:
 			# Siege Rhino: its owner gains v life.
 			if owner_p["st"] != ST_DEAD:
-				owner_p["life"] = mini(owner_p["life"] + cd["v"], life_cap())
+				_gain_life(owner_p, cd["v"])
 				_fx(owner_p["x"], owner_p["y"], FX_HEAL, Data.WHITE)
 		Data.FX_DEATH_FLAME:
 			# Goblin Arsonist: an Engulfing Flame from where it fell.
@@ -1358,7 +1440,7 @@ func _ench_deathrattle(i: int, p: Dictionary, id: int) -> void:
 				if c["own"] == i and _alive(c) and Data.has_type(c["card"], "Dwarf"):
 					dwarves += 1
 			if dwarves > 0:
-				p["life"] = mini(p["life"] + dwarves, life_cap())
+				_gain_life(p, dwarves)
 				_fx(p["x"], p["y"], FX_HEAL, Data.GREEN)
 
 
@@ -1421,6 +1503,8 @@ func slot_card(i: int, cat: int, slot: int) -> int:
 		return Data.card_id_any(Data.MULTANI_CYCLE[s["players"][i].get("multani_k", 0)])
 	if id >= 0 and Data.CARDS[id].has("flip_id") and id in s["players"][i].get("flipped", []):
 		return Data.CARDS[id]["flip_id"]  # A flip card on its other side (Dwarvish Remembrance).
+	if id >= 0 and Data.CARDS[id].get("grudge_cycle", false):
+		return _grudge_slot(i, id)
 	if id >= 0 and Data.CARDS[id]["fx"] == Data.FX_ELF_AVATAR:
 		return _avatar_slot(i, id)
 	if id >= 0 and Data.CARDS[id].has("king_id") and _has_card_in_play(i, id) and not _legend_anywhere(Data.CARDS[id]["king_id"]):
@@ -1432,11 +1516,71 @@ func slot_card(i: int, cat: int, slot: int) -> int:
 ## Deals one of the Avatar's shards not cast yet, at random, into her slot (-1 once all are cast).
 func _deal_shard(i: int, p: Dictionary) -> void:
 	var left := []
-	for n in Data.AVATAR_SHARDS:
+	var av: int = p.get("eav_av", -1)
+	for n in (Data.CARDS[av].get("shards", Data.AVATAR_SHARDS) if av >= 0 else Data.AVATAR_SHARDS):
 		var sid := Data.card_id_any(n)
 		if sid >= 0 and not sid in p["eav_cast"]:
 			left.append(sid)
 	p["eav_next"] = left[FMath.hash2(s["frame"], 5150 + i) % left.size()] if not left.is_empty() else -1
+
+
+## High King of Grudges' slot: a random Memory not cast yet (the same one until it's cast: it hangs
+## on how many are cast); after all four, the High King; once he's died, blank until High King of
+## Memory's deathrattle gives him back.
+func _grudge_slot(i: int, id: int) -> int:
+	var p: Dictionary = s["players"][i]
+	var cast: Array = p.get("gr_cast", [])
+	var left := []
+	for n in Data.CARDS[id].get("shards", []):
+		var mid := Data.card_id_any(str(n))
+		if mid >= 0 and not mid in cast:
+			left.append(mid)
+	if not left.is_empty():
+		return left[FMath.hash2(int(s["duels"]) * 97 + cast.size() + int(p.get("gr_loops", 0)) * 13, 7171 + i) % left.size()]
+	return Data.card_id_any(str(Data.CARDS[id].get("blank", "")))  # The High King is out (he came on his own): blank.
+
+
+## High King of Memory's deathrattle (the user's loop, 2026-11-27): everything starts over from the Book
+## of Tranquility. The Book is whole and castable again, the High Kings leave the enchantment page
+## (and can be cast again once it breaks again), and the Pact's slot is the Pact again.
+func _tranquility_again(p: Dictionary) -> void:
+	var pg: Array = p["book"][Data.ENCHANTMENT]
+	for bid in pg.duplicate():
+		var kings: Array = Data.CARDS[bid].get("breaks_book", [])
+		if kings.is_empty():
+			continue
+		p["broke"].erase(bid)
+		p["legends"].erase(bid)
+		for kn in kings:
+			var kid := Data.card_id_any(str(kn))
+			pg.erase(kid)
+			p["legends"].erase(kid)
+			p["broke"].erase(kid)
+	p["hk_dead"] = []
+
+
+## Player p's High King of Grudges (the book card with the Grudges cycle), or -1.
+static func _grudge_king(p: Dictionary) -> int:
+	for cat in 3:
+		for bid in p["book"][cat]:
+			if Data.CARDS[bid].get("grudge_cycle", false):
+				return bid
+	return -1
+
+
+## High King of Grudges comes into play for player i, free (after his last Memory, or back from High
+## King of Memory's deathrattle). Not if he's already out.
+func _grudges_come(i: int, p: Dictionary, gk: int) -> void:
+	if _legend_anywhere(gk):
+		return
+	p["gr_out"] = true
+	var up: bool = p.get("cast_up", false)
+	var cx: int = p.get("cast_x", 0)
+	p["cast_up"] = false
+	p["cast_x"] = 0
+	_resolve(i, p, gk)
+	p["cast_up"] = up
+	p["cast_x"] = cx
 
 
 ## What the Avatar of Elves' slot casts: her; after she's cast, Elvish Memory; once she has died,
@@ -1446,8 +1590,8 @@ func _avatar_slot(i: int, id: int) -> int:
 	if p.get("eav", 0) == 0:
 		return id
 	if p["eav"] == 2:
-		return Data.card_id_any("Avatar Reconstituted")
-	var memory := Data.card_id_any("Elvish Memory")
+		return Data.card_id_any(str(Data.CARDS[id].get("reconstituted", "Avatar Reconstituted")))
+	var memory := Data.card_id_any(str(Data.CARDS[id].get("memory", "Elvish Memory")))
 	if p["eav_next"] >= 0 and p["eav_died"] and _legend_in_play(i, memory):
 		return p["eav_next"]
 	return memory
@@ -1588,8 +1732,13 @@ func can_cast(i: int, cat: int, slot: int) -> bool:
 	var cd: Dictionary = Data.CARDS[id]
 	if cd.get("legend", false) and not cd.has("alt") and legend_spent(i, id):
 		return false  # A once-a-game legendary with no other side (the Dwarven Artifact): spent.
+	if cd.get("placeholder", false):
+		return false  # A slot still to be designed (the broken Book of Tranquility).
 	if feat_line(p) >= 0 and int(p["feat"][3]) <= 0:
 		return false  # Irencrag Feat: its one spell is spent until the 5 s are up.
+	if Data.is_charge(id, s["mode"]):
+		var cl := line_of(p, cd["c"])
+		return cl >= 0 and p["mana"][cl] >= Data.charge_start(id)  # A charge spell: 3 to start (Missile 4).
 	id = _gold_form(i, id)  # Thrash / Threat: which side comes out.
 	cd = Data.CARDS[id]
 	var tax := _cost_mod(i, id)
@@ -1635,12 +1784,17 @@ func can_cast(i: int, cat: int, slot: int) -> bool:
 		Data.FX_DRAGONSTORM:
 			return _best_dragon(p) >= 0 and creatures_toward_cap(i) < MAX_CREATURES
 		Data.FX_COUNTER, Data.FX_SPELLJACK:
-			return s["players"][1 - i]["cast"] >= 0
+			return s["players"][1 - i]["cast"] >= 0 and counterable(s["players"][1 - i]["cast"], id)
 		Data.FX_GUILE:
 			return _count_creatures(i) > 0
 		Data.FX_CLONE:
 			return _any_creatures() and creatures_toward_cap(i) < MAX_CREATURES
-		Data.FX_RUN_WILD, Data.FX_OVERRUN, Data.FX_FOCUS, Data.FX_GUIDED, Data.FX_SPIRITUALIZE, Data.FX_HONOR, Data.FX_PUMP:
+		Data.FX_RUN_WILD, Data.FX_GUIDED, Data.FX_SPIRITUALIZE, Data.FX_PUMP:
+			return not _nearest_creature(p["x"], p["y"], i, 1 << 40, true, -1, false, false, _would_key(p, id)).is_empty()
+		Data.FX_OVERRUN, Data.FX_HONOR:
+			var wk := _would_key(p, id)
+			return s["cr"].any(func(c): return c["own"] == i and _alive(c) and not has_spell(c, wk))
+		Data.FX_FOCUS:
 			return _count_creatures(i) > 0
 		Data.FX_SPELL:
 			return cd["eff"] in ["mana", "protect"] or not targets(i, p["x"], p["y"], cd["aim"]).is_empty()
@@ -1667,7 +1821,7 @@ func can_cast(i: int, cat: int, slot: int) -> bool:
 		Data.FX_TOKEN:
 			return true  # A token never counts toward the creature limit.
 		Data.FX_GROWTH, Data.FX_RECKLESS:
-			return not _nearest_creature(p["x"], p["y"], i, 1 << 40, true).is_empty()
+			return not _nearest_creature(p["x"], p["y"], i, 1 << 40, true, -1, false, false, _would_key(p, id)).is_empty()
 		Data.FX_THREATEN, Data.FX_INSURRECTION:
 			return not _nearest_creature(p["x"], p["y"], 1 - i, 1 << 40, true, -1, false, true).is_empty()
 	return true
@@ -1729,8 +1883,27 @@ func _start_cast(i: int, p: Dictionary, cat: int, slot: int, want: int) -> void:
 			pay_hybrid(p, cd, paid)  # Any mix of its colours, fullest first.
 		else:
 			p["mana"][line] -= paid
+	var ch: Array = p.get("charge", [])
+	if not ch.is_empty() and Data.is_charge(id, s["mode"]):
+		# A charge spell: X instead of its price (the normal price was taken above: give it back).
+		var cl := line_of(p, cd["c"])
+		p["mana"][cl] += paid - int(ch[3])
+		paid = int(ch[3])
+		p["cast_x"] = paid
+		p["cast_up"] = false
 	p["cast_paid"] = paid
 	p["last_cast"] = id
+	p.erase("tax_next_%d" % int(cd["k"]))  # (A Grudge's tax is paid: gone.)
+	if cd["k"] == Data.CREATURE:
+		if not p.has("cast_types") or cd.get("giant", false):
+			p["cast_types"] = []  # (A Giant cast: the count starts again, with its own type: 11 next.)
+		for ty in cd.get("types", []):
+			if ty == "Shapeshifter":
+				p["cast_types"].append("Shapeshifter%d" % p["cast_types"].size())  # Always a new type.
+			elif not ty in p["cast_types"]:
+				p["cast_types"].append(ty)  # The creature types cast this duel (the Giants).
+	# Runic creatures (the user's word, 2026-11-27): creatures cast from the enchantment page.
+	p["cast_runic"] = cat == Data.ENCHANTMENT and cd["k"] == Data.CREATURE
 	if feat_line(p) >= 0:
 		p["feat"][3] = int(p["feat"][3]) - 1  # Irencrag Feat: the one spell.
 	p["cast_en"] = 0
@@ -1748,6 +1921,8 @@ func _start_cast(i: int, p: Dictionary, cat: int, slot: int, want: int) -> void:
 	p["cast"] = id
 	p["cast_t"] = 0
 	p["cast_len"] = Data.cast_frames(id, paid, s["mode"], s.get("timed_cast", false))
+	if not ch.is_empty() and Data.is_charge(id, s["mode"]):
+		p["cast_len"] = Data.CHARGE_CAST  # Let go: it goes off almost at once.
 	p["face"] = want
 	_fx(p["x"], p["y"], FX_CAST, cd["c"])
 	# Scab-Clan Berserker (either side's): a non-creature spell costs its caster v.
@@ -1837,11 +2012,26 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 	if cd["fx"] == Data.FX_ELF_AVATAR:
 		# The cycle starts over: her slot casts Elvish Memory now.
 		p["eav"] = 1
+		p["eav_av"] = id  # (Which Avatar: of Elves, or of Dwarves.)
 		p["eav_died"] = false
 		p["eav_cast"] = []
 		p["eav_next"] = -1
 	elif cd["fx"] == Data.FX_ELF_MEMORY:
 		_deal_shard(i, p)
+	elif cd.get("grudge_memory", false):
+		# One of High King of Grudges' Memories: cast once; the slot turns to the next.
+		if not p.has("gr_cast"):
+			p["gr_cast"] = []
+		p["gr_cast"].append(id)
+		p["grudge_next"] = int(p.get("grudge_next", 0)) + int(cd.get("grudge_next", 0))  # Body Grudge.
+		if cd.has("next_tax"):
+			# Despair / Hate Grudge: the enemy's next sorcery / creature costs more.
+			var key := "tax_next_%d" % int(cd["next_tax"][0])
+			var foe: Dictionary = s["players"][1 - i]
+			foe[key] = int(foe.get(key, 0)) + int(cd["next_tax"][1])
+		var gk := _grudge_king(p)
+		if gk >= 0 and p["gr_cast"].size() >= Data.CARDS[gk].get("shards", []).size():
+			_grudges_come(i, p, gk)  # The last Memory: High King of Grudges comes into play, free.
 	elif cd.get("avatar_shard", false):
 		# Cast: it's gone for this cycle, and while the Memory lives the next one comes up.
 		p["eav_cast"].append(id)
@@ -1852,6 +2042,15 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 		var x: int = p["x"] + FMath.cos_a(p["face"]) * d / TRIG
 		var y: int = p["y"] + FMath.sin_a(p["face"]) * d / TRIG
 		_spawn_creature(id, i, x, y, p["face"], p["y"])
+		if p.get("cast_runic", false):
+			s["cr"].back()["runic"] = true  # Cast from the enchantment page: a runic creature.
+			p["cast_runic"] = false
+		if Data.is_charge(id, s["mode"]):
+			# Plus South+ charged creature (Magma Giant): X/X.
+			var xc: int = maxi(int(p.get("cast_x", 0)), Data.charge_start(id))
+			s["cr"].back()["p"] = xc
+			s["cr"].back()["t"] = xc
+			p["cast_x"] = 0
 		if int(p.get("cast_en", 0)) > 0:
 			p["cast_en"] = 0
 			var en_c: Dictionary = s["cr"].back()
@@ -1871,7 +2070,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			var ow: Dictionary = s["players"][1 - i]
 			hurt_wizard(1 - i, cd["v"], ow["x"], ow["y"] - ONE, false, true)
 		elif cd["fx"] == Data.FX_HIERARCH:
-			p["life"] = mini(p["life"] + cd["v"], life_cap())  # Loxodon Hierarch.
+			_gain_life(p, cd["v"])  # Loxodon Hierarch.
 			_fx(p["x"], p["y"], FX_HEAL, Data.WHITE)
 		elif cd["fx"] == Data.FX_SOWER:
 			_sower(i, p, s["cr"].back())
@@ -1886,7 +2085,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 		elif cd["fx"] == Data.FX_HELLKITE:
 			_hellkite(i, s["cr"].back(), cd["v"])
 		elif cd["fx"] == Data.FX_MONK:
-			p["life"] = mini(p["life"] + cd["v"], life_cap())  # Venerable Monk.
+			_gain_life(p, cd["v"])  # Venerable Monk.
 			_fx(p["x"], p["y"], FX_HEAL, Data.WHITE)
 		if Data.has_type(id, "Elf"):
 			# Silver Sword / Mail: half an Elf's base power / toughness (rounded up) raises them.
@@ -1941,7 +2140,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			# Reaver Demon arrives: every non-black creature is destroyed (no regenerating).
 			_fx(x, y, FX_WAVE, Data.BLACK)
 			for c in s["cr"].duplicate():
-				if _alive(c) and Data.CARDS[c["card"]]["c"] != Data.BLACK:
+				if _alive(c) and not color_is(c["card"], Data.BLACK, true):
 					_fx(c["x"], c["y"], FX_DRAIN, Data.BLACK)
 					_kill_creature(c, -1, false)
 		if cd["fx"] == Data.FX_MAGMA:
@@ -1952,13 +2151,19 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 					hurt_creature(c, cd["v"] + ember(), -1, i)
 			for k in [1 - i, i]:
 				var w: Dictionary = s["players"][k]
-				hurt_wizard(k, cd["v"] + ember(), w["x"], w["y"] - ONE, false, true)
+				# Plus South+: the enemy can guard it; its caster never can.
+				var guardable: bool = s["mode"] == Data.MODE_SOUTH_PLUS and k != i
+				# (From the Giant, so a guard facing it holds; its caster's hit has no direction to guard.)
+				hurt_wizard(k, cd["v"] + ember(), x if guardable else w["x"], y if guardable else w["y"] - ONE, guardable, true)
 		if p["cast_up"]:
 			var c: Dictionary = s["cr"].back()
 			c["p"] = cd["up_p"]
 			c["t"] = cd["up_t"]
 		return
 	var v: int = cd["v"]
+	if Data.is_charge(id, s["mode"]):
+		v = maxi(int(p.get("cast_x", Data.charge_start(id))), Data.charge_start(id))  # A charge spell: X.
+		p["cast_x"] = 0
 	if cd["c"] == Data.RED and cd["fx"] in [Data.FX_BOLT, Data.FX_FIREBALL, Data.FX_PYROCLASM, Data.FX_INFERNO, Data.FX_FLAME]:
 		v += ember()  # Ember Maw.
 	if cd["k"] == Data.ENCHANTMENT and cd["fx"] != Data.FX_CONTROL:
@@ -1980,6 +2185,11 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			_lose_life(p, v)
 		else:
 			_enchant(p, id)
+			if cd["fx"] == Data.FX_ARTIFACT and cd.has("dur") and (p.get("cast_en", 0) > 0 or p.get("cast_up", false)):
+				# Enabled (or empowered) when cast: one more durability (the Book of Tranquility: 3).
+				for e in p["ench"]:
+					if e[0] == id:
+						e[2] += 1
 		_fx(p["x"], p["y"], FX_MANA, cd["c"])
 		return
 	match cd["fx"]:
@@ -1987,14 +2197,14 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			p["life"] = v  # Blessed Wind: up or down to v.
 			_fx(p["x"], p["y"], FX_HEAL, cd["c"])
 		Data.FX_GAIN_LIFE:
-			p["life"] = mini(p["life"] + v, life_cap())
+			_gain_life(p, v)
 			_fx(p["x"], p["y"], FX_HEAL, cd["c"])
 		Data.FX_EXILE:
 			var c := _nearest_creature(p["x"], p["y"], 1 - i, 1 << 40, true, -1, false, true)
 			if _retro(c, i):
 				c = {}  # Cowardice sent it back.
 			if not c.is_empty():
-				o["life"] = mini(o["life"] + _power(c), life_cap())
+				_gain_life(o, _power(c))
 				_fx(c["x"], c["y"], FX_HEAL, Data.WHITE)
 				_remove_creature(c)
 		Data.FX_SHIELD:
@@ -2053,7 +2263,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 					_fx(c["x"], c["y"], FX_HEAL, Data.GREEN)
 		Data.FX_ESPER_CHARM:
 			# Esper Charm: life, the enemy's newest enchantment, and our gold permanents come back.
-			p["life"] = mini(p["life"] + v, life_cap())
+			_gain_life(p, v)
 			_fx(p["x"], p["y"], FX_HEAL, Data.WHITE)
 			var ej := _newest_non_artifact(o)
 			if ej >= 0:
@@ -2103,7 +2313,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			# Counterspell: the enemy's spell being cast is gone (its mana spent). Spelljack: it goes
 			# off for us instead.
 			var stolen: int = o["cast"]
-			if stolen >= 0:
+			if stolen >= 0 and counterable(stolen, id):
 				o["cast"] = -1
 				_fx(o["x"], o["y"], FX_DRAIN, Data.BLUE)
 				if cd["fx"] == Data.FX_SPELLJACK:
@@ -2142,10 +2352,12 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 				_resolve(i, p, best["card"])
 		Data.FX_PUMP:
 			# Dwarvish Arm Day / Leg Day: +pp/+pt on your creature closest to you until it respawns.
-			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true)
+			var sk := _cast_key(p, id)
+			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true, -1, false, false, sk)
 			if _retro(c, i):
 				c = {}
 			if not c.is_empty():
+				_mark_spell(c, sk)
 				c["tpow"] = c.get("tpow", 0) + int(cd.get("pp", 0))
 				c["ttough"] = c.get("ttough", 0) + int(cd.get("pt", 0))
 				_fx(c["x"], c["y"], FX_HEAL, cd["c"])
@@ -2190,7 +2402,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			# Shard of the Scream: every creature that isn't an Elf, both sides; no wizards.
 			_fx(p["x"], p["y"], FX_WAVE, cd["c"])
 			for c in s["cr"].duplicate():
-				if _alive(c) and not Data.has_type(c["card"], "Elf"):
+				if _alive(c) and not Data.has_type(c["card"], Data.tribe(id)):
 					hurt_creature(c, v, -1, i)
 		Data.FX_DWARF_TRANQ:
 			# Dwarvish Tranquility: every enchantment on both sides (equipment stays), and v life lost
@@ -2241,7 +2453,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 				var before: int = s["shards"].size()
 				_fx(c["x"], c["y"], FX_DRAIN, Data.BLACK)
 				_kill_creature(c, -1, false)
-				p["life"] = mini(p["life"] + tough, life_cap())
+				_gain_life(p, tough)
 				_fx(p["x"], p["y"], FX_HEAL, Data.GREEN)
 				var back: int = -1 if i == 0 else 1
 				for k in range(before, s["shards"].size()):
@@ -2252,7 +2464,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 		Data.FX_DRAIN:
 			if o["st"] != ST_DEAD:
 				_lose_life(o, v)
-				p["life"] = mini(p["life"] + v, life_cap())
+				_gain_life(p, v)
 				_fx(o["x"], o["y"], FX_DRAIN, Data.BLACK)
 				_fx(p["x"], p["y"], FX_HEAL, Data.BLACK)
 		Data.FX_SPELL:
@@ -2261,10 +2473,12 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			_duelyst_spell(i, p, id)
 		Data.FX_RUN_WILD:
 			# Your creature closest to you: trample, regenerate and attacker until it respawns.
-			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true)
+			var sk := _cast_key(p, id)
+			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true, -1, false, false, sk)
 			if _retro(c, i):
 				c = {}  # Cowardice sent it back.
 			if not c.is_empty():
+				_mark_spell(c, sk)
 				c["tkw"] = c.get("tkw", 0) | Data.KW_TRAMPLE
 				c["tregen"] = v
 				c["trole"] = Data.ATTACKER
@@ -2272,8 +2486,10 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 		Data.FX_OVERRUN:
 			# All your creatures: +3/+3, trample, and attack, until they respawn.
 			_fx(p["x"], p["y"], FX_WAVE, cd["c"])
+			var sk := _cast_key(p, id)
 			for c in s["cr"]:
-				if c["own"] == i and _alive(c):
+				if c["own"] == i and _alive(c) and not has_spell(c, sk):
+					_mark_spell(c, sk)
 					c["tbuff"] = c.get("tbuff", 0) + v
 					c["tkw"] = c.get("tkw", 0) | Data.KW_TRAMPLE
 					c["trole"] = Data.ATTACKER
@@ -2282,7 +2498,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 		Data.FX_FLAME:
 			_engulf(i, p["x"], p["y"], v, cd["aim"])
 			if cd.get("heal", 0) > 0:
-				p["life"] = mini(p["life"] + int(cd["heal"]), life_cap())  # Lightning Helix.
+				_gain_life(p, int(cd["heal"]))  # Lightning Helix.
 				_fx(p["x"], p["y"], FX_HEAL, Data.WHITE)
 			if cd.get("cascade", false):
 				_cascade(i, p, cd["cost"], id)  # Bituminous Blast.
@@ -2304,7 +2520,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			_fx(p["x"], p["y"], FX_BOOM, Data.BLACK)
 			var killed := 0
 			for c in s["cr"].duplicate():
-				if _alive(c) and Data.CARDS[c["card"]]["c"] != Data.BLACK:
+				if _alive(c) and not color_is(c["card"], Data.BLACK, true):
 					_fx(c["x"], c["y"], FX_DRAIN, Data.BLACK)
 					_kill_creature(c, -1, false)
 					killed += 1
@@ -2382,19 +2598,24 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 				hurt_wizard(k, v, w["x"], w["y"] - ONE, false, true)
 		Data.FX_GROWTH:
 			# Giant Growth / Monstrous Growth: +v/+v on your creature closest to you, until it respawns.
-			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true)
+			# (Plus South+: the closest one without this spell on it already.)
+			var sk := _cast_key(p, id)
+			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true, -1, false, false, sk)
 			if _retro(c, i):
 				c = {}  # Cowardice sent it back.
 			if not c.is_empty():
+				_mark_spell(c, sk)
 				c["tbuff"] = c.get("tbuff", 0) + v
 				_fx(c["x"], c["y"], FX_HEAL, Data.GREEN)
 		Data.FX_GUIDED, Data.FX_SPIRITUALIZE:
 			# Guided Strike: +v/+0 and first strike; Spiritualize: lifesteal. On your creature closest
 			# to you, until it respawns.
-			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true)
+			var sk := _cast_key(p, id)
+			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true, -1, false, false, sk)
 			if _retro(c, i):
 				c = {}  # Cowardice sent it back.
 			if not c.is_empty():
+				_mark_spell(c, sk)
 				if cd["fx"] == Data.FX_GUIDED:
 					c["tpow"] = c.get("tpow", 0) + v
 					c["tkw"] = c.get("tkw", 0) | Data.KW_FIRST_STRIKE
@@ -2402,20 +2623,26 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 					c["tkw"] = c.get("tkw", 0) | Data.KW_LIFESTEAL
 				_fx(c["x"], c["y"], FX_HEAL, Data.WHITE)
 		Data.FX_HONOR:
-			# Warrior's Honor: each of your creatures +v/+v until it respawns.
+			# Warrior's Honor: each of your creatures +v/+v until it respawns (Plus South+: not one
+			# that already has it).
+			var sk := _cast_key(p, id)
 			for c in s["cr"]:
-				if c["own"] == i and _alive(c):
+				if c["own"] == i and _alive(c) and not has_spell(c, sk):
+					_mark_spell(c, sk)
 					c["tbuff"] = c.get("tbuff", 0) + v
 					c["invest_t"] = c.get("invest_t", 0) + _spell_cost
 					_fx(c["x"], c["y"], FX_HEAL, Data.WHITE)
 		Data.FX_RECKLESS:
 			# Reckless Charge: +v/+0 and haste on your creature closest to you, until it respawns.
-			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true)
+			var sk := _cast_key(p, id)
+			var c := _nearest_creature(p["x"], p["y"], i, 1 << 40, true, -1, false, false, sk)
 			if _retro(c, i):
 				c = {}  # Cowardice sent it back.
 			if not c.is_empty():
+				_mark_spell(c, sk)
 				c["tpow"] = c.get("tpow", 0) + v
 				c["tkw"] = c.get("tkw", 0) | Data.KW_HASTE
+				c["trole"] = Data.ATTACKER  # (The user's, 2026-11-27: it charges, whatever its role.)
 				_fx(c["x"], c["y"], FX_BURN, Data.RED)
 		Data.FX_THREATEN:
 			var c := _nearest_creature(p["x"], p["y"], 1 - i, 1 << 40, true, -1, false, true)
@@ -2573,7 +2800,7 @@ func _cast_spell(i: int, p: Dictionary, cd: Dictionary) -> void:
 					c["dmg"] = maxi(c["dmg"] - v, 0)
 					_fx(c["x"], c["y"], FX_HEAL, cd["c"])
 				else:
-					w["life"] = mini(w["life"] + v, life_cap())
+					_gain_life(w, v)
 					_fx(w["x"], w["y"], FX_HEAL, cd["c"])
 			"destroy":
 				if not c.is_empty():
@@ -2606,7 +2833,7 @@ func _cast_spell(i: int, p: Dictionary, cd: Dictionary) -> void:
 					took = mini(v, w["life"])
 					_lose_life(w, v)
 					_fx(w["x"], w["y"], FX_DRAIN, cd["c"])
-				p["life"] = mini(p["life"] + took, life_cap())
+				_gain_life(p, took)
 				_fx(p["x"], p["y"], FX_HEAL, cd["c"])
 
 
@@ -2698,6 +2925,32 @@ func _spawn_creature(id: int, own: int, x: int, y: int, face: int, caster_y: int
 	s["cr"].append(c)
 	_fx(c["x"], c["y"], FX_SUMMON, cd["c"])
 	var ow: Dictionary = s["players"][own]
+	for wd in s["cr"]:
+		# Essence Warden: another creature came into play, its owner gains life.
+		if wd != c and _alive(wd) and int(Data.CARDS[wd["card"]].get("warden_life", 0)) > 0:
+			var wp: Dictionary = s["players"][wd["own"]]
+			if wp["st"] != ST_DEAD:
+				_gain_life(wp, int(Data.CARDS[wd["card"]]["warden_life"]))
+				_fx(wd["x"], wd["y"], FX_HEAL, Data.GREEN)
+	if int(ow.get("double_next", 0)) > 0 and Data.has_type(id, "Dwarf") and not cd.has("double_next"):
+		# Thane of Training: this Dwarf comes in with three +1/+1 counters.
+		add_counters(c, 3)
+		ow["double_next"] = int(ow["double_next"]) - 1
+		_fx(c["x"], c["y"], FX_HEAL, Data.GREEN)
+	if cd.has("double_next"):
+		ow["double_next"] = int(ow.get("double_next", 0)) + int(cd["double_next"])  # Thane of Training.
+	if cd.get("memories", false) and int(ow.get("grudge_next", 0)) > 0:
+		add_counters(c, int(ow["grudge_next"]))  # High King of Grudges: what Memories of the Body left it.
+		ow["grudge_next"] = 0
+	if cd.get("high_king", false):
+		# A High King takes up one of the enemy's podiums while he's in play (like Elvish Tranquility).
+		c["seal"] = _seal(1 - own)
+		c["seal_of"] = 1 - own
+		c["seal_mine"] = _seal(own)  # And one of its owner's own podiums too (the user's, 2026-11-27).
+	if cd["fx"] == Data.FX_GOYF and s["mode"] == Data.MODE_SOUTH_PLUS:
+		# Tarmogoyf takes its count as +1/+1 counters, and the count starts again.
+		add_counters(c, goyf_meter(own))
+		ow["goyf_mark"] = [s["players"][0]["graveyard"].size(), s["players"][1]["graveyard"].size()]
 	if cd["n"] == "Wraithling":
 		for o in s["cr"]:
 			if o["own"] == own and _alive(o) and Data.CARDS[o["card"]].get("on_wraithling", 0) > 0:
@@ -2712,7 +2965,7 @@ func _spawn_creature(id: int, own: int, x: int, y: int, face: int, caster_y: int
 		_wear(ow, Data.FX_SHIELD_ITEM)
 	for k in cd.get("random_traits", 0):
 		_random_trait(c, k)
-	if cd["c"] == Data.RED:
+	if color_is(id, Data.RED, true):
 		# Foundry Street Goblin: +1/+0 until it respawns for each other red creature of ours summoned.
 		for f in s["cr"]:
 			if f != c and f["own"] == own and _alive(f) and Data.CARDS[f["card"]]["fx"] == Data.FX_FOUNDRY:
@@ -2732,27 +2985,28 @@ func summon_stats(own: int, id: int, preview := false) -> Array:
 	var top_p := 0
 	var top_t := 0
 	for o in s["cr"]:
-		if o["own"] == own and o["st"] != CR_DEAD and Data.has_type(o["card"], "Elf"):
+		if o["own"] == own and o["st"] != CR_DEAD and Data.has_type(o["card"], Data.tribe(id)):
 			elves += 1
 			top_p = maxi(top_p, o["p"] + _obsession(o))
 			top_t = maxi(top_t, o["t"] + _obsession(o))
 	match cd["fx"]:
 		Data.FX_KING_PROSPERITY:
 			# Toughness = our other Elves in play - 3 + our Elvish Prosperities (at least 1).
-			tg = maxi(elves - 3 + count_enchantment(own, Data.FX_PROSPERITY), 1)
+			tg = maxi(elves - 3 + count_enchantment(own, Data.FX_PROSPERITY), cd["t"])  # (High Kings: at least 3.)
 		Data.FX_KING_TRANQ:
 			# Power = our other Elves in play - 3 + our Elvish Tranquilities (at least 1).
-			pw = maxi(elves - 3 + count_enchantment(own, Data.FX_ELF_TRANQ), 1)
+			pw = maxi(elves - 3 + count_enchantment(own, Data.FX_ELF_TRANQ), cd["p"])
 		Data.FX_KING_OBSESSION:
 			# Our highest-power Elf's power (base, Obsessions included) - 3 + our Elvish Obsessions, and
 			# the same from the highest-toughness Elf for his toughness (at least 1 each).
 			var obs := count_enchantment(own, Data.FX_OBSESSION)
-			pw = maxi(top_p - 3 + obs, 1)
-			tg = maxi(top_t - 3 + obs, 1)
+			pw = maxi(top_p - 3 + obs, cd["p"])
+			tg = maxi(top_t - 3 + obs, cd["t"])
 		Data.FX_GOYF:
 			if preview:
-				pw += goyf_types()
-				tg += goyf_types()
+				var g := goyf_meter(own) if s["mode"] == Data.MODE_SOUTH_PLUS else goyf_types()
+				pw += g
+				tg += g
 		Data.FX_SERRA_AVATAR:
 			if preview:
 				var w: Dictionary = s["players"][own]
@@ -2762,7 +3016,9 @@ func summon_stats(own: int, id: int, preview := false) -> Array:
 			# +v/+v per different Elf card (a King counts 2): Avatar of Elves counts the ones in our
 			# graveyard (died this duel), Avatar Reconstituted the ones summoned this duel.
 			var pl: Dictionary = s["players"][own]
-			var n: int = cd["v"] * _elf_count(pl["graveyard"] if cd["fx"] == Data.FX_ELF_AVATAR else pl["summoned"])
+			var n: int = cd["v"] * _elf_count(pl["graveyard"] if cd["fx"] == Data.FX_ELF_AVATAR else pl["summoned"], Data.tribe(id))
+			if preview and cd.get("memories", false):
+				n += int(pl.get("grudge_next", 0))  # (Memories of the Body: counters it will get.)
 			pw += n
 			tg += n
 	return [pw, tg]
@@ -2933,7 +3189,7 @@ func _radius(c: Dictionary) -> int:
 ## Damage creature c deals: doubled under its controller's Gratuitous Violence (not its power,
 ## everything it deals: blows, shots, Tephraderm's reflection).
 func _dealt(c: Dictionary, dmg: int) -> int:
-	if dmg > 0 and Data.CARDS[c["card"]]["c"] == Data.RED:
+	if dmg > 0 and color_is(c["card"], Data.RED, true):
 		dmg += ember()  # Ember Maw: red sources hit harder.
 	return dmg * 2 if has_enchantment(c["own"], Data.FX_VIOLENCE) else dmg
 
@@ -2985,6 +3241,7 @@ func role_of(c: Dictionary) -> int:
 ## Ends everything a creature was given "until it respawns" (it's re-forming at its portal).
 func _clear_until_respawn(c: Dictionary) -> void:
 	c["invest_t"] = 0
+	c["tspells"] = []
 	c["ttough"] = 0
 	c["tkw"] = 0
 	c["tregen"] = 0
@@ -3016,10 +3273,10 @@ func _power(c: Dictionary) -> int:
 	# Fate Enchantment 8: every creature's base power is 1 (buffs still add on top).
 	var base: int = 1 if ench_field(0, "one_power") + ench_field(1, "one_power") > 0 else c["p"] + _shadow(c) + _obsession(c) + _goyf(c) + _serra(c) + _dwarf_podium(c) + _pride(c) + _nobilis(c)
 	var own: int = c["own"]
-	var black := int(Data.CARDS[c["card"]]["c"] == Data.BLACK)
+	var black := int(color_is(c["card"], Data.BLACK, true))
 	return maxi(0, base + (c.get("gp", 3) if c["grow"] > 0 else 0) + ench_amount(own, Data.FX_CRUSADE) \
 		+ ench_amount(own, Data.FX_UNHOLY) + black * count_enchantment(own, Data.FX_BAD_MOON) + c.get("tbuff", 0) \
-		+ c.get("tpow", 0) + c.get("focus", 0) + c.get("perm", 0) + c.get("pp", 0) + _goblin_bonus(c) + _glaives(c) \
+		+ c.get("tpow", 0) + c.get("focus", 0) + c.get("perm", 0) + c.get("ctr", 0) + c.get("pp", 0) + _goblin_bonus(c) + _glaives(c) \
 		+ (int(Data.CARDS[c["card"]].get("infil_pow", 0)) if Data.CARDS[c["card"]].has("infil_pow") and infiltrated(c) else 0) \
 		+ _duelyst_pow(c))
 
@@ -3067,23 +3324,35 @@ func _shadow(c: Dictionary) -> int:
 
 
 func _goyf(c: Dictionary) -> int:
-	if Data.CARDS[c["card"]]["fx"] != Data.FX_GOYF:
-		return 0
+	if Data.CARDS[c["card"]]["fx"] != Data.FX_GOYF or s["mode"] == Data.MODE_SOUTH_PLUS:
+		return 0  # (Plus South+: it got its counters when it was summoned instead.)
 	return goyf_types()
+
+
+## Plus South+ Tarmogoyf (the user's rule, 2026-11-27): when one is summoned it takes +1/+1 counters
+## for the types among the cards put in either graveyard since its owner's last Tarmogoyf (or the
+## duel's start), and the count starts again from there. Owner own's count right now.
+func goyf_meter(own: int) -> int:
+	return goyf_types(s["players"][own].get("goyf_mark", [0, 0]))
 
 
 ## Tarmogoyf's count over both graveyards: sorcery and enchantment (1 each if any are there) plus
 ## every different creature type (Goblin, Elf, Hawk...; a card only ever counts its first type).
 ## "Creature" itself doesn't count, and there's no top.
-func goyf_types() -> int:
+func goyf_types(from := [0, 0]) -> int:
 	var kinds := 0
 	var seen := {}
-	for pl in s["players"]:
-		for id in pl["graveyard"]:
+	for k in s["players"].size():
+		var pl: Dictionary = s["players"][k]
+		var gy: Array = pl["graveyard"]
+		for j in range(mini(int(from[k]), gy.size()), gy.size()):
+			var id: int = gy[j]
 			var cd: Dictionary = Data.CARDS[id]
 			if cd["k"] == Data.CREATURE:
 				var types: Array = cd.get("types", [])
-				if not types.is_empty():
+				if "Shapeshifter" in types:
+					seen["Shapeshifter%d_%d" % [k, j]] = true  # A Shapeshifter is always a type of its own.
+				elif not types.is_empty():
 					seen[types[0]] = true
 			else:
 				kinds |= 1 << int(cd["k"])
@@ -3103,21 +3372,27 @@ func _obsession(c: Dictionary) -> int:
 ## The Obsession bonus a creature card id of player own's gets (see _obsession); `me` is the creature
 ## itself if it's in play (it never counts itself).
 func elf_bonus(own: int, id: int, me := {}) -> int:
-	if Data.CARDS[id]["fx"] == Data.FX_KING_OBSESSION or not Data.has_type(id, "Elf"):
+	if Data.CARDS[id]["fx"] == Data.FX_KING_OBSESSION:
 		return 0
-	var n := ench_amount(own, Data.FX_OBSESSION)
+	var n := 0
+	for e in s["players"][own]["ench"]:
+		if Data.CARDS[e[0]]["fx"] == Data.FX_OBSESSION and not ench_off(own, e) and Data.has_type(id, Data.tribe(e[0])):
+			n += Data.CARDS[e[0]].get("amt", 1)  # (A Dwarvish Obsession pumps Dwarves.)
 	for o in s["cr"]:
-		if o["own"] == own and o["st"] != CR_DEAD and o != me \
+		if o["own"] == own and o["st"] != CR_DEAD and o != me and Data.has_type(id, Data.tribe(o["card"])) \
 				and Data.CARDS[o["card"]]["fx"] in [Data.FX_KING_OBSESSION, Data.FX_RECONSTITUTED]:
 			n += 1  # A King of Obsession or Avatar Reconstituted: one more, for the other Elves.
+		elif o["own"] == own and o["st"] != CR_DEAD and (o != me or Data.CARDS[o["card"]].get("lord_self", false)) and Data.CARDS[o["card"]].get("lord", 0) > 0 \
+				and _lord_covers(o["card"], id):
+			n += int(Data.CARDS[o["card"]]["lord"])  # A lord (High King of the Pact: Ogres, itself too) +1/+1.
 	return n
 
 
 func _toughness(c: Dictionary) -> int:
 	var own: int = c["own"]
-	var black := int(Data.CARDS[c["card"]]["c"] == Data.BLACK)
+	var black := int(color_is(c["card"], Data.BLACK, true))
 	return c["t"] + _shadow(c) + _obsession(c) + _goyf(c) + _orator(c) + _serra(c) + _dwarf_podium(c) + _pride(c) + (c.get("gp", 3) if c["grow"] > 0 else 0) + ench_amount(own, Data.FX_CRUSADE) \
-		+ black * count_enchantment(own, Data.FX_BAD_MOON) + c.get("tbuff", 0) + c.get("ttough", 0) + c.get("focus", 0) + c.get("perm", 0) + c.get("pt", 0) + _goblin_bonus(c) \
+		+ black * count_enchantment(own, Data.FX_BAD_MOON) + c.get("tbuff", 0) + c.get("ttough", 0) + c.get("focus", 0) + c.get("perm", 0) + c.get("ctr", 0) + c.get("pt", 0) + _goblin_bonus(c) \
 		+ (_aura_count(own, "dervish_t") if Data.has_type(c["card"], "Dervish") else 0)
 
 
@@ -3135,15 +3410,17 @@ func find_creature(id: int) -> Dictionary:
 ## Nearest living, solid creature of `owner` within `max_d` (sub units) of (x, y).
 ## `include_forming` counts ones still appearing at their portal; `skip_color` leaves out a
 ## colour; `skip_frozen` leaves out frozen ones.
-func _nearest_creature(x: int, y: int, owner: int, max_d: int, include_forming: bool, skip_color := -1, skip_frozen := false, skip_hexproof := false) -> Dictionary:
+func _nearest_creature(x: int, y: int, owner: int, max_d: int, include_forming: bool, skip_color := -1, skip_frozen := false, skip_hexproof := false, skip_spell := -1) -> Dictionary:
 	var best := {}
 	var best_d := max_d * max_d if max_d < (1 << 30) else (1 << 62)
 	for c in s["cr"]:
 		if c["own"] != owner or not _alive(c):
 			continue
+		if skip_spell >= 0 and has_spell(c, skip_spell):
+			continue  # Plus South+: it already has this spell on it.
 		if not include_forming and c["st"] == CR_FORM:
 			continue
-		if skip_color >= 0 and Data.CARDS[c["card"]]["c"] == skip_color:
+		if skip_color >= 0 and color_is(c["card"], skip_color, true):  # (A Shapeshifter is spared too.)
 			continue
 		if skip_frozen and c["frozen"] > 0:
 			continue
@@ -3283,7 +3560,7 @@ func _lifesteal(c: Dictionary, dealt: int) -> void:
 	if dealt > 0 and not c.is_empty() and has_kw(c, Data.KW_LIFESTEAL):
 		var w: Dictionary = s["players"][c["own"]]
 		if w["st"] != ST_DEAD:
-			w["life"] = mini(w["life"] + dealt, life_cap())
+			_gain_life(w, dealt, Data.CARDS[c["card"]].get("overflow", [Data.WHITE]))
 			_fx(w["x"], w["y"], FX_HEAL, Data.BLACK)
 
 
@@ -3299,6 +3576,8 @@ func _kill_creature(c: Dictionary, killer_id: int, can_regen := true) -> void:
 		c.erase("egg_of")
 		c["egg_dead"] = true
 		can_regen = false
+	if int(c.get("ctr", 0)) < 0 and c["t"] + int(c["ctr"]) <= 0:
+		can_regen = false  # -1/-1 counters took all its toughness: nothing to regenerate.
 	var regen: int = Data.CARDS[c["card"]].get("regen", 0)
 	if regen <= 0:
 		regen = c.get("tregen", 0)  # Granted until it respawns (Run Wild).
@@ -3396,6 +3675,25 @@ func _kill_creature(c: Dictionary, killer_id: int, can_regen := true) -> void:
 		_krovikan_release(c)  # What it took dies with it.
 	if Data.CARDS[c["card"]].get("eternal", false):
 		owner_p["eternal_died"] = true  # Eternal Dragon: the next one costs 5.
+	if int(c.get("seal", -1)) >= 0:
+		s["players"][int(c["seal_of"])]["sealed"].erase(c["seal"])  # A High King died: the podium is free.
+		c["seal"] = -1
+	if int(c.get("seal_mine", -1)) >= 0:
+		s["players"][1 - int(c["seal_of"])]["sealed"].erase(c["seal_mine"])  # And his owner's.
+		c["seal_mine"] = -1
+	if Data.CARDS[c["card"]].get("high_king", false) and not c["card"] in owner_p.get("hk_dead", []):
+		if not owner_p.has("hk_dead"):
+			owner_p["hk_dead"] = []
+		owner_p["hk_dead"].append(c["card"])
+	if Data.CARDS[c["card"]].has("breaks_id") and Data.CARDS[c["card"]]["k"] == Data.CREATURE and not c["card"] in owner_p["broke"]:
+		owner_p["broke"].append(c["card"])  # High King of the Pact died for good: its slot is High King of Memory.
+	if Data.CARDS[c["card"]].get("memory_rattle", false):
+		_tranquility_again(owner_p)
+	if Data.CARDS[c["card"]].get("grudge_cycle", false):
+		# High King of Grudges died: his slot starts over with the four Grudges, in a new random order.
+		owner_p["gr_cast"] = []
+		owner_p["gr_loops"] = int(owner_p.get("gr_loops", 0)) + 1  # (So the new order differs.)
+		owner_p["legends"].erase(c["card"])
 	if Data.CARDS[c["card"]]["fx"] == Data.FX_ELF_AVATAR:
 		owner_p["eav_died"] = true  # She splits into her shards.
 	elif Data.CARDS[c["card"]]["fx"] == Data.FX_ELF_MEMORY and owner_p.get("eav_cast", []).size() >= Data.AVATAR_SHARDS.size():
@@ -3625,6 +3923,8 @@ func _titan_strike(c: Dictionary, dmg: int) -> void:
 
 
 func _respawn_grow(c: Dictionary) -> void:
+	if int(Data.CARDS[c["card"]].get("respawn_ctr", 0)) != 0:
+		add_counters(c, int(Data.CARDS[c["card"]]["respawn_ctr"]))  # High King of the Pact: -1/-1 each time.
 	# Pendrell Mists (either side's, each one): respawning costs its controller 1 mana, or it's
 	# destroyed.
 	for k in 2:
@@ -3714,13 +4014,16 @@ func _elf_avatar(i: int, p: Dictionary, c: Dictionary) -> void:
 
 
 ## The different Elf cards in `cards` (p["summoned"], p["graveyard"]...), a King counting 2.
-func _elf_count(cards: Array) -> int:
+func _elf_count(cards: Array, tribe := "Elf") -> int:
 	var n := 0
 	var seen := []
 	for id in cards:
-		if Data.has_type(id, "Elf") and not id in seen:
+		if Data.has_type(id, tribe) and not id in seen:
 			seen.append(id)
 			var fx: int = Data.CARDS[id]["fx"]
+			if tribe != "Elf":
+				n += int(Data.CARDS[id].get("grudge", 1))  # High King of Grudges: every Dwarf +1 (High Kings too).
+				continue
 			n += 2 if fx in [Data.FX_KING_PROSPERITY, Data.FX_KING_TRANQ, Data.FX_KING_OBSESSION] else 1
 	return n
 
@@ -4050,6 +4353,11 @@ func _tick_creature(c: Dictionary) -> void:
 					elves += 1
 			if elves > 0:
 				_drop_mana_shards(c, cd["c"], elves)
+	if int(c.get("stagger", 0)) > 0:
+		c["stagger"] -= 1
+		if c["st"] in [CR_MOVE, CR_ATTACK]:
+			c["st_t"] -= 1  # Hit by a spell: it stands there reacting (a swing waits where it was).
+			return
 	var spd := _speed(c)
 	match c["st"]:
 		CR_FORM:
@@ -4058,7 +4366,7 @@ func _tick_creature(c: Dictionary) -> void:
 				c["st_t"] = 0
 		CR_VANISH:
 			if c["st_t"] >= Data.VANISH_FRAMES and ((cd.get("dies_on_respawn", false) and not c.get("keep", false)) \
-					or (cd.get("token", false) and s["mode"] == Data.MODE_SOUTH)):
+					or (cd.get("token", false) and Data.rules_mode(s["mode"]) == Data.MODE_SOUTH)):
 				# Woodland Druid, and every token in Plus South: it doesn't come back, it dies.
 				_kill_creature(c, -1, false)
 				return
@@ -4306,8 +4614,8 @@ func _fight_round(a: Dictionary, b: Dictionary, mutual: bool) -> void:
 
 ## King of Prosperity struck this round: shards behind him (away from foe), one per health left.
 func _prosperity_shards(c: Dictionary, foe: Dictionary) -> void:
-	if Data.CARDS[c["card"]]["fx"] != Data.FX_KING_PROSPERITY or not _alive(c):
-		return
+	if Data.CARDS[c["card"]]["fx"] != Data.FX_KING_PROSPERITY or not _alive(c) or Data.CARDS[c["card"]].get("no_shards", false):
+		return  # (High King of Prosperity has lifelink instead.)
 	var n: int = _toughness(c) - c["dmg"]
 	var u := FMath.unit(c["x"] - foe["x"], c["y"] - foe["y"])
 	if u[0] == 0 and u[1] == 0:
@@ -4399,7 +4707,9 @@ func _creature_strike(c: Dictionary, t: Array) -> void:
 			return
 		var before: int = s["players"][w]["life"]
 		# Against aura the creature's base power counts double.
-		var landed := hurt_wizard(w, dmg, c["x"], c["y"], true, false, clampi(c["p"], 0, dmg), c["id"])
+		# Plus South+ (the user's rule, 2026-11-27): a dodge can't slip a creature's blow (a guard still can).
+		var no_slip: bool = s["mode"] == Data.MODE_SOUTH_PLUS
+		var landed := hurt_wizard(w, dmg, c["x"], c["y"], true, no_slip, clampi(c["p"], 0, dmg), c["id"])
 		var lost: int = before - s["players"][w]["life"]
 		_lifesteal(c, lost)
 		_no_mercy(w, c, lost)
@@ -4564,14 +4874,14 @@ func _duelyst_run(i: int, c: Dictionary, effects: Array) -> void:
 			"heal":
 				for t in _duelyst_targets(i, c, str(e.get("who", "")), e, k):
 					if not t.has("card") and t["st"] != ST_DEAD:
-						t["life"] = mini(t["life"] + n, life_cap())
+						_gain_life(t, n)
 						_fx(t["x"], t["y"], FX_HEAL, -1)
 						_healed()
 			"drain":
 				var o: Dictionary = s["players"][1 - i]
 				if o["st"] != ST_DEAD:
 					_lose_life(o, n)
-					s["players"][i]["life"] = mini(s["players"][i]["life"] + n, life_cap())
+					_gain_life(s["players"][i], n)
 					_fx(o["x"], o["y"], FX_DRAIN, Data.BLACK)
 			"buff":
 				for t in _duelyst_targets(i, c, str(e.get("who", "")), e, k):
@@ -4776,7 +5086,7 @@ func _duelyst_run(i: int, c: Dictionary, effects: Array) -> void:
 					var ow: Dictionary = s["players"][t["own"]]
 					_kill_creature(t, -1, false)
 					if ow["st"] != ST_DEAD:
-						ow["life"] = mini(ow["life"] + left, life_cap())  # Martyrdom.
+						_gain_life(ow, left)  # Martyrdom.
 						_healed()
 			"double_health":
 				for t in _duelyst_targets(i, c, str(e.get("who", "")), e, k):
@@ -5908,19 +6218,43 @@ func _hatch(c: Dictionary) -> void:
 
 ## Duelyst artifacts: each loses 1 durability when its wizard takes damage, and breaks at 0.
 func _wear_artifacts(p: Dictionary) -> void:
+	var blocked: bool = int(p.get("guard_hit", -1)) == s["frame"]
 	for e in p["ench"].duplicate():
-		if Data.CARDS[e[0]]["fx"] != Data.FX_ARTIFACT:
-			continue
-		e[2] -= 1
-		if e[2] <= 0:
-			p["ench"].erase(e)
-			p["graveyard"].append(e[0])  # Broken.
-			_fx(p["x"], p["y"], FX_BURN, -1)
-			if Data.CARDS[e[0]].has("on_break"):
-				var bi: int = s["players"].find(p)
-				_duelyst_effects(bi, {"x": p["x"], "y": p["y"], "id": -1 - bi}, Data.CARDS[e[0]]["on_break"])  # The Releaser.
+		if Data.CARDS[e[0]]["fx"] == Data.FX_ARTIFACT:
+			if blocked and Data.CARDS[e[0]].get("wear_guard", false):
+				continue  # (A blocked hit already cost the Book of Tranquility its 1.)
+			_wear_artifact(p, e)
 	if ench_field(s["players"].find(p), "twin") + ench_field(s["players"].find(p), "grimwar") <= 0:
 		p["twin_fang"] = 0  # What Twin Fang / Soul Grimwar built up goes with them.
+
+
+## Player p's artifacts that also wear when they guard a hit ("wear_guard") or land a punch
+## ("wear_punch"): the Book of Tranquility (the user's, 2026-11-27).
+func _wear_artifacts_on(p: Dictionary, key: String) -> void:
+	for e in p["ench"].duplicate():
+		if Data.CARDS[e[0]]["fx"] == Data.FX_ARTIFACT and Data.CARDS[e[0]].get(key, false):
+			_wear_artifact(p, e)
+
+
+## Artifact entry e of player p loses 1 durability; at 0 it breaks (and whatever its breaking does).
+func _wear_artifact(p: Dictionary, e: Array) -> void:
+	e[2] -= 1
+	if e[2] <= 0:
+		p["ench"].erase(e)
+		p["graveyard"].append(e[0])  # Broken.
+		_fx(p["x"], p["y"], FX_BURN, -1)
+		if Data.CARDS[e[0]].has("breaks_id") and not e[0] in p["broke"]:
+			p["broke"].append(e[0])  # The Book of Tranquility: its slot is the placeholder now.
+		for kn in Data.CARDS[e[0]].get("breaks_book", []):
+			# The Book of Tranquility breaking: its High Kings join the spell book's enchantment page
+			# (cast for their cost; legendary, so each once a game).
+			var kid := Data.card_id_any(str(kn))
+			var pg: Array = p["book"][Data.ENCHANTMENT]
+			if kid >= 0 and not kid in pg and pg.size() < Data.SLOTS * Data.PAGES:
+				pg.append(kid)
+		if Data.CARDS[e[0]].has("on_break"):
+			var bi: int = s["players"].find(p)
+			_duelyst_effects(bi, {"x": p["x"], "y": p["y"], "id": -1 - bi}, Data.CARDS[e[0]]["on_break"])  # The Releaser.
 
 
 ## Twin Fang: player i's creature or general took damage, so i's punches get +2 more (while it lasts).
@@ -6148,6 +6482,8 @@ func _tick_shots() -> void:
 			_sorcery_now = sh.get("sorc", false)
 			_spell_colors = sh.get("cols", [])
 			var dealt := hurt_creature(c, sh["dmg"], sh.get("src", -1), -1 if sh.has("src") else int(sh["own"]))
+			if not sh.has("src"):
+				_stagger(c)  # A spell's shot: it reacts.
 			_sorcery_now = false
 			_spell_colors = []
 			if sh.has("src"):
@@ -6168,6 +6504,7 @@ func _explode(sh: Dictionary) -> void:
 	for c in s["cr"].duplicate():
 		if c["own"] == foe and _alive(c) and FMath.dist2(sh["x"], sh["y"], c["x"], c["y"]) <= r * r:
 			hurt_creature(c, Data.FIREBALL_SPLASH_DMG, -1, int(sh["own"]))
+			_stagger(c)
 	var w: Dictionary = s["players"][foe]
 	if FMath.dist2(sh["x"], sh["y"], w["x"], w["y"]) <= r * r and w["hurt"] < 12:
 		hurt_wizard(foe, Data.FIREBALL_SPLASH_DMG, sh["x"], sh["y"], true, false, 0, -1, int(sh["own"]))
@@ -6250,6 +6587,86 @@ func _tick_feat(p: Dictionary) -> void:
 		p["mana"][k] = mini(p["mana"][k], int(ft[2]))  # The extra is gone.
 		p["mana_t"][k] = 0
 		p["feat"] = []
+
+
+## Creature c was hit by a spell (buff or damage): it stands still for Data.SPELL_STAGGER frames.
+static func _stagger(c: Dictionary) -> void:
+	c["stagger"] = Data.SPELL_STAGGER
+
+
+## What a spell could change on each creature (id -> its numbers), to see what it touched.
+func _spell_marks() -> Dictionary:
+	var m := {}
+	for c in s["cr"]:
+		if _alive(c):
+			m[c["id"]] = [c["dmg"], c.get("tbuff", 0), c.get("tpow", 0), c.get("ttough", 0), c.get("tkw", 0),
+				c.get("trole", -1), c.get("tregen", 0), c.get("pp", 0), c.get("pt", 0), c.get("ctr", 0),
+				c.get("focus", 0), c.get("perm", 0), c.get("tfly", false), c.get("tinv", false), c["p"], c["t"],
+				c["frozen"], c.get("tspells", []).size()]
+	return m
+
+
+## Every creature still here whose numbers a spell just changed reacts (_stagger).
+func _stagger_changed(before: Dictionary) -> void:
+	var now := _spell_marks()
+	for c in s["cr"]:
+		if before.has(c["id"]) and now.has(c["id"]) and before[c["id"]] != now[c["id"]]:
+			_stagger(c)
+
+
+## True if creature card id counts as colour col for an effect. A Shapeshifter is every colour when
+## that helps it (Bad Moon, Ember Maw, being spared by "non-black" or "not black" effects) and none
+## when it would hurt it (the user's rule, 2026-11-27): pass helps = whether being col is good for it.
+static func color_is(id: int, col: int, helps: bool) -> bool:
+	if "Shapeshifter" in Data.CARDS[id].get("types", []):
+		return helps
+	return Data.CARDS[id]["c"] == col
+
+
+## Counters (the user's, 2026-11-27): +1/+1 counters on creature c (n < 0 for -1/-1 ones). They're
+## part of the creature for good: respawns and regenerating keep them, and they aren't spells (the
+## one-copy rule doesn't touch them). c["ctr"] is the net count.
+static func add_counters(c: Dictionary, n: int) -> void:
+	if n != 0:
+		c["ctr"] = int(c.get("ctr", 0)) + n
+
+
+## Plus South+ (the user's rule, 2026-11-27): a spell can be on a creature only once (until it
+## respawns). Its key is the spell (a multi-spell's forms count as one) times two, plus 1 when cast
+## empowered: an empowered copy can join a plain one, never a second of either. -1 elsewhere.
+func _spell_key(id: int, up: bool) -> int:
+	if s["mode"] != Data.MODE_SOUTH_PLUS:
+		return -1
+	var n := str(Data.CARDS[id]["n"])
+	var plus := n.find(" +")
+	if plus > 0 and Data.card_id(n.substr(0, plus)) >= 0:
+		id = Data.card_id(n.substr(0, plus))  # Monstrous Growth +6 is Monstrous Growth.
+	return id * 2 + (1 if up else 0)
+
+
+## The key of the spell player p is resolving now (its empowered flag as cast).
+func _cast_key(p: Dictionary, id: int) -> int:
+	return _spell_key(id, p.get("cast_up", false))
+
+
+## The key spell `id` would have if player p cast it now (for can_cast: empowered with the mana).
+func _would_key(p: Dictionary, id: int) -> int:
+	var cd: Dictionary = Data.CARDS[id]
+	return _spell_key(id, cd.has("up_cost") and hybrid_mana(p, cd) >= int(cd["up_cost"]))
+
+
+## True if spell key k is already on creature c.
+static func has_spell(c: Dictionary, k: int) -> bool:
+	return k >= 0 and k in c.get("tspells", [])
+
+
+## Creature c now carries spell key k (until it respawns).
+static func _mark_spell(c: Dictionary, k: int) -> void:
+	if k < 0:
+		return
+	if not c.has("tspells"):
+		c["tspells"] = []
+	c["tspells"].append(k)
 
 
 ## The line player p's next large crystal is due to feed (the one after the last taken).

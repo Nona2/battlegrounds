@@ -25,7 +25,7 @@ import os
 import re
 
 from openpyxl import Workbook, load_workbook
-from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.styles import Alignment, Border, Font, GradientFill, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -150,8 +150,48 @@ def read_base_cards():
             "size": SIZES[c["size"]] if creature else None,
             "text": c["txt"], "source": "Built-in (form of a multi-spell)" if c.get("hidden") else "Built-in",
             "rank": None,
+            # Two-colour cards: either colour (hybrid) or both (gold, each colour's share).
+            "hybrid": c.get("hybrid"), "pay": c.get("pay"),
         })
     return rows
+
+
+def colours_of(r):
+    """The card's colours, its own first: [c] for a plain card, both for hybrid / gold."""
+    own = r["color"]
+    if r.get("pay"):
+        return [own] + [pc[0] for pc in r["pay"] if pc[0] != own]
+    if r.get("hybrid"):
+        return [own] + [c for c in r["hybrid"] if c != own]
+    return [own]
+
+
+def colour_label(r):
+    """'Red', 'Red / Green (hybrid)' or 'Red + White (gold)' (its own colour first, so the
+    Summary's "Red*" still counts it under red)."""
+    cols = [c.capitalize() for c in colours_of(r)]
+    if r.get("pay"):
+        return " + ".join(cols) + " (gold)"
+    if r.get("hybrid"):
+        return " / ".join(cols) + " (hybrid)"
+    return cols[0]
+
+
+def mana_label(r):
+    """'5 Red', '5 Red or Green', '1 Red + 1 White'."""
+    if r.get("pay"):
+        return " + ".join("%d %s" % (pc[1], pc[0].capitalize()) for pc in r["pay"])
+    if r.get("hybrid"):
+        return "%d %s" % (r["cost"], " or ".join(c.capitalize() for c in colours_of(r)))
+    return "%d %s" % (r["cost"], r["color"].capitalize())
+
+
+def colour_fill(r):
+    """The colour cell: solid for one colour, a blend of its colours for hybrid / gold."""
+    cols = colours_of(r)
+    if len(cols) == 1:
+        return PatternFill("solid", fgColor=FILLS[cols[0]][0])
+    return GradientFill(degree=0, stop=[FILLS[c][0] for c in cols])
 
 
 def read_custom_cards():
@@ -305,12 +345,20 @@ def write_final(wb, rows, border, kept):
                              r["role"], r.get("types") or None, r["keywords"] or None, r["fly"], r["up"],
                              r["legend"], r["slot"], r["speed"], r["size"], r["text"]])
     text_col = FINAL_HEADERS.index("Card text") + 1
+    by_card = {r["name"]: r for r in rows}
     for vals in kept:
         if all(v is None or v == "" for v in vals):
             continue
+        vals = list(vals)
+        # Hybrid / gold cards (asked for, 2026-11-27): only their Colour and Mana cells, and only
+        # while the Colour cell still says the plain colour the exporter first wrote (an edit stays).
+        base = by_card.get(FINAL_BASE.get(str(vals[0]), str(vals[0])))
+        if base and len(colours_of(base)) > 1 and len(vals) > 4 and str(vals[1] or "") == base["color"].capitalize():
+            vals[1] = colour_label(base)
+            vals[4] = mana_label(base)
         sh.append(vals)
         row = sh.max_row
-        colour = str(vals[1] or "").upper() if len(vals) > 1 else ""
+        colour = str(vals[1] or "").split(" ")[0].upper() if len(vals) > 1 else ""
         strong, light, ink = FILLS.get(colour, ("FFFFFF", "FFFFFF", "000000"))
         for col in range(1, len(FINAL_HEADERS) + 1):
             cell = sh.cell(row=row, column=col)
@@ -322,6 +370,11 @@ def write_final(wb, rows, border, kept):
             cell = sh.cell(row=row, column=2)
             cell.fill = PatternFill("solid", fgColor=strong)
             cell.font = Font(name=FONT, bold=True, color=ink)
+            if base and str(vals[1]) == colour_label(base) and len(colours_of(base)) > 1:
+                cell.fill = colour_fill(base)
+                cell.font = Font(name=FONT, bold=True, color="000000")
+                gold = Side(style="medium", color="B8860B")
+                cell.border = Border(left=gold, right=gold, top=gold, bottom=gold)
     for col, w in enumerate(WIDTHS[:len(FINAL_HEADERS)], start=1):
         sh.column_dimensions[get_column_letter(col)].width = w
     sh.row_dimensions[1].height = 32
@@ -381,8 +434,8 @@ def main():
     for r in rows:
         rank = r["rank"]
         ws.append([
-            r["name"], r["color"].capitalize(), r["kind"], r["cost"],
-            "%d %s" % (r["cost"], r["color"].capitalize()), r["cast"], r["power"], r["tough"], r["role"],
+            r["name"], colour_label(r), r["kind"], r["cost"],
+            mana_label(r), r["cast"], r["power"], r["tough"], r["role"],
             r.get("types") or None, r["keywords"] or None, r["fly"], r["up"], r["legend"], r["slot"], r["speed"], r["size"],
             r["text"], r["source"], rank,
             "Yes" if rank <= 12 else "No", "Yes" if rank <= 6 else "No", "Yes" if rank <= 4 else "No",
@@ -398,8 +451,13 @@ def main():
                                        wrap_text=col == text_col)
         ws.cell(row=row, column=1).font = Font(name=FONT, bold=True)
         colour_cell = ws.cell(row=row, column=2)
-        colour_cell.fill = PatternFill("solid", fgColor=strong)
-        colour_cell.font = Font(name=FONT, bold=True, color=ink)
+        colour_cell.fill = colour_fill(r)
+        multi = len(colours_of(r)) > 1
+        # Gold and hybrid: dark bold text with a gold-brown edge, so they stand out from single colours.
+        colour_cell.font = Font(name=FONT, bold=True, color="000000" if multi else ink)
+        if multi:
+            gold = Side(style="medium", color="B8860B")
+            colour_cell.border = Border(left=gold, right=gold, top=gold, bottom=gold)
 
     for col, w in enumerate(WIDTHS, start=1):
         ws.column_dimensions[get_column_letter(col)].width = w
@@ -409,7 +467,7 @@ def main():
     last = ws.max_row
     notes = [
         "Generated from scripts/sim/data.gd and data/custom_creatures.json by tools/export_spells.py. Edit cards there (or in the Card Workshop), then re-run the script.",
-        "Cost is paid in mana of the card's own colour only. Cast time: 1 s for every spell unless the card has its own. Speed: every creature walks at 7, haste at 10 (+50%). Empowered: cost: power/toughness of the bigger cast.",
+        "Cost is paid in the card's own colour; hybrid cards (Red / Green) take either colour, gold cards (Red + White) need each colour's share (the Mana column), and their Colour cell blends their colours with a gold edge. Cast time: 1 s for every spell unless the card has its own. Speed: every creature walks at 7, haste at 10 (+50%). Empowered: cost: power/toughness of the bigger cast.",
         "Roles: Attackers go for the enemy wizard; Defenders hold their summoning spot; Backliners stand at the back wall and work from there.",
         "Spell books hold 12 cards split evenly between the chosen colours (12 / 6+6 / 4+4+4), taken from the top of each colour's priority list.",
         "In the spell book, each type runs cheapest first (left to right, then the next page); equal costs go in colour pick order.",
@@ -435,9 +493,9 @@ def main():
         row = n + 2
         sm.cell(row=row, column=1, value=c.capitalize())
         for k, kind in enumerate(["Sorcery", "Creature", "Enchantment"]):
-            sm.cell(row=row, column=2 + k, value='=COUNTIFS(%s,$A%d,%s,"%s")' % (colour_rng, row, type_rng, kind))
+            sm.cell(row=row, column=2 + k, value='=COUNTIFS(%s,$A%d&"*",%s,"%s")' % (colour_rng, row, type_rng, kind))
         sm.cell(row=row, column=5, value="=SUM(B%d:D%d)" % (row, row))
-        sm.cell(row=row, column=6, value='=IFERROR(AVERAGEIFS(%s,%s,$A%d),0)' % (cost_rng, colour_rng, row))
+        sm.cell(row=row, column=6, value='=IFERROR(AVERAGEIFS(%s,%s,$A%d&"*"),0)' % (cost_rng, colour_rng, row))
         strong, light, ink = FILLS[c]
         for col in range(1, 7):
             cell = sm.cell(row=row, column=col)
@@ -466,10 +524,70 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     write_precons(wb, read_base_cards() + read_custom_cards(), border)
     write_final(wb, rows, border, kept)
+    refresh_south_plus()
+    write_south_plus(wb, border)
     write_final_json(wb[FINAL_SHEET], read_base_cards() + read_custom_cards())
     wb.active = 0
     wb.save(OUT)
     print("Wrote %s (%d cards)." % (OUT, len(rows)))
+
+
+SOUTH_PLUS_JSON = os.path.join(ROOT, "data", "south_plus_cards.json")
+GODOT = r"C:/Users/tommm/Desktop/godot/4.7.0/Godot_v4.7-stable_win64.exe"
+SOUTH_PLUS_SHEET = "South+"
+
+
+def refresh_south_plus():
+    """Re-runs tools/south_plus_list.gd (Godot, headless) so data/south_plus_cards.json matches the
+    game; keeps the old file if Godot isn't there."""
+    import subprocess
+    if not os.path.exists(GODOT):
+        return
+    try:
+        subprocess.run([GODOT, "--headless", "--path", ROOT, "-s", "res://tools/south_plus_list.gd"],
+                       capture_output=True, timeout=300)
+    except Exception as ex:
+        print("South+ list not refreshed:", ex)
+
+
+def write_south_plus(wb, border):
+    """The South+ tab: every card Battlegrounds Plus South+ plays (data/south_plus_cards.json),
+    by colour, with where each one comes from."""
+    if not os.path.exists(SOUTH_PLUS_JSON):
+        return
+    cards = json.load(open(SOUTH_PLUS_JSON, encoding="utf-8"))
+    sh = wb.create_sheet(SOUTH_PLUS_SHEET)
+    heads = ["Name", "Colour", "Type", "Cost", "Mana", "Power", "Toughness", "Creature types", "Card text", "Where it comes from"]
+    sh.append(heads)
+    for col in range(1, len(heads) + 1):
+        cell = sh.cell(row=1, column=col)
+        cell.font = Font(name=FONT, bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="2B5A2B")
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.border = border
+    for e in cards:
+        r = {"name": e["name"], "color": e["color"], "cost": e["cost"], "hybrid": e.get("hybrid"), "pay": e.get("pay")}
+        if r["color"] not in FILLS:
+            r["color"] = "COLORLESS"
+        sh.append([e["name"], colour_label(r), e["kind"], e["cost"], mana_label(r), e.get("power"), e.get("tough"),
+                   e.get("types") or None, e["text"], e["source"]])
+        row = sh.max_row
+        strong, light, ink = FILLS[r["color"]]
+        for col in range(1, len(heads) + 1):
+            cell = sh.cell(row=row, column=col)
+            cell.font = Font(name=FONT, bold=col == 1, italic=e["source"] != "In spell books" and col == 1)
+            cell.fill = PatternFill("solid", fgColor=light)
+            cell.border = border
+            cell.alignment = Alignment(vertical="center", wrap_text=col in (9, 10))
+        cc = sh.cell(row=row, column=2)
+        cc.fill = colour_fill(r)
+        multi = len(colours_of(r)) > 1
+        cc.font = Font(name=FONT, bold=True, color="000000" if multi else ink)
+    for col, w in enumerate([34, 22, 12, 6, 22, 7, 9, 20, 70, 34], start=1):
+        sh.column_dimensions[get_column_letter(col)].width = w
+    sh.row_dimensions[1].height = 28
+    sh.freeze_panes = "B2"
+    sh.auto_filter.ref = "A1:%s%d" % (get_column_letter(len(heads)), sh.max_row)
 
 
 def final_only():

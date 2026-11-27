@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://coau1mn1lr6k4"
+path="res://.godot/imported/EssenceWarden.wav-ff6fdba73e06b8e2689989da7e833e6f.sample"
+
+[deps]
+
+source_file="res://sounds/Silver Wyrms/EssenceWarden.wav"
+dest_files=["res://.godot/imported/EssenceWarden.wav-ff6fdba73e06b8e2689989da7e833e6f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

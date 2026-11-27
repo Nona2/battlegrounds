@@ -36,6 +36,20 @@
         "build"
       ],
       "port": 8071
+    },
+    {
+      "name": "web-southplus",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8072",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "build/southplus"
+      ],
+      "port": 8072
     }
   ]
 }

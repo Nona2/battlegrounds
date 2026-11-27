@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ce2p4534s5j4u"
+path="res://.godot/imported/GreenGiant.wav-093e9b6ca9b4f1ca6e9ff1b2a569c0f7.sample"
+
+[deps]
+
+source_file="res://sounds/The Lab/GreenGiant.wav"
+dest_files=["res://.godot/imported/GreenGiant.wav-093e9b6ca9b4f1ca6e9ff1b2a569c0f7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
