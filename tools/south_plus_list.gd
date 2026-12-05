@@ -31,6 +31,8 @@ func _initialize() -> void:
 		_add(out, seen, hk, "Joins the enchantment page once all three High Kings have died")
 		for n in Data.CARDS[hk].get("shards", []):
 			_add(out, seen, Data.card_id_any(str(n)), "Its slot after High King of Grudges dies")
+	for n in Data.SOUTH_PLUS_ASIDE:
+		_add(out, seen, Data.card_id_any(str(n)), "Set aside")  # (The "South+ set aside" tab.)
 	var f := FileAccess.open(OUT, FileAccess.WRITE)
 	f.store_string(JSON.stringify(out, "\t"))
 	f.close()
@@ -51,6 +53,7 @@ func _add(out: Array, seen: Dictionary, id: int, source: String) -> void:
 	if cd["k"] == Data.CREATURE:
 		e["power"] = cd["p"]
 		e["tough"] = cd["t"]
+	e["artifact"] = Data.is_artifact(id) or Data.is_equipment(id)
 	if cd.has("hybrid"):
 		e["hybrid"] = cd["hybrid"].map(func(c): return Data.COLOR_NAMES[c])
 	if cd.has("pay"):

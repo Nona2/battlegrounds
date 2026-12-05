@@ -47,6 +47,8 @@ const RESULT_WAIT := 120
 const CREATURE_R := [18, 26, 34]
 ## Creatures a wizard can have out at once; tokens (Living Hive's Insects, Dwarvish Dragoon's Cavalry) don't count.
 const MAX_CREATURES := 7
+const SOUTH_PLUS_CREATURES := 5
+const SOUTH_PLUS_COPIES := 2
 const CORPSE_FRAMES := 40
 ## Spell menu level: the category list, else the open category (Data.SORCERY etc.).
 const MENU_TOP := -1
@@ -1767,7 +1769,9 @@ func can_cast(i: int, cat: int, slot: int) -> bool:
 	if cd["k"] == Data.CREATURE:
 		if (cd.get("unique", false) or cd.get("legend", false)) and (_legend_anywhere(id) or legend_spent(i, id)):
 			return false  # Legendary: never two on the board (either side), once a game unless elusive.
-		return creatures_toward_cap(i) < MAX_CREATURES
+		if s["mode"] == Data.MODE_SOUTH_PLUS and copies_out(i, id) >= SOUTH_PLUS_COPIES:
+			return false  # Plus South+: no more than 2 of one creature at once.
+		return creatures_toward_cap(i) < max_creatures()
 	if cd["k"] == Data.ENCHANTMENT and not Data.is_equipment(id) and _reconstituted_out():
 		return false  # Avatar Reconstituted: no enchantments while it's in play.
 	if cd["fx"] == Data.FX_ARTIFACT and p["ench"].any(func(e): return e[0] == id):
@@ -1782,13 +1786,13 @@ func can_cast(i: int, cat: int, slot: int) -> bool:
 		Data.FX_GOLGARI_DOMINANCE:
 			return _count_creatures(i) > 0
 		Data.FX_DRAGONSTORM:
-			return _best_dragon(p) >= 0 and creatures_toward_cap(i) < MAX_CREATURES
+			return _best_dragon(p) >= 0 and creatures_toward_cap(i) < max_creatures()
 		Data.FX_COUNTER, Data.FX_SPELLJACK:
 			return s["players"][1 - i]["cast"] >= 0 and counterable(s["players"][1 - i]["cast"], id)
 		Data.FX_GUILE:
 			return _count_creatures(i) > 0
 		Data.FX_CLONE:
-			return _any_creatures() and creatures_toward_cap(i) < MAX_CREATURES
+			return _any_creatures() and creatures_toward_cap(i) < max_creatures()
 		Data.FX_RUN_WILD, Data.FX_GUIDED, Data.FX_SPIRITUALIZE, Data.FX_PUMP:
 			return not _nearest_creature(p["x"], p["y"], i, 1 << 40, true, -1, false, false, _would_key(p, id)).is_empty()
 		Data.FX_OVERRUN, Data.FX_HONOR:
@@ -1811,7 +1815,7 @@ func can_cast(i: int, cat: int, slot: int) -> bool:
 		Data.FX_EXILE, Data.FX_BOUNCE:
 			return not _nearest_creature(p["x"], p["y"], 1 - i, 1 << 40, true, -1, false, true).is_empty()
 		Data.FX_CONTROL:
-			return not _nearest_creature(p["x"], p["y"], 1 - i, 1 << 40, true, -1, false, true).is_empty() and creatures_toward_cap(i) < MAX_CREATURES
+			return not _nearest_creature(p["x"], p["y"], 1 - i, 1 << 40, true, -1, false, true).is_empty() and creatures_toward_cap(i) < max_creatures()
 		Data.FX_TERROR:
 			return not _nearest_creature(p["x"], p["y"], 1 - i, 1 << 40, true, Data.BLACK, false, true).is_empty()
 		Data.FX_STONEGLARE:
@@ -2061,6 +2065,8 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			_duelyst_summoned(i, s["cr"].back())  # Opening Gambit, Bond, Rizen.
 		if cd["fx"] == Data.FX_SPRING:
 			_spring(i, p, s["cr"].back())
+		elif cd.get("spring_avatar", false):
+			_avatar_bolts(i, p, s["cr"].back())  # (Its counters came with the summon.)
 		elif cd["fx"] == Data.FX_ELF_AVATAR:
 			_elf_avatar(i, p, s["cr"].back())
 		elif cd["fx"] == Data.FX_RECONSTITUTED:
@@ -2347,7 +2353,7 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 					best_d = d
 			if _retro(best, i):
 				best = {}
-			if not best.is_empty() and creatures_toward_cap(i) < MAX_CREATURES:
+			if not best.is_empty() and creatures_toward_cap(i) < max_creatures():
 				p["cast_up"] = false
 				_resolve(i, p, best["card"])
 		Data.FX_PUMP:
@@ -2376,13 +2382,13 @@ func _resolve(i: int, p: Dictionary, id: int) -> void:
 			# Dragonstorm: the most expensive Dragon in our book comes into play, once plus Storm.
 			var dragon := _best_dragon(p)
 			for n in 1 + p.get("storm", 0):
-				if dragon < 0 or creatures_toward_cap(i) >= MAX_CREATURES:
+				if dragon < 0 or creatures_toward_cap(i) >= max_creatures():
 					break
 				p["cast_up"] = false
 				_resolve(i, p, dragon)
 			p["storm"] = 0
 		Data.FX_ETERNAL:
-			if p.get("cast_x", 0) == 1 and creatures_toward_cap(i) < MAX_CREATURES:
+			if p.get("cast_x", 0) == 1 and creatures_toward_cap(i) < max_creatures():
 				p["cast_up"] = false
 				_resolve(i, p, cd["summons_id"])  # The 5/5 flying Eternal Dragon.
 			else:
@@ -2947,6 +2953,8 @@ func _spawn_creature(id: int, own: int, x: int, y: int, face: int, caster_y: int
 		c["seal"] = _seal(1 - own)
 		c["seal_of"] = 1 - own
 		c["seal_mine"] = _seal(own)  # And one of its owner's own podiums too (the user's, 2026-11-27).
+	if cd.get("spring_avatar", false):
+		add_counters(c, goyf_types())  # Plus South+ Avatar of Spring: a counter per type in both graveyards.
 	if cd["fx"] == Data.FX_GOYF and s["mode"] == Data.MODE_SOUTH_PLUS:
 		# Tarmogoyf takes its count as +1/+1 counters, and the count starts again.
 		add_counters(c, goyf_meter(own))
@@ -3002,6 +3010,10 @@ func summon_stats(own: int, id: int, preview := false) -> Array:
 			var obs := count_enchantment(own, Data.FX_OBSESSION)
 			pw = maxi(top_p - 3 + obs, cd["p"])
 			tg = maxi(top_t - 3 + obs, cd["t"])
+		Data.FX_NONE when preview and cd.get("shadow", false):
+			# Death's Shadow: what it would be right now (-X/-X, X = our life).
+			pw -= int(s["players"][own]["life"])
+			tg -= int(s["players"][own]["life"])
 		Data.FX_GOYF:
 			if preview:
 				var g := goyf_meter(own) if s["mode"] == Data.MODE_SOUTH_PLUS else goyf_types()
@@ -3021,10 +3033,28 @@ func summon_stats(own: int, id: int, preview := false) -> Array:
 				n += int(pl.get("grudge_next", 0))  # (Memories of the Body: counters it will get.)
 			pw += n
 			tg += n
+	if preview and cd.get("spring_avatar", false):
+		pw += goyf_types()  # Avatar of Spring: the counters it will get.
+		tg += goyf_types()
 	return [pw, tg]
 
 
-## Player i's creatures that count toward MAX_CREATURES (everything but tokens).
+## Player i's creatures that count toward max_creatures() (everything but tokens).
+## The most creatures a wizard can have out (tokens and summons that arrive on their own aside):
+## MAX_CREATURES, or SOUTH_PLUS_CREATURES in Plus South+ (the user's, 2026-11-27).
+func max_creatures() -> int:
+	return SOUTH_PLUS_CREATURES if s["mode"] == Data.MODE_SOUTH_PLUS else MAX_CREATURES
+
+
+## Plus South+: at most this many of one creature card (each form its own card) out at once.
+func copies_out(i: int, id: int) -> int:
+	var n := 0
+	for c in s["cr"]:
+		if c["own"] == i and c["card"] == id and c["st"] != CR_DEAD and not Data.CARDS[id].get("token", false):
+			n += 1
+	return n
+
+
 func creatures_toward_cap(i: int) -> int:
 	var n := 0
 	for c in s["cr"]:
@@ -3333,7 +3363,27 @@ func _goyf(c: Dictionary) -> int:
 ## for the types among the cards put in either graveyard since its owner's last Tarmogoyf (or the
 ## duel's start), and the count starts again from there. Owner own's count right now.
 func goyf_meter(own: int) -> int:
-	return goyf_types(s["players"][own].get("goyf_mark", [0, 0]))
+	return goyf_kinds(s["players"][own].get("goyf_mark", [0, 0]))
+
+
+## Plus South+ Tarmogoyf's count (the user's, 2026-11-27): the kinds of card (creature, sorcery,
+## enchantment, artifact; at most 4) among the cards put in either graveyard from index `from` on.
+## No creature types, no Shapeshifter extra.
+func goyf_kinds(from := [0, 0]) -> int:
+	var kinds := 0
+	for k in s["players"].size():
+		var gy: Array = s["players"][k]["graveyard"]
+		for j in range(mini(int(from[k]), gy.size()), gy.size()):
+			var id: int = gy[j]
+			if Data.CARDS[id]["k"] != Data.CREATURE and (Data.is_artifact(id) or Data.is_equipment(id)):
+				kinds |= 8
+			else:
+				kinds |= 1 << int(Data.CARDS[id]["k"])
+	var n := 0
+	while kinds > 0:
+		n += kinds & 1
+		kinds >>= 1
+	return n
 
 
 ## Tarmogoyf's count over both graveyards: sorcery and enchantment (1 each if any are there) plus
@@ -3352,6 +3402,9 @@ func goyf_types(from := [0, 0]) -> int:
 				var types: Array = cd.get("types", [])
 				if "Shapeshifter" in types:
 					seen["Shapeshifter%d_%d" % [k, j]] = true  # A Shapeshifter is always a type of its own.
+				elif cd.get("all_types", false):
+					for ty in types:
+						seen[ty] = true  # Spring Caller: both of its types count.
 				elif not types.is_empty():
 					seen[types[0]] = true
 			else:
@@ -3687,6 +3740,10 @@ func _kill_creature(c: Dictionary, killer_id: int, can_regen := true) -> void:
 		owner_p["hk_dead"].append(c["card"])
 	if Data.CARDS[c["card"]].has("breaks_id") and Data.CARDS[c["card"]]["k"] == Data.CREATURE and not c["card"] in owner_p["broke"]:
 		owner_p["broke"].append(c["card"])  # High King of the Pact died for good: its slot is High King of Memory.
+	if Data.CARDS[c["card"]].get("mends", false):
+		for bid in owner_p["broke"].duplicate():
+			if int(Data.CARDS[bid].get("breaks_id", -1)) == c["card"]:
+				owner_p["broke"].erase(bid)  # Spring Caller died: its slot is Avatar of Spring again.
 	if Data.CARDS[c["card"]].get("memory_rattle", false):
 		_tranquility_again(owner_p)
 	if Data.CARDS[c["card"]].get("grudge_cycle", false):
@@ -3774,7 +3831,7 @@ func _wild_summon(i: int, p: Dictionary, x: int) -> void:
 		var id := Data.card_id_any(n)
 		if id >= 0 and not id in dealt and Data.CARDS[id]["cost"] <= x:
 			pool.append(id)
-	if pool.is_empty() or creatures_toward_cap(i) >= MAX_CREATURES:
+	if pool.is_empty() or creatures_toward_cap(i) >= max_creatures():
 		_fx(p["x"], p["y"], FX_DRAIN, Data.GREEN)  # Fizzled.
 		return
 	p["cast_up"] = false
@@ -4010,6 +4067,8 @@ func _spring(i: int, p: Dictionary, c: Dictionary) -> void:
 ## Avatar of Elves: +v/+v for each different Elf card her owner has summoned this duel, 2v for a
 ## King; then the bolts, like Avatar of Spring.
 func _elf_avatar(i: int, p: Dictionary, c: Dictionary) -> void:
+	if Data.CARDS[c["card"]].get("no_bolts", false):
+		return  # High King of Grudges (the user's, 2026-11-27): no battle cry any more.
 	_avatar_bolts(i, p, c)  # (Her +v/+v came with her stats: summon_stats.)
 
 
@@ -4190,7 +4249,7 @@ func _cascade(i: int, p: Dictionary, under: int, from_id: int) -> void:
 					pick = f
 			if pick < 0 or pick == from_id:
 				continue
-			if Data.CARDS[pick]["k"] == Data.CREATURE and creatures_toward_cap(i) >= MAX_CREATURES:
+			if Data.CARDS[pick]["k"] == Data.CREATURE and creatures_toward_cap(i) >= max_creatures():
 				continue
 			pool.append(pick)
 	if pool.is_empty():
@@ -4743,7 +4802,7 @@ func _jund_charm(i: int, p: Dictionary, o: Dictionary, v: int) -> void:
 		if (Data.CARDS[f].get("unique", false) or Data.CARDS[f].get("legend", false)) and _legend_anywhere(f):
 			continue
 		pool.append(f)
-	if not pool.is_empty() and creatures_toward_cap(i) < MAX_CREATURES:
+	if not pool.is_empty() and creatures_toward_cap(i) < max_creatures():
 		var cid: int = pool[FMath.hash2(s["frame"], 8181 + i) % pool.size()]
 		var n0: int = s["cr"].size()
 		p["cast_up"] = false
@@ -4799,7 +4858,7 @@ func _esper_return(i: int, p: Dictionary) -> void:
 		if cd.has("pay") and cd["k"] in [Data.CREATURE, Data.ENCHANTMENT]:
 			back.append(id)
 	for id in back:
-		if Data.CARDS[id]["k"] == Data.CREATURE and creatures_toward_cap(i) >= MAX_CREATURES:
+		if Data.CARDS[id]["k"] == Data.CREATURE and creatures_toward_cap(i) >= max_creatures():
 			continue  # No room: it stays in the graveyard.
 		p["graveyard"].erase(id)
 		p["cast_up"] = false
@@ -4827,7 +4886,7 @@ func _destroy_land(q: Dictionary) -> void:
 ## one is "revenged": if it dies again it goes to the Remembrance pile.
 func _revenge(i: int, p: Dictionary, id: int) -> void:
 	var j: int = p["graveyard"].rfind(id)
-	if j < 0 or creatures_toward_cap(i) >= MAX_CREATURES:
+	if j < 0 or creatures_toward_cap(i) >= max_creatures():
 		return
 	p["graveyard"].remove_at(j)
 	var first: Dictionary = s["cr"].back()
@@ -5797,7 +5856,7 @@ func _duelyst_spell_ok(i: int, p: Dictionary, cd: Dictionary) -> bool:
 		var e: Dictionary = cd["spell"][k]
 		match str(e.get("do", "")):
 			"summon", "egg", "egg_random", "egg_general":
-				return creatures_toward_cap(i) < MAX_CREATURES
+				return creatures_toward_cap(i) < max_creatures()
 			"wiz_timer":
 				# A timed boost (Flash Reincarnation, Eight Gates...): not again while it's still on.
 				return s["frame"] >= int(p.get(str(e["key"]) + "_until", 0))
@@ -5821,13 +5880,13 @@ func _duelyst_spell_ok(i: int, p: Dictionary, cd: Dictionary) -> bool:
 				if s["cr"].any(func(o): return _alive(o) and o["own"] != i):
 					return true
 			"ambush":
-				return creatures_toward_cap(i) < MAX_CREATURES
+				return creatures_toward_cap(i) < max_creatures()
 			"swap_pos", "flicker":
 				return s["cr"].any(func(o): return o["own"] != i and _alive(o))
 			"defile", "droplift":
 				return s["players"][1 - i]["ench"].any(func(a): return Data.CARDS[a[0]]["fx"] == Data.FX_ARTIFACT)
 			"star_fury":
-				return creatures_toward_cap(i) < MAX_CREATURES
+				return creatures_toward_cap(i) < max_creatures()
 			"obelysk_dervish":
 				return s["cr"].any(func(o): return o["own"] == i and _alive(o) and str(Data.CARDS[o["card"]]["n"]).contains("Obelysk"))
 			"egg_morph":
@@ -5835,7 +5894,7 @@ func _duelyst_spell_ok(i: int, p: Dictionary, cd: Dictionary) -> bool:
 			"pupabomb":
 				return s["cr"].any(func(o): return o["own"] == i and _alive(o) and o.has("egg_of"))
 			"copy_friend":
-				return creatures_toward_cap(i) < MAX_CREATURES and s["cr"].any(func(o): return o["own"] == i and _alive(o) and not o.has("egg_of"))
+				return creatures_toward_cap(i) < max_creatures() and s["cr"].any(func(o): return o["own"] == i and _alive(o) and not o.has("egg_of"))
 		if not _duelyst_targets(i, me, str(e.get("who", "")), e, k).is_empty():
 			return true
 	return false

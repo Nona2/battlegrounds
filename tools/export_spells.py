@@ -526,6 +526,7 @@ def main():
     write_final(wb, rows, border, kept)
     refresh_south_plus()
     write_south_plus(wb, border)
+    write_south_plus(wb, border, aside=True)
     write_final_json(wb[FINAL_SHEET], read_base_cards() + read_custom_cards())
     wb.active = 0
     wb.save(OUT)
@@ -535,6 +536,7 @@ def main():
 SOUTH_PLUS_JSON = os.path.join(ROOT, "data", "south_plus_cards.json")
 GODOT = r"C:/Users/tommm/Desktop/godot/4.7.0/Godot_v4.7-stable_win64.exe"
 SOUTH_PLUS_SHEET = "South+"
+ASIDE_SHEET = "South+ set aside"
 
 
 def refresh_south_plus():
@@ -550,13 +552,14 @@ def refresh_south_plus():
         print("South+ list not refreshed:", ex)
 
 
-def write_south_plus(wb, border):
+def write_south_plus(wb, border, aside=False):
     """The South+ tab: every card Battlegrounds Plus South+ plays (data/south_plus_cards.json),
-    by colour, with where each one comes from."""
+    by colour, with where each one comes from. aside: the "South+ set aside" tab instead, the cards
+    taken out of South+ for now (Data.SOUTH_PLUS_ASIDE)."""
     if not os.path.exists(SOUTH_PLUS_JSON):
         return
-    cards = json.load(open(SOUTH_PLUS_JSON, encoding="utf-8"))
-    sh = wb.create_sheet(SOUTH_PLUS_SHEET)
+    cards = [e for e in json.load(open(SOUTH_PLUS_JSON, encoding="utf-8")) if (e["source"] == "Set aside") == aside]
+    sh = wb.create_sheet(ASIDE_SHEET if aside else SOUTH_PLUS_SHEET)
     heads = ["Name", "Colour", "Type", "Cost", "Mana", "Power", "Toughness", "Creature types", "Card text", "Where it comes from"]
     sh.append(heads)
     for col in range(1, len(heads) + 1):

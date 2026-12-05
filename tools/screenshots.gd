@@ -13,6 +13,11 @@ var _done := 0
 func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://shots"))
 	GameConfig.mode = GameConfig.Mode.SOLO
+	if "--southplus" in OS.get_cmdline_user_args():
+		GameConfig.play_mode = Data.MODE_SOUTH_PLUS  # (`-- --southplus`: a Plus South+ duel.)
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--court="):
+			GameConfig.court = int(a.substr(8))  # (`-- --court=2`: that court's colours.)
 	_game = load("res://scenes/game.tscn").instantiate()
 	_game.set_physics_process(false)
 	add_child(_game)

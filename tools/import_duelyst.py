@@ -7,6 +7,9 @@ The pack lives outside the project (../battlegrounds_assets/open_duelyst/, downl
 Godot Asset Store, "Open Duelyst Animated Sprites" by jordyfel); see tools/duelyst_sheets.py for
 picture sheets to choose from.
 
+A unit name can carry a recolour after a dash ("f5_gibblegup-gold": RECOLORS), for a card that borrows
+another creature's art and shouldn't look identical to it: the sheet is copied recoloured under that name.
+
 Usage, from the project folder:
     python tools/import_duelyst.py
 """
@@ -21,6 +24,38 @@ MAP = os.path.join(ROOT, "data", "duelyst_map.json")
 ART = os.path.join(ROOT, "art", "duelyst")
 FRAMES = os.path.join(ROOT, "data", "duelyst_frames.json")
 ANIMS = ["idle", "run", "attack", "death", "hit", "caststart", "castloop", "castend", "cast"]
+
+
+## Recolours: name -> (hue in degrees, saturation floor). Every coloured pixel gets that hue, keeping
+## its brightness; greys and the dark outlines stay as they are.
+RECOLORS = {
+    "gold": (44, 0.55), "crimson": (355, 0.6), "violet": (275, 0.5), "teal": (175, 0.5),
+    "ice": (200, 0.35), "emerald": (135, 0.5), "rose": (330, 0.5), "amber": (28, 0.6),
+}
+
+
+def recolor(src, dst, name):
+    import numpy as np
+    from PIL import Image
+    hue, floor = RECOLORS[name]
+    im = Image.open(src).convert("RGBA")
+    a = np.asarray(im).astype(np.float32) / 255.0
+    rgb = a[..., :3]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    coloured = (sat > 0.15) & (mx > 0.12)
+    s2 = np.clip(np.maximum(sat, floor), 0, 1)
+    v = mx
+    h = hue / 60.0
+    i = int(h) % 6
+    f = h - int(h)
+    p, q, t = v * (1 - s2), v * (1 - s2 * f), v * (1 - s2 * (1 - f))
+    r, g, b = [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)][i]
+    out = rgb.copy()
+    for k, ch in enumerate((r, g, b)):
+        out[..., k] = np.where(coloured, ch, rgb[..., k])
+    a[..., :3] = out
+    Image.fromarray((a * 255).round().astype(np.uint8), "RGBA").save(dst)
 
 
 def read_frames(tres_path, anims=ANIMS):
@@ -85,12 +120,16 @@ def main():
     os.makedirs(ART, exist_ok=True)
     units = {}
     for unit in sorted(wanted):
-        tres = os.path.join(PACK, "spriteframes", "units", unit + ".tres")
-        png = os.path.join(PACK, "spritesheets", "units", unit + ".png")
-        if not os.path.exists(tres) or not os.path.exists(png):
+        base, _, tint = unit.partition("-")
+        tres = os.path.join(PACK, "spriteframes", "units", base + ".tres")
+        png = os.path.join(PACK, "spritesheets", "units", base + ".png")
+        if not os.path.exists(tres) or not os.path.exists(png) or (tint and tint not in RECOLORS):
             print("  missing unit: %s" % unit)
             continue
-        shutil.copyfile(png, os.path.join(ART, unit + ".png"))
+        if tint:
+            recolor(png, os.path.join(ART, unit + ".png"), tint)
+        else:
+            shutil.copyfile(png, os.path.join(ART, unit + ".png"))
         units[unit] = read_frames(tres)
     # Spell animations (one per spell, data/duelyst_cards.json "spell_fx"): the first animation in
     # each fx file, sheets in art/duelyst/fx/.

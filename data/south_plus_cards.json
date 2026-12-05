@@ -1,16 +1,6 @@
 [
 	{
-		"color": "WHITE",
-		"cost": 1,
-		"kind": "Creature",
-		"name": "Savannah Lions",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/1. Quick.",
-		"tough": 1,
-		"types": "Cat"
-	},
-	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -20,6 +10,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 2,
 		"kind": "Creature",
@@ -31,15 +22,7 @@
 		"types": "Knight"
 	},
 	{
-		"color": "WHITE",
-		"cost": 2,
-		"kind": "Enchantment",
-		"name": "Crusade",
-		"source": "In spell books",
-		"text": "Your creatures get +1/+1.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 5,
 		"kind": "Creature",
@@ -51,35 +34,7 @@
 		"types": "Angel"
 	},
 	{
-		"color": "WHITE",
-		"cost": 1,
-		"kind": "Sorcery",
-		"name": "Swords to Plowshares",
-		"source": "In spell books",
-		"text": "Exile nearest enemy creature. Its owner gains life = power.",
-		"types": ""
-	},
-	{
-		"color": "WHITE",
-		"cost": 3,
-		"kind": "Creature",
-		"name": "Wall of Swords",
-		"power": 3,
-		"source": "In spell books",
-		"text": "3/5. Flying. Defender.",
-		"tough": 5,
-		"types": "Wall"
-	},
-	{
-		"color": "WHITE",
-		"cost": 1,
-		"kind": "Sorcery",
-		"name": "Healing Salve",
-		"source": "In spell books",
-		"text": "Gain 3 life.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 1,
 		"kind": "Sorcery",
@@ -89,35 +44,7 @@
 		"types": ""
 	},
 	{
-		"color": "WHITE",
-		"cost": 2,
-		"kind": "Creature",
-		"name": "Mesa Pegasus",
-		"power": 1,
-		"source": "In spell books",
-		"text": "1/1. Flying.",
-		"tough": 1,
-		"types": "Pegasus"
-	},
-	{
-		"color": "WHITE",
-		"cost": 2,
-		"kind": "Enchantment",
-		"name": "Circle of Protection",
-		"source": "In spell books",
-		"text": "Creatures deal 1 less damage to you.",
-		"types": ""
-	},
-	{
-		"color": "WHITE",
-		"cost": 1,
-		"kind": "Enchantment",
-		"name": "Ivory Tower",
-		"source": "In spell books",
-		"text": "Gain 1 life every 8 s.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 1,
 		"kind": "Sorcery",
@@ -127,6 +54,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -136,6 +64,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -145,6 +74,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 3,
 		"kind": "Sorcery",
@@ -154,6 +84,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 9,
 		"kind": "Sorcery",
@@ -163,6 +94,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 5,
 		"kind": "Sorcery",
@@ -172,6 +104,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 1,
 		"kind": "Creature",
@@ -183,6 +116,7 @@
 		"types": "Bird"
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 2,
 		"kind": "Creature",
@@ -194,6 +128,7 @@
 		"types": "Knight"
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 3,
 		"kind": "Creature",
@@ -205,6 +140,7 @@
 		"types": "Spirit"
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 4,
 		"kind": "Creature",
@@ -216,6 +152,7 @@
 		"types": "Cleric"
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 4,
 		"kind": "Creature",
@@ -227,6 +164,7 @@
 		"types": "Monk"
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 5,
 		"kind": "Creature",
@@ -238,6 +176,7 @@
 		"types": "Angel"
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 6,
 		"kind": "Creature",
@@ -249,6 +188,7 @@
 		"types": "Angel"
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 9,
 		"kind": "Creature",
@@ -260,6 +200,7 @@
 		"types": "Avatar"
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 4,
 		"kind": "Enchantment",
@@ -269,6 +210,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 5,
 		"kind": "Enchantment",
@@ -278,6 +220,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -287,15 +230,7 @@
 		"types": ""
 	},
 	{
-		"color": "WHITE",
-		"cost": 1,
-		"kind": "Sorcery",
-		"name": "Holy Day",
-		"source": "In spell books",
-		"text": "Take no damage for 4 s.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "WHITE",
 		"cost": 5,
 		"hybrid": [
@@ -311,6 +246,7 @@
 		"types": "Avatar"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 5,
 		"hybrid": [
@@ -326,6 +262,7 @@
 		"types": "Spirit"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 5,
 		"hybrid": [
@@ -341,6 +278,41 @@
 		"types": "Avatar"
 	},
 	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 10,
+		"hybrid": [
+			"WHITE",
+			"RED",
+			"GREEN"
+		],
+		"kind": "Creature",
+		"name": "Avatar of Spring",
+		"power": 1,
+		"source": "In spell books",
+		"text": "Costs 10 white, red or green (any mix). 1/1 legendary Avatar (only one in play at a time, either side; it can come back after Spring Caller). When it's summoned it gets a +1/+1 counter for each type among the cards in both graveyards (sorcery, enchantment, and each different creature type: Goblin, Elf, Dwarf...; Spring Caller counts both of its types), then fires a 1-damage homing bolt at a random enemy (creature or wizard) for each point of power; they can't be blocked. When it dies its slot becomes Spring Caller.",
+		"tough": 1,
+		"types": "Avatar"
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 8,
+		"hybrid": [
+			"WHITE",
+			"RED",
+			"GREEN"
+		],
+		"kind": "Creature",
+		"name": "Spring Caller",
+		"power": 7,
+		"source": "Its slot once Avatar of Spring breaks",
+		"text": "Costs 8 white, red or green (any mix). 7/9 Dryad Springkin defender with reach. In Avatar of Spring's slot once the Avatar has died. In a graveyard it counts as two new types for the next Avatar of Spring (+2). When it dies the slot is Avatar of Spring again.",
+		"tough": 9,
+		"types": "Dryad, Springkin"
+	},
+	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 4,
 		"kind": "Creature",
@@ -352,6 +324,7 @@
 		"types": "Faerie"
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 2,
 		"kind": "Enchantment",
@@ -361,6 +334,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 9,
 		"kind": "Sorcery",
@@ -384,6 +358,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 3,
 		"kind": "Creature",
@@ -395,6 +370,7 @@
 		"types": "Wizard"
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 1,
 		"kind": "Sorcery",
@@ -404,26 +380,7 @@
 		"types": ""
 	},
 	{
-		"color": "BLUE",
-		"cost": 3,
-		"kind": "Creature",
-		"name": "Phantom Warrior",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/2. Unblockable: hunts the wizard.",
-		"tough": 2,
-		"types": "Illusion"
-	},
-	{
-		"color": "BLUE",
-		"cost": 3,
-		"kind": "Enchantment",
-		"name": "Levitation",
-		"source": "In spell books",
-		"text": "Your creatures fly.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 5,
 		"kind": "Creature",
@@ -435,35 +392,7 @@
 		"types": "Elemental"
 	},
 	{
-		"color": "BLUE",
-		"cost": 3,
-		"kind": "Sorcery",
-		"name": "Frost Breath",
-		"source": "In spell books",
-		"text": "Freeze the enemy wizard 2 s and two creatures 4 s.",
-		"types": ""
-	},
-	{
-		"color": "BLUE",
-		"cost": 2,
-		"kind": "Creature",
-		"name": "Wall of Air",
-		"power": 1,
-		"source": "In spell books",
-		"text": "1/5. Flying. Defender.",
-		"tough": 5,
-		"types": "Wall"
-	},
-	{
-		"color": "BLUE",
-		"cost": 3,
-		"kind": "Sorcery",
-		"name": "Psionic Blast",
-		"source": "In spell books",
-		"text": "4 damage to the enemy wizard.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 3,
 		"kind": "Creature",
@@ -475,6 +404,7 @@
 		"types": "Drake"
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 5,
 		"kind": "Enchantment",
@@ -484,6 +414,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 5,
 		"kind": "Sorcery",
@@ -493,6 +424,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 1,
 		"kind": "Sorcery",
@@ -502,6 +434,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -511,6 +444,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 3,
 		"kind": "Sorcery",
@@ -520,6 +454,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -529,6 +464,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 5,
 		"kind": "Sorcery",
@@ -538,6 +474,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 2,
 		"kind": "Creature",
@@ -549,17 +486,7 @@
 		"types": "Turtle"
 	},
 	{
-		"color": "BLUE",
-		"cost": 3,
-		"kind": "Creature",
-		"name": "Winged Drake",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/2. Flying.",
-		"tough": 2,
-		"types": "Drake"
-	},
-	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 4,
 		"kind": "Creature",
@@ -571,6 +498,7 @@
 		"types": "Drake"
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 6,
 		"kind": "Creature",
@@ -582,6 +510,7 @@
 		"types": "Djinn"
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 9,
 		"kind": "Creature",
@@ -593,6 +522,7 @@
 		"types": "Kraken"
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 12,
 		"kind": "Sorcery",
@@ -602,6 +532,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 4,
 		"kind": "Enchantment",
@@ -611,6 +542,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLUE",
 		"cost": 5,
 		"kind": "Enchantment",
@@ -620,15 +552,7 @@
 		"types": ""
 	},
 	{
-		"color": "BLUE",
-		"cost": 2,
-		"kind": "Enchantment",
-		"name": "Feedback",
-		"source": "In spell books",
-		"text": "Enemy loses 1 life whenever they cast.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 1,
 		"kind": "Enchantment",
@@ -638,6 +562,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 5,
 		"kind": "Enchantment",
@@ -657,6 +582,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 6,
 		"kind": "Sorcery",
@@ -676,6 +602,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 3,
 		"kind": "Creature",
@@ -697,6 +624,7 @@
 		"types": "Troll"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -716,6 +644,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -735,6 +664,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -754,6 +684,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 2,
 		"kind": "Creature",
@@ -765,35 +696,7 @@
 		"types": "Skeleton"
 	},
 	{
-		"color": "BLACK",
-		"cost": 2,
-		"kind": "Sorcery",
-		"name": "Hymn to Tourach",
-		"source": "In spell books",
-		"text": "Enemy wizard loses 2 mana.",
-		"types": ""
-	},
-	{
-		"color": "BLACK",
-		"cost": 3,
-		"kind": "Creature",
-		"name": "Hypnotic Specter",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/2. Flying. Hits drain 1 mana.",
-		"tough": 2,
-		"types": "Specter"
-	},
-	{
-		"color": "BLACK",
-		"cost": 2,
-		"kind": "Enchantment",
-		"name": "Bad Moon",
-		"source": "In spell books",
-		"text": "Your black creatures get +1/+1.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 5,
 		"kind": "Creature",
@@ -805,26 +708,7 @@
 		"types": "Vampire"
 	},
 	{
-		"color": "BLACK",
-		"cost": 2,
-		"kind": "Sorcery",
-		"name": "Terror",
-		"source": "In spell books",
-		"text": "Destroy nearest non-black enemy creature.",
-		"types": ""
-	},
-	{
-		"color": "BLACK",
-		"cost": 2,
-		"kind": "Creature",
-		"name": "Wall of Bone",
-		"power": 1,
-		"source": "In spell books",
-		"text": "1/4. Defender. Comes back once.",
-		"tough": 4,
-		"types": "Wall"
-	},
-	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 7,
 		"kind": "Sorcery",
@@ -834,17 +718,7 @@
 		"types": ""
 	},
 	{
-		"color": "BLACK",
-		"cost": 2,
-		"kind": "Creature",
-		"name": "Black Knight",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/2. First strike, lifesteal.",
-		"tough": 2,
-		"types": "Knight"
-	},
-	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 4,
 		"kind": "Enchantment",
@@ -854,24 +728,7 @@
 		"types": ""
 	},
 	{
-		"color": "BLACK",
-		"cost": 1,
-		"kind": "Enchantment",
-		"name": "Unholy Strength",
-		"source": "In spell books",
-		"text": "Your creatures get +2/+0.",
-		"types": ""
-	},
-	{
-		"color": "BLACK",
-		"cost": 2,
-		"kind": "Sorcery",
-		"name": "Drain Life",
-		"source": "In spell books",
-		"text": "Enemy wizard loses 2 life. You gain 2.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -881,6 +738,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 5,
 		"kind": "Sorcery",
@@ -890,6 +748,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 7,
 		"kind": "Sorcery",
@@ -899,6 +758,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 2,
 		"kind": "Creature",
@@ -910,6 +770,7 @@
 		"types": "Zombie"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 3,
 		"kind": "Creature",
@@ -921,6 +782,7 @@
 		"types": "Spirit"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 3,
 		"kind": "Creature",
@@ -932,6 +794,7 @@
 		"types": "Bird"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 4,
 		"kind": "Creature",
@@ -943,6 +806,7 @@
 		"types": "Vampire"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 4,
 		"kind": "Creature",
@@ -954,6 +818,7 @@
 		"types": "Djinn"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 7,
 		"kind": "Creature",
@@ -965,6 +830,7 @@
 		"types": "Demon"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 8,
 		"kind": "Creature",
@@ -976,6 +842,7 @@
 		"types": "Demon"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 4,
 		"kind": "Enchantment",
@@ -985,6 +852,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 5,
 		"kind": "Enchantment",
@@ -994,6 +862,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 6,
 		"kind": "Sorcery",
@@ -1003,6 +872,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -1012,6 +882,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 1,
 		"kind": "Creature",
@@ -1023,6 +894,7 @@
 		"types": "Avatar"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 5,
 		"hybrid": [
@@ -1038,6 +910,7 @@
 		"types": "Avatar"
 	},
 	{
+		"artifact": false,
 		"color": "BLACK",
 		"cost": 5,
 		"hybrid": [
@@ -1053,6 +926,7 @@
 		"types": "Avatar"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -1072,6 +946,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 8,
 		"kind": "Creature",
@@ -1083,6 +958,7 @@
 		"types": "Dragon"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 9,
 		"kind": "Sorcery",
@@ -1092,6 +968,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 4,
 		"kind": "Creature",
@@ -1113,6 +990,7 @@
 		"types": "Elf"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 5,
 		"kind": "Sorcery",
@@ -1132,6 +1010,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 6,
 		"kind": "Creature",
@@ -1143,6 +1022,7 @@
 		"types": "Giant"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 3,
 		"kind": "Sorcery",
@@ -1152,6 +1032,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 9,
 		"kind": "Sorcery",
@@ -1175,6 +1056,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 1,
 		"kind": "Creature",
@@ -1186,6 +1068,7 @@
 		"types": "Goblin"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -1195,17 +1078,7 @@
 		"types": ""
 	},
 	{
-		"color": "RED",
-		"cost": 4,
-		"kind": "Creature",
-		"name": "Hill Giant",
-		"power": 3,
-		"source": "In spell books",
-		"text": "3/3.",
-		"tough": 3,
-		"types": "Giant"
-	},
-	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 4,
 		"kind": "Enchantment",
@@ -1215,6 +1088,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 5,
 		"hybrid": [
@@ -1230,6 +1104,7 @@
 		"types": "Avatar"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 2,
 		"hybrid": [
@@ -1243,6 +1118,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 2,
 		"hybrid": [
@@ -1256,6 +1132,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -1275,6 +1152,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 8,
 		"kind": "Creature",
@@ -1286,57 +1164,7 @@
 		"types": "Ravager"
 	},
 	{
-		"color": "RED",
-		"cost": 6,
-		"kind": "Creature",
-		"name": "Shivan Dragon",
-		"power": 5,
-		"source": "In spell books",
-		"text": "5/5. Dragon. Flying.",
-		"tough": 5,
-		"types": "Dragon"
-	},
-	{
-		"color": "RED",
-		"cost": 2,
-		"kind": "Sorcery",
-		"name": "Pyroclasm",
-		"source": "In spell books",
-		"text": "2 damage to every creature near you.",
-		"types": ""
-	},
-	{
-		"color": "RED",
-		"cost": 1,
-		"kind": "Creature",
-		"name": "Goblin Balloon Brigade",
-		"power": 1,
-		"source": "In spell books",
-		"text": "1/1. Flying.",
-		"tough": 1,
-		"types": "Goblin"
-	},
-	{
-		"color": "RED",
-		"cost": 4,
-		"kind": "Sorcery",
-		"name": "Fireball",
-		"source": "In spell books",
-		"text": "5 damage to the farthest enemy creature (else the wizard), 2 to all nearby.",
-		"types": ""
-	},
-	{
-		"color": "RED",
-		"cost": 2,
-		"kind": "Creature",
-		"name": "Wall of Fire",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/4. Defender.",
-		"tough": 4,
-		"types": "Wall"
-	},
-	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 5,
 		"kind": "Enchantment",
@@ -1346,15 +1174,7 @@
 		"types": ""
 	},
 	{
-		"color": "RED",
-		"cost": 2,
-		"kind": "Enchantment",
-		"name": "Manabarbs",
-		"source": "In spell books",
-		"text": "Enemy loses 1 life whenever they cast.",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 2,
 		"kind": "Creature",
@@ -1366,6 +1186,7 @@
 		"types": "Goblin"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 3,
 		"kind": "Creature",
@@ -1377,6 +1198,7 @@
 		"types": "Goblin"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 5,
 		"kind": "Creature",
@@ -1388,103 +1210,7 @@
 		"types": "Dragon"
 	},
 	{
-		"color": "RED",
-		"cost": 1,
-		"kind": "Creature",
-		"name": "Goblin Arsonist",
-		"power": 1,
-		"source": "In spell books",
-		"text": "1/1. Goblin. Deathrattle: when it dies, it casts Engulfing Flame from where it fell (1 damage to the closest enemy).",
-		"tough": 1,
-		"types": "Goblin"
-	},
-	{
-		"color": "RED",
-		"cost": 1,
-		"kind": "Creature",
-		"name": "Foundry Street Goblin",
-		"power": 1,
-		"source": "In spell books",
-		"text": "1/1. Goblin. Whenever another red creature of yours is summoned, +1/+0 until it respawns.",
-		"tough": 1,
-		"types": "Goblin"
-	},
-	{
-		"color": "RED",
-		"cost": 3,
-		"kind": "Creature",
-		"name": "Akroan Sergeant",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/2. First strike. Renown 1: the first time it damages the enemy wizard, +1/+1 for good.",
-		"tough": 2,
-		"types": "Soldier"
-	},
-	{
-		"color": "RED",
-		"cost": 4,
-		"kind": "Creature",
-		"name": "Enthralling Victor",
-		"power": 3,
-		"source": "In spell books",
-		"text": "3/2. When it's summoned: Threaten the closest enemy creature with 2 or less power (it fights for you until it respawns).",
-		"tough": 2,
-		"types": "Giant"
-	},
-	{
-		"color": "RED",
-		"cost": 4,
-		"kind": "Creature",
-		"name": "Skyraker Giant",
-		"power": 4,
-		"source": "In spell books",
-		"text": "4/3. Giant. Reach (it can fight flyers). An attacker.",
-		"tough": 3,
-		"types": "Giant"
-	},
-	{
-		"color": "RED",
-		"cost": 4,
-		"kind": "Creature",
-		"name": "Ember Maw",
-		"power": 4,
-		"source": "In spell books",
-		"text": "4/5. Legendary backliner. While it's in play, every red spell and creature (both sides) deals +1 damage. Its slot casts Unruly Wilds meanwhile.",
-		"tough": 5,
-		"types": "Hellion"
-	},
-	{
-		"color": "RED",
-		"cost": 3,
-		"kind": "Sorcery",
-		"name": "Unruly Wilds",
-		"source": "Its slot while Ember Maw is out",
-		"text": "Ember Maw's slot spell. A large red mana crystal appears just in front of you (an extra one: your usual crystals keep coming).",
-		"types": ""
-	},
-	{
-		"color": "RED",
-		"cost": 3,
-		"kind": "Creature",
-		"name": "Scab-Clan Berserker",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/2. Haste. Renown 1. While it's in play, whoever casts a non-creature spell takes 2 (you too).",
-		"tough": 2,
-		"types": "Berserker"
-	},
-	{
-		"color": "RED",
-		"cost": 2,
-		"kind": "Creature",
-		"name": "Subterranean Scout",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/1. Goblin. When it's summoned, your closest other creature with 2 or less power becomes unblockable until it respawns.",
-		"tough": 1,
-		"types": "Goblin"
-	},
-	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 3,
 		"kind": "Creature",
@@ -1496,6 +1222,7 @@
 		"types": "Goblin"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 4,
 		"kind": "Creature",
@@ -1507,6 +1234,7 @@
 		"types": "Viashino"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 5,
 		"kind": "Creature",
@@ -1518,6 +1246,7 @@
 		"types": "Giant"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 7,
 		"kind": "Creature",
@@ -1529,6 +1258,7 @@
 		"types": "Beast"
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 1,
 		"kind": "Sorcery",
@@ -1538,6 +1268,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -1547,6 +1278,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 1,
 		"kind": "Sorcery",
@@ -1556,6 +1288,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -1565,6 +1298,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -1574,6 +1308,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 8,
 		"kind": "Sorcery",
@@ -1583,6 +1318,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "RED",
 		"cost": 6,
 		"kind": "Sorcery",
@@ -1592,6 +1328,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 8,
 		"hybrid": [
@@ -1600,13 +1337,14 @@
 		],
 		"kind": "Creature",
 		"name": "High King of Grudges",
-		"power": 1,
+		"power": 6,
 		"source": "In spell books",
-		"text": "Sits on the sorcery page. Its slot shows one of its four Grudges (Body, Scream, Despair, Hate) at random; each one cast (once each) turns it to another random one, and when the fourth is cast High King of Grudges comes into play on his own (never cast): a 1/1 legendary Dwarf with +1/+1 for each different Dwarf card in your graveyard (died this duel; each Thane, and a High King of Grudges that died before, counts +2/+2) and +1/+1 for each Body Grudge cast before him. While he's in play he puts a throne on one of the enemy's podiums and one of yours. When he arrives he fires a 1-damage bolt per point of power at random enemies. While he's out the slot is blank; when he dies it starts over with the four Grudges in a new random order.",
-		"tough": 1,
+		"text": "Sits on the sorcery page. Its slot shows one of its four Grudges (Body, Scream, Despair, Hate) at random; each one cast (once each) turns it to another random one, and when the fourth is cast High King of Grudges comes into play on his own (never cast): a 6/6 legendary Dwarf defender with reach and provoke (enemy creatures go for him instead of your wizard), +1/+1 for each different Dwarf card in your graveyard (died this duel; each Thane, and a High King of Grudges that died before, counts +2/+2) and +1/+1 for each Body Grudge cast before him. While he's in play he puts a throne on one of the enemy's podiums and one of yours. While he's out the slot is blank; when he dies it starts over with the four Grudges in a new random order.",
+		"tough": 6,
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 5,
 		"kind": "Creature",
@@ -1632,6 +1370,7 @@
 		"types": "Rhino"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -1653,6 +1392,7 @@
 		"types": "Loxodon"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 6,
 		"kind": "Creature",
@@ -1664,6 +1404,7 @@
 		"types": "Giant"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Enchantment",
@@ -1683,6 +1424,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 6,
 		"kind": "Sorcery",
@@ -1702,6 +1444,7 @@
 		"types": ""
 	},
 	{
+		"artifact": true,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Enchantment",
@@ -1711,6 +1454,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -1720,6 +1464,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -1729,6 +1474,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -1740,6 +1486,7 @@
 		"types": "Dwarf, High King, Ghost"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -1751,6 +1498,7 @@
 		"types": "Dwarf, High King, Ghost"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -1762,6 +1510,7 @@
 		"types": "Dwarf, High King, Ghost"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -1773,17 +1522,7 @@
 		"types": "Ogre, High King"
 	},
 	{
-		"color": "GREEN",
-		"cost": 2,
-		"kind": "Creature",
-		"name": "Grizzly Bears",
-		"power": 2,
-		"source": "In spell books",
-		"text": "2/3. Beast.",
-		"tough": 3,
-		"types": "Beast"
-	},
-	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Enchantment",
@@ -1793,17 +1532,7 @@
 		"types": ""
 	},
 	{
-		"color": "GREEN",
-		"cost": 6,
-		"kind": "Creature",
-		"name": "Craw Wurm",
-		"power": 6,
-		"source": "In spell books",
-		"text": "6/4.",
-		"tough": 4,
-		"types": "Wurm"
-	},
-	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -1813,6 +1542,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -1822,6 +1552,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Sorcery",
@@ -1831,6 +1562,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 6,
 		"kind": "Sorcery",
@@ -1840,6 +1572,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 8,
 		"kind": "Sorcery",
@@ -1849,6 +1582,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 10,
 		"kind": "Sorcery",
@@ -1858,6 +1592,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 12,
 		"kind": "Sorcery",
@@ -1867,6 +1602,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 2,
 		"kind": "Sorcery",
@@ -1876,6 +1612,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -1887,53 +1624,7 @@
 		"types": "Spider"
 	},
 	{
-		"color": "GREEN",
-		"cost": 2,
-		"kind": "Sorcery",
-		"name": "Stream of Life",
-		"source": "In spell books",
-		"text": "Gain 5 life.",
-		"types": ""
-	},
-	{
-		"color": "GREEN",
-		"cost": 5,
-		"kind": "Creature",
-		"name": "Ironroot Treefolk",
-		"power": 3,
-		"source": "In spell books",
-		"text": "3/5.",
-		"tough": 5,
-		"types": "Treefolk"
-	},
-	{
-		"color": "GREEN",
-		"cost": 3,
-		"kind": "Sorcery",
-		"name": "Hurricane",
-		"source": "In spell books",
-		"text": "4 damage to every flyer, 1 to each wizard.",
-		"types": ""
-	},
-	{
-		"color": "GREEN",
-		"cost": 2,
-		"kind": "Enchantment",
-		"name": "Regeneration",
-		"source": "In spell books",
-		"text": "Your creatures heal 1 every 3 s.",
-		"types": ""
-	},
-	{
-		"color": "GREEN",
-		"cost": 1,
-		"kind": "Enchantment",
-		"name": "Concordant Crossroads",
-		"source": "In spell books",
-		"text": "Your creatures re-form at their portals at once.",
-		"types": ""
-	},
-	{
+		"artifact": true,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Enchantment",
@@ -1943,6 +1634,7 @@
 		"types": ""
 	},
 	{
+		"artifact": true,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Enchantment",
@@ -1952,6 +1644,7 @@
 		"types": ""
 	},
 	{
+		"artifact": true,
 		"color": "GREEN",
 		"cost": 3,
 		"kind": "Enchantment",
@@ -1961,6 +1654,7 @@
 		"types": ""
 	},
 	{
+		"artifact": true,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Enchantment",
@@ -1970,6 +1664,7 @@
 		"types": ""
 	},
 	{
+		"artifact": true,
 		"color": "GREEN",
 		"cost": 3,
 		"kind": "Enchantment",
@@ -1979,6 +1674,7 @@
 		"types": ""
 	},
 	{
+		"artifact": true,
 		"color": "GREEN",
 		"cost": 3,
 		"kind": "Enchantment",
@@ -1988,6 +1684,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Creature",
@@ -1999,6 +1696,7 @@
 		"types": "Elf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 2,
 		"kind": "Creature",
@@ -2010,6 +1708,7 @@
 		"types": "Elf, Warrior"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Creature",
@@ -2021,6 +1720,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Creature",
@@ -2032,6 +1732,7 @@
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 3,
 		"kind": "Creature",
@@ -2043,6 +1744,7 @@
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Sorcery",
@@ -2052,6 +1754,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Sorcery",
@@ -2061,6 +1764,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 6,
 		"kind": "Sorcery",
@@ -2070,6 +1774,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 5,
 		"kind": "Creature",
@@ -2081,6 +1786,7 @@
 		"types": "Elemental"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -2092,6 +1798,7 @@
 		"types": "Ogre"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -2103,6 +1810,7 @@
 		"types": "Ogre"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 6,
 		"kind": "Creature",
@@ -2114,6 +1822,7 @@
 		"types": "Ogre"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 3,
 		"kind": "Sorcery",
@@ -2123,6 +1832,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 7,
 		"kind": "Creature",
@@ -2134,6 +1844,7 @@
 		"types": "Insect"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 9,
 		"kind": "Sorcery",
@@ -2143,6 +1854,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 7,
 		"kind": "Creature",
@@ -2154,6 +1866,7 @@
 		"types": "Avatar"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 5,
 		"kind": "Creature",
@@ -2165,6 +1878,7 @@
 		"types": "Elemental"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 5,
 		"kind": "Creature",
@@ -2176,6 +1890,7 @@
 		"types": "Elemental"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 7,
 		"kind": "Creature",
@@ -2187,6 +1902,7 @@
 		"types": "Elemental"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 12,
 		"kind": "Creature",
@@ -2198,6 +1914,7 @@
 		"types": "Giant"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 2,
 		"kind": "Creature",
@@ -2209,6 +1926,7 @@
 		"types": "Elf, Shaman"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 3,
 		"kind": "Creature",
@@ -2220,6 +1938,7 @@
 		"types": "Shapeshifter"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Creature",
@@ -2231,6 +1950,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Creature",
@@ -2242,6 +1962,7 @@
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 8,
 		"kind": "Creature",
@@ -2253,6 +1974,7 @@
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -2264,6 +1986,7 @@
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -2275,6 +1998,7 @@
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 7,
 		"kind": "Creature",
@@ -2286,6 +2010,7 @@
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 2,
 		"kind": "Creature",
@@ -2297,6 +2022,7 @@
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 2,
 		"kind": "Creature",
@@ -2308,6 +2034,7 @@
 		"types": "Dwarf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 6,
 		"kind": "Creature",
@@ -2319,55 +2046,19 @@
 		"types": "Dwarf"
 	},
 	{
-		"color": "GREEN",
-		"cost": 1,
-		"kind": "Sorcery",
-		"name": "Forbidden Focus",
-		"source": "In spell books",
-		"text": "Uses all your green mana (X): your nearest creature gets +X/+X until it dies. Doesn't stack: it replaces a smaller Focus; a creature whose Focus is as big or bigger is skipped for the next nearest. With nobody left it fizzles.",
-		"types": ""
-	},
-	{
-		"color": "GREEN",
-		"cost": 1,
-		"kind": "Sorcery",
-		"name": "Forced Return",
-		"source": "In spell books",
-		"text": "The nearest enemy creature vanishes and re-forms at its portal, losing everything it had until it respawns. For each point of its power, the top (most recent) card of your graveyard is removed.",
-		"types": ""
-	},
-	{
-		"color": "GREEN",
-		"cost": 1,
-		"kind": "Creature",
-		"name": "Woodland Druid",
-		"power": 1,
-		"source": "In spell books",
-		"text": "1/2. Human. When it would respawn, it dies instead.",
-		"tough": 2,
-		"types": "Human"
-	},
-	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 2,
 		"kind": "Creature",
 		"name": "Tarmogoyf",
 		"power": 0,
 		"source": "In spell books",
-		"text": "*/1+*: its power is the number of types among the cards in all graveyards (sorcery, enchantment, and each different creature type: Goblin, Elf, Hawk...; not \"creature\" itself), and its toughness that plus 1. No top. Plus South+: instead, when it's summoned it gets that many +1/+1 counters (kept for good) from the cards put in the graveyards since your last Tarmogoyf, and the count starts again.",
+		"text": "*/1+*: its power is the number of types among the cards in all graveyards (sorcery, enchantment, and each different creature type: Goblin, Elf, Hawk...; not \"creature\" itself), and its toughness that plus 1. No top. Plus South+: instead, when it's summoned it gets a +1/+1 counter (kept for good) for each kind of card put in either graveyard since your last Tarmogoyf: creature, sorcery, enchantment, artifact (at most 4), and the count starts again.",
 		"tough": 1,
 		"types": "Goyf"
 	},
 	{
-		"color": "GREEN",
-		"cost": 2,
-		"kind": "Sorcery",
-		"name": "Serenity",
-		"source": "In spell books",
-		"text": "The enemy's podium enchantments do nothing for 3 s (their equipment still works).",
-		"types": ""
-	},
-	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Creature",
@@ -2379,6 +2070,7 @@
 		"types": "Elf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 3,
 		"kind": "Creature",
@@ -2390,6 +2082,7 @@
 		"types": "Elf, Druid"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 1,
 		"kind": "Creature",
@@ -2401,6 +2094,7 @@
 		"types": "Elf"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 4,
 		"kind": "Creature",
@@ -2412,6 +2106,7 @@
 		"types": "Ape"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 6,
 		"kind": "Creature",
@@ -2423,6 +2118,7 @@
 		"types": "Ape"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 5,
 		"hybrid": [
@@ -2438,6 +2134,7 @@
 		"types": "Avatar"
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 5,
 		"hybrid": [
@@ -2451,6 +2148,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 5,
 		"hybrid": [
@@ -2464,6 +2162,7 @@
 		"types": ""
 	},
 	{
+		"artifact": false,
 		"color": "GREEN",
 		"cost": 5,
 		"hybrid": [
@@ -2474,6 +2173,556 @@
 		"name": "Hate Grudge",
 		"source": "Its slot after High King of Grudges dies",
 		"text": "Costs 5 green or red (any mix). The next creature the enemy casts costs 4 more. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes).",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Forbidden Focus",
+		"source": "Set aside",
+		"text": "Uses all your green mana (X): your nearest creature gets +X/+X until it dies. Doesn't stack: it replaces a smaller Focus; a creature whose Focus is as big or bigger is skipped for the next nearest. With nobody left it fizzles.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Forced Return",
+		"source": "Set aside",
+		"text": "The nearest enemy creature vanishes and re-forms at its portal, losing everything it had until it respawns. For each point of its power, the top (most recent) card of your graveyard is removed.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Stream of Life",
+		"source": "Set aside",
+		"text": "Gain 5 life.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Serenity",
+		"source": "Set aside",
+		"text": "The enemy's podium enchantments do nothing for 3 s (their equipment still works).",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Hurricane",
+		"source": "Set aside",
+		"text": "4 damage to every flyer, 1 to each wizard.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Woodland Druid",
+		"power": 1,
+		"source": "Set aside",
+		"text": "1/2. Human. When it would respawn, it dies instead.",
+		"tough": 2,
+		"types": "Human"
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Grizzly Bears",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/3. Beast.",
+		"tough": 3,
+		"types": "Beast"
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 5,
+		"kind": "Creature",
+		"name": "Ironroot Treefolk",
+		"power": 3,
+		"source": "Set aside",
+		"text": "3/5.",
+		"tough": 5,
+		"types": "Treefolk"
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Craw Wurm",
+		"power": 6,
+		"source": "Set aside",
+		"text": "6/4.",
+		"tough": 4,
+		"types": "Wurm"
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Concordant Crossroads",
+		"source": "Set aside",
+		"text": "Your creatures re-form at their portals at once.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "GREEN",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Regeneration",
+		"source": "Set aside",
+		"text": "Your creatures heal 1 every 3 s.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Pyroclasm",
+		"source": "Set aside",
+		"text": "2 damage to every creature near you.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 4,
+		"kind": "Sorcery",
+		"name": "Fireball",
+		"source": "Set aside",
+		"text": "5 damage to the farthest enemy creature (else the wizard), 2 to all nearby.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Foundry Street Goblin",
+		"power": 1,
+		"source": "Set aside",
+		"text": "1/1. Goblin. Whenever another red creature of yours is summoned, +1/+0 until it respawns.",
+		"tough": 1,
+		"types": "Goblin"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Goblin Arsonist",
+		"power": 1,
+		"source": "Set aside",
+		"text": "1/1. Goblin. Deathrattle: when it dies, it casts Engulfing Flame from where it fell (1 damage to the closest enemy).",
+		"tough": 1,
+		"types": "Goblin"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Goblin Balloon Brigade",
+		"power": 1,
+		"source": "Set aside",
+		"text": "1/1. Flying.",
+		"tough": 1,
+		"types": "Goblin"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Subterranean Scout",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/1. Goblin. When it's summoned, your closest other creature with 2 or less power becomes unblockable until it respawns.",
+		"tough": 1,
+		"types": "Goblin"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Wall of Fire",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/4. Defender.",
+		"tough": 4,
+		"types": "Wall"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Akroan Sergeant",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/2. First strike. Renown 1: the first time it damages the enemy wizard, +1/+1 for good.",
+		"tough": 2,
+		"types": "Soldier"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Scab-Clan Berserker",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/2. Haste. Renown 1. While it's in play, whoever casts a non-creature spell takes 2 (you too).",
+		"tough": 2,
+		"types": "Berserker"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Enthralling Victor",
+		"power": 3,
+		"source": "Set aside",
+		"text": "3/2. When it's summoned: Threaten the closest enemy creature with 2 or less power (it fights for you until it respawns).",
+		"tough": 2,
+		"types": "Giant"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Skyraker Giant",
+		"power": 4,
+		"source": "Set aside",
+		"text": "4/3. Giant. Reach (it can fight flyers). An attacker.",
+		"tough": 3,
+		"types": "Giant"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Ember Maw",
+		"power": 4,
+		"source": "Set aside",
+		"text": "4/5. Legendary backliner. While it's in play, every red spell and creature (both sides) deals +1 damage. Its slot casts Unruly Wilds meanwhile.",
+		"tough": 5,
+		"types": "Hellion"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 4,
+		"kind": "Creature",
+		"name": "Hill Giant",
+		"power": 3,
+		"source": "Set aside",
+		"text": "3/3.",
+		"tough": 3,
+		"types": "Giant"
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Manabarbs",
+		"source": "Set aside",
+		"text": "Enemy loses 1 life whenever they cast.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "RED",
+		"cost": 6,
+		"kind": "Creature",
+		"name": "Shivan Dragon",
+		"power": 5,
+		"source": "Set aside",
+		"text": "5/5. Dragon. Flying.",
+		"tough": 5,
+		"types": "Dragon"
+	},
+	{
+		"artifact": false,
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Holy Day",
+		"source": "Set aside",
+		"text": "Take no damage for 4 s.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Healing Salve",
+		"source": "Set aside",
+		"text": "Gain 3 life.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Sorcery",
+		"name": "Swords to Plowshares",
+		"source": "Set aside",
+		"text": "Exile nearest enemy creature. Its owner gains life = power.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Hymn to Tourach",
+		"source": "Set aside",
+		"text": "Enemy wizard loses 2 mana.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Terror",
+		"source": "Set aside",
+		"text": "Destroy nearest non-black enemy creature.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Sorcery",
+		"name": "Drain Life",
+		"source": "Set aside",
+		"text": "Enemy wizard loses 2 life. You gain 2.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Frost Breath",
+		"source": "Set aside",
+		"text": "Freeze the enemy wizard 2 s and two creatures 4 s.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Sorcery",
+		"name": "Psionic Blast",
+		"source": "Set aside",
+		"text": "4 damage to the enemy wizard.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Creature",
+		"name": "Savannah Lions",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/1. Quick.",
+		"tough": 1,
+		"types": "Cat"
+	},
+	{
+		"artifact": false,
+		"color": "BLUE",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Wall of Air",
+		"power": 1,
+		"source": "Set aside",
+		"text": "1/5. Flying. Defender.",
+		"tough": 5,
+		"types": "Wall"
+	},
+	{
+		"artifact": false,
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Mesa Pegasus",
+		"power": 1,
+		"source": "Set aside",
+		"text": "1/1. Flying.",
+		"tough": 1,
+		"types": "Pegasus"
+	},
+	{
+		"artifact": false,
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Black Knight",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/2. First strike, lifesteal.",
+		"tough": 2,
+		"types": "Knight"
+	},
+	{
+		"artifact": false,
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Creature",
+		"name": "Wall of Bone",
+		"power": 1,
+		"source": "Set aside",
+		"text": "1/4. Defender. Comes back once.",
+		"tough": 4,
+		"types": "Wall"
+	},
+	{
+		"artifact": false,
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Winged Drake",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/2. Flying.",
+		"tough": 2,
+		"types": "Drake"
+	},
+	{
+		"artifact": false,
+		"color": "BLACK",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Hypnotic Specter",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/2. Flying. Hits drain 1 mana.",
+		"tough": 2,
+		"types": "Specter"
+	},
+	{
+		"artifact": false,
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Phantom Warrior",
+		"power": 2,
+		"source": "Set aside",
+		"text": "2/2. Unblockable: hunts the wizard.",
+		"tough": 2,
+		"types": "Illusion"
+	},
+	{
+		"artifact": false,
+		"color": "WHITE",
+		"cost": 3,
+		"kind": "Creature",
+		"name": "Wall of Swords",
+		"power": 3,
+		"source": "Set aside",
+		"text": "3/5. Flying. Defender.",
+		"tough": 5,
+		"types": "Wall"
+	},
+	{
+		"artifact": false,
+		"color": "WHITE",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Ivory Tower",
+		"source": "Set aside",
+		"text": "Gain 1 life every 8 s.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "BLACK",
+		"cost": 1,
+		"kind": "Enchantment",
+		"name": "Unholy Strength",
+		"source": "Set aside",
+		"text": "Your creatures get +2/+0.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "BLUE",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Feedback",
+		"source": "Set aside",
+		"text": "Enemy loses 1 life whenever they cast.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Circle of Protection",
+		"source": "Set aside",
+		"text": "Creatures deal 1 less damage to you.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "WHITE",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Crusade",
+		"source": "Set aside",
+		"text": "Your creatures get +1/+1.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "BLACK",
+		"cost": 2,
+		"kind": "Enchantment",
+		"name": "Bad Moon",
+		"source": "Set aside",
+		"text": "Your black creatures get +1/+1.",
+		"types": ""
+	},
+	{
+		"artifact": false,
+		"color": "BLUE",
+		"cost": 3,
+		"kind": "Enchantment",
+		"name": "Levitation",
+		"source": "Set aside",
+		"text": "Your creatures fly.",
 		"types": ""
 	}
 ]

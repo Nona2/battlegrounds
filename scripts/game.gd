@@ -30,6 +30,8 @@ func _ready() -> void:
 	# Online, both players must have the same cards: leave out creatures saved only on this machine.
 	Data.load_cards(GameConfig.mode != GameConfig.Mode.ONLINE)
 	sim = Sim.new()
+	preload("res://scripts/menu.gd").count_court()  # (Which courts get played on.)
+	sim.s["bot_level"] = [Bot.HARD, GameConfig.cpu_level]  # The CPU (P2) plays at the level picked.
 	# The play mode was picked on the title menu. Online it's P1's: both games open on the mode
 	# screen and P1's game steps it there through the inputs (_mode_input), so both agree.
 	if GameConfig.mode == GameConfig.Mode.ONLINE:

@@ -400,12 +400,13 @@
 	{
 		"cards": [
 			"Guided Strike",
-			"Spiritualize",
 			"Warrior's Honor",
+			"Spiritualize",
 			"Soul Feast",
 			"Suntail Hawk",
-			"Youthful Knight",
+			"Death's Shadow",
 			"Carnophage",
+			"Youthful Knight",
 			"Death's-Head Buzzard",
 			"Blessed Orator",
 			"Krovikan Vampire"
@@ -414,7 +415,7 @@
 			"WHITE",
 			"BLACK"
 		],
-		"head": "magmanamus",
+		"head": "flymask",
 		"mode": "SOUTH_PLUS",
 		"name": "0731WB",
 		"season": "SPRING",
@@ -455,9 +456,10 @@
 			"Giant Growth",
 			"Untamed Wilds",
 			"Suntail Hawk",
-			"Llanowar Elves / Priestess of Titania",
+			"Apprentice Craftsman / Foreman Craftsman",
 			"Elvish Warrior",
-			"Warrior Angel"
+			"Warrior Angel",
+			"Primeval Titan"
 		],
 		"colors": [
 			"GREEN",
@@ -472,18 +474,18 @@
 	},
 	{
 		"cards": [
+			"Run Wild / Overrun",
 			"Guided Strike",
 			"Reckless Charge",
 			"Engulfing Flame",
 			"Spiritualize",
 			"Giant Growth",
-			"Threaten / Insurrection",
+			"Apprentice Craftsman / Foreman Craftsman",
 			"Suntail Hawk",
-			"Llanowar Elves / Priestess of Titania",
-			"Tarmogoyf",
 			"Youthful Knight",
 			"Goblin Hero",
-			"Deus of Calamity"
+			"Avatar of Spring",
+			"Green Giant"
 		],
 		"colors": [
 			"GREEN",
@@ -492,7 +494,7 @@
 		],
 		"head": "beetlehead",
 		"mode": "SOUTH_PLUS",
-		"name": "0731triple1st",
+		"name": "0731GRWweenBuff",
 		"season": "SPRING",
 		"sprite": "",
 		"voice": "Narrator"
@@ -544,5 +546,29 @@
 		"season": "SPRING",
 		"sprite": "",
 		"voice": "Narrator"
+	},
+	{
+		"cards": [
+			"Primordial Gazer",
+			"Terradon",
+			"Grandmaster Kraigon",
+			"Makantor Warbeast",
+			"Primeval Titan (Magmar)",
+			"Kolossus",
+			"Moloki Huntress",
+			"Kujata",
+			"Mandrake",
+			"Seeking Eye"
+		],
+		"colors": [
+			"MAGMAR"
+		],
+		"head": "magmanamus",
+		"mode": "DUELYST",
+		"name": "star",
+		"ordered": true,
+		"season": "SPRING",
+		"sprite": "f5_altgeneral",
+		"voice": "Magmar"
 	}
 ]

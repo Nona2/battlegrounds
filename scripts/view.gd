@@ -10,10 +10,43 @@ extends Node2D
 
 const W := 960
 const H := 540
-const BG := Color("0f0c12")
-const FLOOR_A := Color("2b2730")
-const FLOOR_B := Color("312c37")
-const WALL := Color("0b090d")
+## Light sand court (the original's beige floor; the user's, 2026-11-28: the dark Duelyst sprites
+## stand out on it), cool slate around it.
+const BG := Color("232a36")
+const FLOOR_A := Color("cdb994")
+const FLOOR_B := Color("c4b08b")
+const WALL := Color("3b4352")
+## Court lines and floor marks: dark brown on the sand.
+const COURT_LINE := Color(0.32, 0.22, 0.12, 0.38)
+## The courts (the user's, 2026-11-28): the same court in different colours, like a fighting game's
+## stages; the player picks one on the title menu (GameConfig.court), only their own screen shows it.
+## bg: around everything; wall: around the court; a / b: the floor tiles; edge: tile edges and
+## cracks; line: court lines; rim: the court's frame; net: its core and glow.
+const COURTS := [
+	{"name": "Sand", "bg": Color("232a36"), "wall": Color("3b4352"), "a": Color("cdb994"), "b": Color("c4b08b"),
+		"edge": Color(0.45, 0.33, 0.2, 0.2), "line": Color(0.32, 0.22, 0.12, 0.38), "rim": Color("5a5048"),
+		"net": Color(0.85, 0.93, 1.0), "glow": Color(0.4, 0.62, 1.0)},
+	{"name": "Frost", "bg": Color("1e2a38"), "wall": Color("33465c"), "a": Color("c9d8e4"), "b": Color("bccddb"),
+		"edge": Color(0.25, 0.38, 0.52, 0.22), "line": Color(0.16, 0.3, 0.48, 0.4), "rim": Color("4a6380"),
+		"net": Color(1.0, 0.9, 0.75), "glow": Color(1.0, 0.55, 0.3)},
+	{"name": "Moss", "bg": Color("1f2a24"), "wall": Color("34463a"), "a": Color("b9c79a"), "b": Color("aebd8f"),
+		"edge": Color(0.25, 0.35, 0.18, 0.22), "line": Color(0.2, 0.3, 0.14, 0.4), "rim": Color("4c5a3e"),
+		"net": Color(0.95, 0.95, 1.0), "glow": Color(0.55, 0.6, 1.0)},
+	{"name": "Marble", "bg": Color("2a2a30"), "wall": Color("45454e"), "a": Color("e2ded6"), "b": Color("d6d1c8"),
+		"edge": Color(0.35, 0.33, 0.3, 0.2), "line": Color(0.25, 0.22, 0.2, 0.35), "rim": Color("6a6258"),
+		"net": Color(1.0, 0.85, 0.5), "glow": Color(0.9, 0.6, 0.15)},
+	{"name": "Clay", "bg": Color("2a2220"), "wall": Color("4a3a34"), "a": Color("d2a585"), "b": Color("c6997a"),
+		"edge": Color(0.45, 0.25, 0.15, 0.22), "line": Color(0.35, 0.18, 0.1, 0.38), "rim": Color("6a4a3a"),
+		"net": Color(0.85, 0.95, 1.0), "glow": Color(0.35, 0.7, 1.0)},
+	{"name": "Dusk", "bg": Color("0f0c12"), "wall": Color("0b090d"), "a": Color("2b2730"), "b": Color("312c37"),
+		"edge": Color(0, 0, 0, 0.2), "line": Color(1, 1, 1, 0.16), "rim": Color("4a3d5a"),
+		"net": Color(1.0, 0.55, 0.35), "glow": Color(1.0, 0.3, 0.2)},
+]
+
+
+## The court picked on the title menu.
+static func court() -> Dictionary:
+	return COURTS[clampi(GameConfig.court, 0, COURTS.size() - 1)]
 ## By player slot.
 const P_COLORS := [Color("59d9ff"), Color("ff9a4a")]
 ## White, blue, black, red, green.
@@ -45,7 +78,8 @@ const HAND_SCALE := 0.56
 const BODY := 0.95
 const BANNERS := ["READY", "FIGHT!", "K.O.", "TIME"]
 ## Fixed camera: world scale and where the court's top edge sits on screen.
-const COURT_ZOOM := 0.72
+## The whole court fits between the life panels and the spell menus (y 78 to 452).
+const COURT_ZOOM := (452.0 - 78.0) / Data.ARENA_H
 const COURT_TOP := 78.0
 
 # Creature sheets: [path, cell w, cell h, columns, facing (radians the art faces)].
@@ -142,6 +176,7 @@ const CREATURE_ART := {
 	"Ezuri, Renegade Leader": ["w_jade", 1.2, Color(1.3, 1.25, 0.8)],
 	"Avatar of Spring": ["k_green", 1.3, Color(1.35, 1.35, 1.0)],
 	"Warden of Spring": ["k_gold", 1.4, Color(0.8, 1.15, 0.75)],
+	"Spring Caller": ["k_gold", 1.4, Color(0.8, 1.15, 0.75)],
 	"Elvish Warrior": ["w_jade", 1.05, Color(0.85, 1.05, 0.8)],
 	"Exploring Dwarf": ["w_grey", 0.9, Color(1.1, 0.95, 0.8)],
 	"Invading King": ["w_grey", 1.2, Color(1.3, 1.15, 0.7)],
@@ -395,7 +430,7 @@ func _world_xform() -> Transform2D:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, W, H), BG)
+	draw_rect(Rect2(0, 0, W, H), court()["bg"])
 	if sim == null:
 		_text(Vector2(0, H / 2.0), status_text, 18, Color(1, 1, 1, 0.7), HORIZONTAL_ALIGNMENT_CENTER, W)
 		return
@@ -473,27 +508,29 @@ func _label(i: int, you := false) -> String:
 # --- Arena ---
 
 func _draw_floor(f: int) -> void:
-	draw_rect(Rect2(-500, -500, Data.ARENA_W + 1000, Data.ARENA_H + 1000), WALL)
+	var ct := court()
+	draw_rect(Rect2(-500, -500, Data.ARENA_W + 1000, Data.ARENA_H + 1000), ct["wall"])
 	var tile := 80
 	for ty in ceili(Data.ARENA_H / float(tile)):
 		for tx in ceili(Data.ARENA_W / float(tile)):
 			var h := FMath.hash2(tx, ty)
-			var c := FLOOR_A if (tx + ty) % 2 == 0 else FLOOR_B
+			var c: Color = ct["a"] if (tx + ty) % 2 == 0 else ct["b"]
 			c = c.lightened(float(h % 7) * 0.012)
 			var r := Rect2(tx * tile, ty * tile, tile, tile).intersection(Rect2(0, 0, Data.ARENA_W, Data.ARENA_H))
 			draw_rect(r, c)
-			draw_rect(r, Color(0, 0, 0, 0.2), false, 2.0)
+			draw_rect(r, ct["edge"], false, 2.0)
 			if h % 9 == 0 and r.size.x > 50 and r.size.y > 50:
 				var o := r.position + Vector2(16 + h % 40, 16 + (h >> 6) % 40)
-				draw_line(o, o + Vector2(16, 7), Color(0, 0, 0, 0.35), 2.0)
-				draw_line(o + Vector2(16, 7), o + Vector2(22, -5), Color(0, 0, 0, 0.35), 2.0)
+				var crack := Color(ct["edge"], ct["edge"].a * 1.7)
+				draw_line(o, o + Vector2(16, 7), crack, 2.0)
+				draw_line(o + Vector2(16, 7), o + Vector2(22, -5), crack, 2.0)
 	# The court: each half washed in its owner's colour, court lines, and the net that burns
 	# whoever crosses it.
 	var net := Data.ARENA_W / 2.0
 	var hh := float(Data.ARENA_H)
-	draw_rect(Rect2(0, 0, net, hh), Color(P_COLORS[0], 0.05))
-	draw_rect(Rect2(net, 0, net, hh), Color(P_COLORS[1], 0.05))
-	var line := Color(1, 1, 1, 0.16)
+	draw_rect(Rect2(0, 0, net, hh), Color(P_COLORS[0], 0.08))
+	draw_rect(Rect2(net, 0, net, hh), Color(P_COLORS[1], 0.08))
+	var line: Color = ct["line"]
 	for side in 2:
 		var x0 := 0.0 if side == 0 else net
 		var inner := Rect2(x0 + 60, 60, net - 120, hh - 120)
@@ -502,14 +539,17 @@ func _draw_floor(f: int) -> void:
 		draw_line(Vector2(sx, 60), Vector2(sx, hh - 60), line, 2.0)
 		draw_line(Vector2(x0 + 60 if side == 0 else sx, hh / 2), Vector2(sx if side == 0 else x0 + net - 60, hh / 2), line, 2.0)
 	var pulse := 0.55 + 0.25 * sin(f * 0.08)
-	draw_rect(Rect2(net - 6, 0, 12, hh), Color(1.0, 0.3, 0.2, 0.18 * pulse))
-	draw_line(Vector2(net, 0), Vector2(net, hh), Color(1.0, 0.55, 0.35, 0.8 * pulse), 4.0)
+	var glow: Color = ct["glow"]
+	var core: Color = ct["net"]
+	draw_rect(Rect2(net - 10, 0, 20, hh), Color(glow, 0.22 * pulse))
+	draw_line(Vector2(net, 0), Vector2(net, hh), Color(core, 0.95), 4.0)
+	draw_line(Vector2(net, 0), Vector2(net, hh), Color(glow, 0.5 * pulse), 9.0)
 	for k in int(hh / 30):
 		var y := k * 30.0 + fmod(f * 0.6, 30.0)
-		draw_line(Vector2(net - 8, y), Vector2(net + 8, y + 10), Color(1.0, 0.7, 0.4, 0.25 * pulse), 2.0)
+		draw_line(Vector2(net - 8, y), Vector2(net + 8, y + 10), Color(core.lerp(glow, 0.4), 0.45 * pulse), 2.0)
 	var arena := Rect2(0, 0, Data.ARENA_W, Data.ARENA_H)
-	draw_rect(arena.grow(12), Color("4a3d5a"), false, 8.0)
-	draw_rect(arena.grow(3), Color("9a86b8", 0.45), false, 2.0)
+	draw_rect(arena.grow(12), ct["rim"], false, 8.0)
+	draw_rect(arena.grow(3), Color(ct["rim"].lightened(0.25), 0.7), false, 2.0)
 
 
 ## A creature's summoning portal: where it was summoned, and where it re-forms after each fight.
@@ -588,7 +628,7 @@ func _draw_podiums(p: Dictionary, i: int, f: int) -> void:
 				var a := f * 0.03 + n * TAU / 3 + k
 				draw_arc(c + Vector2(0, -6), 14 - n * 3, a, a + 2.4, 10, Color(gc.lightened(0.2), 0.8), 2.5)
 			_mana_symbol(c + Vector2(0, -24 + sin(f * 0.08 + k) * 2), Data.GREEN, 8)
-			draw_string(_font, c + Vector2(-50, 24), "Elvish Tranquility", HORIZONTAL_ALIGNMENT_CENTER, 100, 9, Color(gc.lightened(0.3), 0.9))
+			_world_text(c + Vector2(-50, 24), "Elvish Tranquility", 9, Color(gc.lightened(0.3), 0.9), 100)
 			continue
 		var cd: Dictionary = Data.CARDS[pods[k][1][0]]
 		var col: Color = MANA_COLORS[cd["c"]]
@@ -603,7 +643,7 @@ func _draw_podiums(p: Dictionary, i: int, f: int) -> void:
 			var a := f * 0.05 + n * TAU / 3 + k
 			draw_circle(c + Vector2(cos(a) * 12, -h * 0.5 + sin(a * 1.3) * 10), 2.0, Color(col.lightened(0.5), 0.8))
 		_mana_symbol(c + Vector2(0, -h - 10 + sin(f * 0.08 + k) * 2), cd["c"], 9)
-		draw_string(_font, c + Vector2(-50, 24), cd["n"], HORIZONTAL_ALIGNMENT_CENTER, 100, 9, Color(col.lightened(0.3), 0.9))
+		_world_text(c + Vector2(-50, 24), cd["n"], 9, Color(col.lightened(0.3), 0.9), 100)
 
 
 ## A mana shard from a dead creature: a small spinning gem of its colour, blinking out at the end.
@@ -1417,8 +1457,9 @@ func _text(pos: Vector2, text: String, size: int, color: Color, align := HORIZON
 	draw_string(_font, pos, text, align, width, size, color)
 
 
+## Text on the court: a dark outline so it reads on the light sand.
 func _world_text(pos: Vector2, text: String, size: int, color: Color, width: float) -> void:
-	draw_string(_font, pos + Vector2(1, 1), text, HORIZONTAL_ALIGNMENT_CENTER, width, size, Color(0, 0, 0, 0.6 * color.a))
+	draw_string_outline(_font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, width, size, 4, Color(0.08, 0.06, 0.05, 0.85 * color.a))
 	draw_string(_font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, width, size, color)
 
 

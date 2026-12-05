@@ -126,6 +126,11 @@ name a file like the card without spaces or punctuation, e.g. `SkyrakerGiant.wav
   and Hate are taxes for now (the enemy's next sorcery / creature +4): redesign them later to cover other
   things. Body Grudge is the 7/9 provoke defender (+1/+1 for the next High King of Grudges).
 - A High King's throne leaves the enemy's podium when he dies (done).
+- **High King of Grudges' on-kill trigger**: he's now a 6/6 reach + provoke defender (no arrival bolts); the user
+  wants an ability each time he kills something - what it does is still to decide.
+- **Avatar of Spring's** counters count every creature type (Goyf's old way); Spring Caller counts both its types
+  in a graveyard (+2). Payable-check note: a W/R/G card in a book with only one of those colours passes
+  `Data.payable` though only that line can pay (affects every either-colour card).
 
 ## Other open questions
 

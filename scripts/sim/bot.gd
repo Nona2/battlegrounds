@@ -22,6 +22,35 @@ const PRESETS := [
 ## How far back from the net it likes to stand (px), cautious and aggressive.
 const BACK_FROM_NET := [280, 110]
 
+## Difficulty (the user's, 2026-12-04): s["bot_level"][i], set by the game from the title menu
+## (GameConfig.cpu_level); missing = HARD, the full bot (the tests and screenshot duels). Lower levels
+## react to fewer shots and swings, think about casting less often, swing slower, sometimes leave a
+## crystal lying, and plan worse (Medium now and then takes its second-best card; Easy casts whatever
+## it likes the look of, without saving mana up or the pump plan). Chances come from a hash of the
+## frame (a window of frames at a time), so input() stays pure.
+const LEVEL_NAMES := ["Easy", "Medium", "Hard"]
+const EASY := 0
+const MEDIUM := 1
+const HARD := 2
+const DODGE_PCT := [20, 50, 100]  # Dodges a shot coming at it.
+const BLOCK_PCT := [30, 55, 100]  # Blocks a swing (wizard or creature).
+const CAST_EVERY := [28, 18, 4]  # Frames between looks at its spell book.
+const HIT_EVERY := [26, 15, 9]  # Frames between swings at a creature in its face.
+const PUNCH_EVERY := [30, 18, 10]  # ... and at the enemy wizard.
+const CRYSTAL_PCT := [45, 70, 100]  # Goes for its large crystal (per 1.5 s).
+const SECOND_BEST_PCT := [0, 40, 0]  # Medium: takes its second-best card instead.
+
+
+## Player i's difficulty.
+static func level(s: Dictionary, i: int) -> int:
+	var lv: Array = s.get("bot_level", [HARD, HARD])
+	return clampi(int(lv[i]), EASY, HARD)
+
+
+## A yes / no that holds for `window` frames at a time, true pct% of the time (pure: from the frame).
+static func _chance(s: Dictionary, i: int, salt: int, window: int, pct: int) -> bool:
+	return pct >= 100 or FMath.hash2(int(s["frame"]) / window, salt * 31 + i) % 100 < pct
+
 
 ## A Duelyst "the next one you cast" spell (Flash Reincarnation, Shadow Waltz...) whose boost the bot
 ## already has waiting: players can stack them, the bot doesn't.
@@ -81,6 +110,7 @@ static func _fight(sim: Sim, i: int) -> int:
 	var foe_d := FMath.isqrt(FMath.dist2(mx, my, fx, fy))
 	var net := Data.ARENA_W / 2
 	var home := -1 if i == 0 else 1  # Which way is back from the net.
+	var lv := level(s, i)
 
 	# Off our half: get back first.
 	if not Sim.on_own_side(i, me["x"]):
@@ -95,16 +125,16 @@ static func _fight(sim: Sim, i: int) -> int:
 			var sy: int = sh["y"] / ONE
 			var d2 := FMath.dist2(mx, my, sx, sy)
 			var coming: bool = (mx - sx) * sh["vx"] + (my - sy) * sh["vy"] > 0
-			if coming and d2 < 150 * 150:
+			if coming and d2 < 150 * 150 and _chance(s, i, 11, 40, DODGE_PCT[lv]):
 				# Sideways to the shot's path.
 				return InputBits.DODGE | (InputBits.UP if FMath.hash2(f / 30, i) % 2 == 0 else InputBits.DOWN)
 
 	# Block a wizard swinging at us.
-	if not casting and foe["st"] == Sim.ST_ATTACK and foe_d < 130 and foe["st_t"] < Data.ATTACK_HIT_AT:
+	if not casting and foe["st"] == Sim.ST_ATTACK and foe_d < 130 and foe["st_t"] < Data.ATTACK_HIT_AT 			and _chance(s, i, 23, 60, BLOCK_PCT[lv]):
 		return InputBits.BLOCK
 
 	# Cast something useful: work the menu one button press at a time.
-	if not casting and f % 4 == 0:
+	if not casting and f % CAST_EVERY[lv] == 0:
 		var pick := _pick_cast(sim, i, me, foe, foe_d)
 		if not pick.is_empty():
 			var cat: int = pick[0]
@@ -122,19 +152,19 @@ static func _fight(sim: Sim, i: int) -> int:
 	if not near.is_empty() and not casting:
 		var nd := FMath.isqrt(FMath.dist2(mx, my, near["x"] / ONE, near["y"] / ONE))
 		if nd < 95:
-			if near["st"] == Sim.CR_ATTACK and near["st_t"] < Data.WINDUP and near["st_t"] > 4:
+			if near["st"] == Sim.CR_ATTACK and near["st_t"] < Data.WINDUP and near["st_t"] > 4 					and _chance(s, i, 29, 60, BLOCK_PCT[lv]):
 				return InputBits.BLOCK
-			if f % 9 == 0:
+			if f % HIT_EVERY[lv] == 0:
 				return InputBits.ATTACK
 		elif nd < 220 and near["tgt"] < 0:
 			# Coming for us: meet it (on our side).
 			return _toward_own(i, mx, my, near["x"] / ONE, near["y"] / ONE)
 	# Wizard in reach over the net: hit it.
-	if not casting and foe_d < Data.ATTACK_REACH + Data.WIZ_R and foe["st"] != Sim.ST_DEAD and f % 10 == 0:
+	if not casting and foe_d < Data.ATTACK_REACH + Data.WIZ_R and foe["st"] != Sim.ST_DEAD and f % PUNCH_EVERY[lv] == 0:
 		return InputBits.ATTACK
 
 	# Our large mana crystal is the whole economy: go and get it.
-	if not me["crystal"].is_empty():
+	if not me["crystal"].is_empty() and _chance(s, i, 37, 90, CRYSTAL_PCT[lv]):
 		return _toward_own(i, mx, my, me["crystal"][0] / ONE, me["crystal"][1] / ONE)
 	# Mana shards close by on our half that would give us mana.
 	var best := []
@@ -151,6 +181,13 @@ static func _fight(sim: Sim, i: int) -> int:
 	if not best.is_empty():
 		return _toward(mx, my, best[0], best[1])
 
+	# The pump plan: stand by our backliner so our buffs (closest creature) land on it.
+	var pet := _pump_pet(sim, i, me)
+	if lv > EASY and not pet.is_empty() and _has_pump_spell(sim, i, me):
+		var px: int = pet["x"] / ONE
+		var py: int = pet["y"] / ONE
+		if FMath.dist2(mx, my, px, py) > 50 * 50:
+			return _toward_own(i, mx, my, px + (40 if i == 0 else -40), py)
 	# Hold a spot on our half: up at the net when ahead on life, else further back; drift with
 	# the enemy wizard up and down the court.
 	var aggressive: int = int(me["life"] > foe["life"] + 4 or sim.total_mana(foe) == 0)
@@ -165,8 +202,12 @@ static func _fight(sim: Sim, i: int) -> int:
 ## [category, slot] of the best card to cast now (slot counts across pages), or [].
 static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d: int) -> Array:
 	var s := sim.s
+	var lv := level(s, i)
 	var best := []
 	var best_score := 0
+	var second := []  # (Medium sometimes takes this one.)
+	var second_score := 0
+	var options := []  # (Easy picks among these.)
 	var theirs := 0
 	var their_fly := 0
 	var near_theirs := 0
@@ -182,7 +223,7 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 			theirs += 1
 			their_fly += int(Data.CARDS[c["card"]]["fly"])
 			near_theirs += int(close)
-	var saving := _saving_for(sim, i, me)
+	var saving := _saving_for(sim, i, me) if lv > EASY else []
 	for cat in [0, 1, 2, Sim.MENU_WINDS]:
 		var count: int = me["winds"].size() if cat == Sim.MENU_WINDS else me["book"][cat].size()
 		for k in count:
@@ -197,6 +238,7 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 			if line >= 0 and Data.cast_form(form_id, me["mana"][line]) >= 0:
 				form_id = Data.cast_form(form_id, me["mana"][line])
 				cd = Data.CARDS[form_id]
+			var doomed := false
 			var score: int = 12 + cd["cost"] * 3
 			if cd.has("up_cost") and line >= 0 and me["mana"][line] >= cd["up_cost"]:
 				score = 12 + cd["up_cost"] * 3  # It would come out empowered.
@@ -204,6 +246,7 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 				# Worth what it would come out as (Tarmogoyf's count, a Giant's 8/8), not only its price.
 				var st: Array = sim.summon_stats(i, form_id, true)
 				score = maxi(score, 12 + (int(st[0]) + int(st[1])) * 2)
+				doomed = int(st[1]) <= 0  # It would die on the spot (Death's Shadow at high life).
 				var copies := 0
 				for c in s["cr"]:
 					if c["own"] == i and c["st"] != Sim.CR_DEAD and c["card"] == cd_id(sim, i, cat, k):
@@ -211,7 +254,10 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 				score -= 8 * copies  # Spread out: a third Deity of Scars is worth less than something new.
 			if cd["k"] == Data.CREATURE and _count_mine(s, i) < 2:
 				score += 6  # An empty board wants creatures first.
-			if cd["k"] != Data.CREATURE:
+			var pump := _pump_score(sim, i, me, cd) if lv > EASY else -1
+			if pump >= 0:
+				score = pump
+			elif cd["k"] != Data.CREATURE:
 				match cd["fx"]:
 					Data.FX_GAIN_LIFE:
 						score = 24 if me["life"] <= 12 else 0
@@ -333,13 +379,27 @@ static func _pick_cast(sim: Sim, i: int, me: Dictionary, foe: Dictionary, foe_d:
 			var pl: int = Sim.pay_line(me, cd) if cd["c"] != Data.COLORLESS else line
 			if pl < 0:
 				pl = line
-			if pl >= 0 and me["mana"][pl] < mini(me["max_mana"][pl], 5) and score < 30:
+			if lv == HARD and pl >= 0 and me["mana"][pl] < mini(me["max_mana"][pl], 5) and score < 30:
 				score = 0
 			if not saving.is_empty() and pl == int(saving[0]) and cd_id(sim, i, cat, k) != int(saving[1]) and score < 40:
 				score = 0  # Saving this colour for the Giant, nearly affordable.
+			if doomed:
+				score = 0  # Don't waste the mana on a creature that dies as it arrives.
+			if score > 0:
+				options.append([cat, k])
 			if score > best_score:
+				second = best
+				second_score = best_score
 				best_score = score
 				best = [cat, k]
+			elif score > second_score:
+				second_score = score
+				second = [cat, k]
+	if lv == EASY and not options.is_empty():
+		# Easy: whatever catches its eye (a new pick every 2 s), not the best.
+		return options[FMath.hash2(int(s["frame"]) / 120, 41 + i) % options.size()]
+	if not second.is_empty() and _chance(s, i, 43, 120, SECOND_BEST_PCT[lv]):
+		return second
 	return best
 
 
@@ -371,6 +431,57 @@ static func _burn_score(sim: Sim, i: int, me: Dictionary, cd: Dictionary) -> int
 	return 18 + v
 
 
+## The buffs the pump plan uses (the user's, 2026-11-27): get a cheap backliner (Apprentice
+## Craftsman, Llanowar Elves) out early and stack the buffs on it, the role-changers (Run Wild,
+## Reckless Charge: attacker) last, so it charges as a monster.
+const PUMP_FX := [Data.FX_GUIDED, Data.FX_GROWTH, Data.FX_SPIRITUALIZE, Data.FX_HONOR, Data.FX_PUMP, Data.FX_RECKLESS, Data.FX_RUN_WILD]
+const PUMP_LAST := [Data.FX_RECKLESS, Data.FX_RUN_WILD]
+
+
+## Player i's creature the plan pumps: a backliner of ours still at home (not yet sent charging), or {}.
+static func _pump_pet(sim: Sim, i: int, me: Dictionary) -> Dictionary:
+	var best := {}
+	var best_d := 0
+	for c in sim.s["cr"]:
+		if c["own"] != i or not sim._alive(c) or Data.role_of(c["card"]) != Data.BACKLINE:
+			continue
+		if sim.role_of(c) != Data.BACKLINE:
+			continue  # Already made an attacker (Run Wild / Reckless Charge): it's on its way.
+		var d := FMath.dist2(me["x"], me["y"], c["x"], c["y"])
+		if best.is_empty() or d < best_d:
+			best = c
+			best_d = d
+	return best
+
+
+## True if player i can cast one of the pump buffs now.
+static func _has_pump_spell(sim: Sim, i: int, me: Dictionary) -> bool:
+	for k in me["book"][Data.SORCERY].size():
+		var id := sim.slot_card(i, Data.SORCERY, k)
+		if id >= 0 and Data.CARDS[id]["fx"] in PUMP_FX and sim.can_cast(i, Data.SORCERY, k):
+			return true
+	return false
+
+
+## The pump plan's worth for buff card cd: -1 if it's not a buff or there's no backliner to pump (score
+## it the usual way). Our closest creature must be the backliner (we walk over to it first).
+static func _pump_score(sim: Sim, i: int, me: Dictionary, cd: Dictionary) -> int:
+	if cd["k"] == Data.CREATURE or not cd["fx"] in PUMP_FX:
+		return -1
+	var pet := _pump_pet(sim, i, me)
+	if pet.is_empty():
+		return -1
+	var near: Dictionary = sim._nearest_creature(me["x"], me["y"], i, 1 << 40, true)
+	if int(near.get("id", -1)) != int(pet["id"]) and cd["fx"] != Data.FX_HONOR:
+		return 0  # Not standing by it yet: hold the buff.
+	var stacked: int = int(pet.get("tbuff", 0)) + int(pet.get("tpow", 0)) + int(pet.get("ttough", 0)) \
+		+ (2 if sim.has_kw(pet, Data.KW_FIRST_STRIKE) else 0) + (2 if sim.has_kw(pet, Data.KW_LIFESTEAL) else 0)
+	if cd["fx"] in PUMP_LAST:
+		# Send it charging once it's built up (or it's the last buff we have).
+		return 34 if stacked >= 4 else 0
+	return 36  # Urgent: build it up early (jumps the mana-saving queue).
+
+
 ## The card in book slot (cat, k) of player i (as cast).
 static func cd_id(sim: Sim, i: int, cat: int, k: int) -> int:
 	return sim.slot_card(i, cat, k)
@@ -387,7 +498,7 @@ static func _saving_for(sim: Sim, i: int, me: Dictionary) -> Array:
 		if line < 0:
 			continue
 		var price: int = int(Data.CARDS[id]["cost"]) + sim._cost_mod(i, id)
-		if price <= int(me["max_mana"][line]) and me["mana"][line] < price and sim.creatures_toward_cap(i) < Sim.MAX_CREATURES:
+		if price <= int(me["max_mana"][line]) and me["mana"][line] < price and sim.creatures_toward_cap(i) < sim.max_creatures():
 			return [line, id]
 	return []
 

@@ -23,6 +23,10 @@ var _solo: Button
 var _local: Button
 var _online: Button
 var _workshop: Button
+## The court colours button: press (or left / right on it) for the next one.
+var _court_btn: Button
+## The CPU difficulty button, the same way.
+var _cpu_btn: Button
 var _spellbooks: Button
 var _online_panel: VBoxContainer
 var _server_mode: Button
@@ -160,6 +164,14 @@ func _build_ui() -> void:
 	_local = _button(_modes, "2 Players (same keyboard / controllers)")
 	_online = _button(_modes, "Online")
 	_spellbooks = _button(_modes, "Spell Books (build your casters)")
+	_cpu_btn = _button(_modes, "")
+	_cpu_btn.pressed.connect(_next_cpu)
+	_cpu_btn.gui_input.connect(_cpu_input)
+	_show_cpu()
+	_court_btn = _button(_modes, "")
+	_court_btn.pressed.connect(_next_court)
+	_court_btn.gui_input.connect(_court_input)
+	_show_court()
 	_workshop = _button(_modes, "Card Workshop")
 	var help := Label.new()
 	help.text = "Pad: LB attack · RB guard · L3 dodge · X sorceries · A creatures · B enchantments · Y back · LT/RT page
@@ -487,8 +499,94 @@ func _set_busy(busy: bool) -> void:
 	_use_code.disabled = busy
 
 
+## The court colours: View.COURTS, kept in the settings with how often each one was played on.
+func _next_court(dir := 1) -> void:
+	GameConfig.court = (GameConfig.court + dir + View.COURTS.size()) % View.COURTS.size()
+	_show_court()
+	_save_settings()
+
+
+func _court_input(event: InputEvent) -> void:
+	var d := _side_step(event)
+	if d != 0:
+		_next_court(d)
+	if d != 0 or _is_side(event):
+		get_viewport().set_input_as_handled()
+
+
+## Left / right on a ◀ ▶ button: -1, 1 or 0. An analog stick sends a stream of events while it's
+## pushed, so it steps once per push (back near the middle before the next one) and at most every
+## SIDE_REPEAT seconds; keys and the d-pad step once per press.
+const SIDE_REPEAT := 0.3
+var _stick_out := false
+var _side_at := -10.0
+
+
+func _side_step(event: InputEvent) -> int:
+	if event is InputEventJoypadMotion and event.axis == JOY_AXIS_LEFT_X:
+		if absf(event.axis_value) < 0.35:
+			_stick_out = false
+			return 0
+		if _stick_out or absf(event.axis_value) < 0.6:
+			return 0
+		_stick_out = true
+	elif not (event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right")) or event.is_echo():
+		return 0
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _side_at < SIDE_REPEAT:
+		return 0
+	_side_at = now
+	if event is InputEventJoypadMotion:
+		return -1 if event.axis_value < 0 else 1
+	return -1 if event.is_action_pressed("ui_left") else 1
+
+
+func _is_side(event: InputEvent) -> bool:
+	return (event is InputEventJoypadMotion and event.axis == JOY_AXIS_LEFT_X) or event.is_action("ui_left") or event.is_action("ui_right")
+
+
+func _next_cpu(dir := 1) -> void:
+	GameConfig.cpu_level = (GameConfig.cpu_level + dir + Bot.LEVEL_NAMES.size()) % Bot.LEVEL_NAMES.size()
+	_show_cpu()
+	_save_settings()
+
+
+func _cpu_input(event: InputEvent) -> void:
+	var d := _side_step(event)
+	if d != 0:
+		_next_cpu(d)
+	if d != 0 or _is_side(event):
+		get_viewport().set_input_as_handled()
+
+
+func _show_cpu() -> void:
+	if _cpu_btn != null:
+		_cpu_btn.text = "CPU: ◀ %s ▶" % Bot.LEVEL_NAMES[GameConfig.cpu_level]
+
+
+func _show_court() -> void:
+	if _court_btn != null:
+		_court_btn.text = "Court: ◀ %s ▶   (%d of %d)" % [View.COURTS[GameConfig.court]["name"], GameConfig.court + 1, View.COURTS.size()]
+
+
+## A match is starting: one more play on this court (the player's picks, kept to see which courts
+## people like; only on this machine for now).
+static func count_court() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	var key: String = View.COURTS[GameConfig.court]["name"]
+	cfg.set_value("court_plays", key, int(cfg.get_value("court_plays", key, 0)) + 1)
+	cfg.set_value("view", "court", GameConfig.court)
+	cfg.save(SETTINGS_PATH)
+
+
 func _load_settings() -> void:
 	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) == OK:
+		GameConfig.court = clampi(int(cfg.get_value("view", "court", GameConfig.court)), 0, View.COURTS.size() - 1)
+		GameConfig.cpu_level = clampi(int(cfg.get_value("cpu", "level", GameConfig.cpu_level)), 0, Bot.LEVEL_NAMES.size() - 1)
+		_show_court()
+		_show_cpu()
 	if cfg.load(SETTINGS_PATH) == OK and cfg.get_value("online", "version", 0) >= SETTINGS_VERSION:
 		GameConfig.signaling_url = cfg.get_value("online", "server", GameConfig.signaling_url)
 		_use_server = cfg.get_value("online", "use_server", true)
@@ -498,6 +596,9 @@ func _load_settings() -> void:
 func _save_settings() -> void:
 	GameConfig.signaling_url = _server.text.strip_edges()
 	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)  # (Keeps the court plays.)
+	cfg.set_value("view", "court", GameConfig.court)
+	cfg.set_value("cpu", "level", GameConfig.cpu_level)
 	cfg.set_value("online", "version", SETTINGS_VERSION)
 	cfg.set_value("online", "server", GameConfig.signaling_url)
 	cfg.set_value("online", "use_server", _use_server)

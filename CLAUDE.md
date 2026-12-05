@@ -28,7 +28,10 @@
   (picture sheets: `python tools/duelyst_sheets.py`). Cards get a unit in `data/duelyst_map.json`;
   `python tools/import_duelyst.py` copies only those to `art/duelyst/` and writes
   `data/duelyst_frames.json` (frames per animation), drawn by `View._draw_creature_duelyst`.
-  Everything else is the grey skull head (ground) or green kaiju (flyers) for now.
+  Every Plus South+ creature has one now (2026-11-28, matched by theme and colour: Lyonar white, Vanar blue,
+  Abyssian black, Songhai / Vetruvian red, Magmar green). Everything else is the grey skull head (ground) or green
+  kaiju (flyers) for now. The court is light sand (`View.FLOOR_A/B`, `COURT_LINE`) with a cold blue net; text on it
+  goes through `View._world_text` (dark outline). Bot-duel shots in South+: `Godot --path . res://tools/screenshots.tscn -- --southplus`.
 - Duelyst mode (`Data.MODE_DUELYST`): card data from the open-source Duelyst code (CC0,
   downloaded to `../battlegrounds_assets/open_duelyst/source/`) -> `python tools/duelyst_cards.py`
   writes `data/duelyst_cards.json` and `spell_data/duelyst_cards.xlsx`; then `python
@@ -46,7 +49,9 @@
   (`forms`, `BLOODBOUND_UP`). Timed casting (0.5 s per mana) is `s["timed_cast"]` (select screen, Y).
   Spell Books shot: `Godot --path . -s res://tools/spellbooks_shot.gd`. Card text always says how
   the card plays here: hand-written "here" texts, else made from its effects by
-  `tools/duelyst_text.py` (Duelyst's wording is only in the spreadsheet's last column). Cards made
+  `tools/duelyst_text.py` (Duelyst's wording is only in the spreadsheet's last column). The general's Bloodbound spell comes on top of
+  the 12 (`Data.counted` leaves it out of the size and colour caps). Units the art pack lacks borrow another's
+  sheet in `data/duelyst_map.json`; a "-gold" style suffix makes `import_duelyst.py` recolour it (`RECOLORS`). Cards made
   for this game are appended in `tools/duelyst_cards.py` (Moondrop Elixir).
 - Large crystals are `p["crystal"]` = [x, y, line it feeds, punched]; punching your own once turns it
   to the next colour for 2 life (`Sim._punch_crystal`); the next crystal follows the one taken
@@ -115,12 +120,20 @@
   one starts `p["charge"]` = [menu, slot, button, X, frames]; holding raises X by `Data.charge_step` (Missile 2,
   from 4; else 1, from 3) every `CHARGE_FRAMES` up to that colour's mana (`Sim._tick_charge`); letting go casts in
   `CHARGE_CAST` paying X, and the spell's number is X. The View rings the X pips yellow. South+ leaves out
-  `Data.SOUTH_PLUS_OUT` (Lightning Bolt, Shock).
+  `Data.SOUTH_PLUS_OUT` (Lightning Bolt, Shock). Cards set aside for now (`Data.SOUTH_PLUS_ASIDE`, the user's 2026-11-28 lists, every colour) are out of
+  South+ too and listed on the spreadsheet's "South+ set aside" tab; other modes keep them.
 - South+ green offers both the Dwarves and the Elves' single cards (`Data.SOUTH_PLUS_SINGLES`: Llanowar Elves,
   Priestess of Titania, Defiant Elf, Elvish Warrior, Giant Spider, Living Hive, Rushwood Elemental, Avatar of Might,
   Gorilla Chieftain, Ancient Silverback; no upgrades). Decks naming those
   load the Elves; the Elf multi-spell names still load the Dwarves.
 - South+: a dodge's invulnerability doesn't stop a creature's blow on the wizard (`_creature_strike`, sure); guarding does.
+- South+ Tarmogoyf counts only kinds (creature, sorcery, enchantment, artifact: `Sim.goyf_kinds`, at most 4). South+
+  Avatar of Spring (`spring_avatar`, legendary + elusive, 10 W/R/G - the first three-colour either-colour card; the colourless Winds one
+  is a separate card with the same name, found first by `card_id_any`): counters = `Sim.goyf_types()` (every creature
+  type, both graveyards, whole duel; `all_types` cards count each of theirs), then `_avatar_bolts`; dies -> slot is
+  Spring Caller (`breaks_into`; 8 W/R/G 7/9 reach defender, types Dryad + Springkin), which on death `mends` it back.
+  High King of Grudges: 6/6 reach + provoke defender, `no_bolts`.
+- South+: at most 5 creatures (`Sim.max_creatures()`) and 2 of one creature card (`copies_out`, each form its own card).
 - South+ has no Winds of Fate. The High Kings' seals are "thrones": one on an enemy podium and one on their owner's
   (`c["seal"]`, `c["seal_mine"]`), freed when the High King dies.
 - South+ Giants ("giant": Green Giant, 12, 8/8): 1 less per different creature type cast this duel
@@ -137,6 +150,14 @@
 - Pre-constructed decks (Maraxus, Multani...) are named characters in `data/precons.json` (name, head art
   folder, colours, card names), after the 7 wizard heads on the select screen (`Data.PRECONS`,
   `Data.precon`, `Data.fixed_book`, `View.wiz_name`). Their colours lock like Workshop books.
+- Spell Books has two screens (the user's, after the original's Edit Spellbook at 1:02:42 of the 7/31 video): the
+  caster (name, head, colours, season, voice), then Accept opens Edit Spellbook (card text left, the book as three
+  rows of X / A / B slots with page arrows right, the cards to add in a strip at the bottom; Move left / right,
+  Remove, Add, Accept, Back). Saved entries get `"ordered": true` and `Data.book_for` keeps their slot order
+  (older entries still sort cheapest first). Saved names resolve through `Data.book_name_id` (old names, South+ swaps).
+  Edit Spellbook shows a picked creature's picture (`scripts/card_portrait.gd`: its Duelyst unit idling, an attack every
+  4 s; the court's stand-ins otherwise). Shot + load check: `Godot --path . -s res://tools/edit_spellbook_shot.gd`
+  (`-- --duelyst` for Duelyst mode). The title menu's ◀ ▶ buttons step once per stick push (`menu._side_step`).
 - Player-built casters: the Spell Books screen (`scripts/spellbooks.gd`, on the title menu) saves
   precon-format entries to `Data.CASTERS_PROJECT` (editor) / `CASTERS_LOCAL` (user://, left out
   online); `Data.load_cards` appends them to `Data.PRECONS` with `built = true`.
@@ -144,6 +165,12 @@
   `python tools/export_voices.py` (writes `scripts/voices.gd`); the View says a spell's name when a
   cast starts (`View._say_spells`, `voice_line`; card names keyed without spaces/punctuation,
   `VOICE_ALIAS` for odd file names).
+- CPU difficulty: `Bot.LEVEL_NAMES` Easy / Medium / Hard in `s["bot_level"]` ([P1, P2], set by game.gd from
+  `GameConfig.cpu_level`, the title menu's "CPU" button, saved in settings; missing = Hard, so tests and shot duels
+  play the full bot). Knobs are the arrays at the top of bot.gd (dodge / block %, frames between casting looks and
+  swings, crystal fetching, Medium's second-best picks; Easy picks at random and skips mana saving and the pump
+  plan; Medium skips mana saving); chances come from `Bot._chance` (a hash of the frame window), so input() stays
+  pure. Check: `Godot --headless --path . -s res://tools/bot_levels.gd -- 2 1 12` (levels, duels).
 - Regenerate N is a card's `regen` (`Sim._kill_creature` pays it, `_regenerate` re-forms the creature
   under a new id so fights and shots let go of it; destroy effects pass `can_regen = false`).
 - Creature-level keywords and roles go through `Sim.has_kw(c, bit)` / `Sim.role_of(c)` (card plus
@@ -160,7 +187,7 @@
 - Creature damage carries its source: `hurt_creature(c, dmg, killer_id, src_wiz)` (the creature, or the
   wizard behind a spell/punch). FX_REFLECT (Tephraderm) hits that source back (`Sim._reflect`).
 - Casting isn't a wizard state: `p["cast"]` (card, -1 none), `p["cast_t"]`, `p["cast_len"]`
-  (`Data.cast_frames`: card "ct" or `Data.CAST_FRAMES`, 1 s for every spell). The wizard walks meanwhile; other actions
+  (`Data.cast_frames`: card "ct", else timed casting 0.5 s per mana + `Data.CAST_RELEASE` 0.3 s, or `Data.CAST_FRAMES` 1 s untimed). The wizard walks meanwhile; other actions
   are masked off until it resolves (`Sim._tick_wizard`).
 - Creature types are a card's `types` list (`Data.has_type`). Multi-spells have `multi` (form names),
   resolved to `forms` ids in `Data.load_cards`; `Data.cast_form` picks the form the mana affords
@@ -174,6 +201,10 @@
   `spell_data/battlegrounds_spells.xlsx`.
   It also writes the "South+" tab from `data/south_plus_cards.json`, which it refreshes by running
   `tools/south_plus_list.gd` headless (every card South+ plays and where it comes from).
+- Court: 1040 x 640 (`Data.ARENA_W/H`; was 1120 x 520 until 2026-11-28, made deeper like the original's). Courts
+  are colour schemes of the same court (`View.COURTS`: Sand, Frost, Moss, Marble, Clay, Dusk), picked on the
+  title menu (`GameConfig.court`, saved in user://settings.cfg with a play count per court, `menu.count_court`);
+  display only, never in the sim. Shots: `-- --southplus --court=2`.
 - The camera is fixed on the whole court (`View.COURT_ZOOM`, `View.COURT_TOP`); the life panels sit
   above it and the spell menus below. If the court size in `Data` changes, re-fit those.
 - The rollback test also fails if any main script doesn't compile (the View and menu aren't run

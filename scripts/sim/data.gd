@@ -191,6 +191,14 @@ static func bloodbound_count(names: Array) -> int:
 	return n
 
 
+## The cards that count toward a book's 12 and its colour caps: all but the Bloodbound spell (the
+## user's, 2026-12-04: a Duelyst general's own spell comes on top of the 12).
+static func counted(names: Array) -> Array:
+	return names.filter(func(nm):
+		var id := card_id_any(str(nm))
+		return id < 0 or not CARDS[id].get("bloodbound", false))
+
+
 static func book_ok(names: Array, order: Array, mode := MODE_NEW, sprite := "") -> bool:
 	if mode == MODE_TRADITIONAL:
 		if names.size() > TRAD_BOOK_SIZE or order.size() > TRAD_COLORS:
@@ -212,6 +220,7 @@ static func book_ok(names: Array, order: Array, mode := MODE_NEW, sprite := "") 
 			var id := card_id_any(str(nm))
 			if id >= 0 and CARDS[id].get("bloodbound", false) and id != bb:
 				return false  # Only that general's own Bloodbound spell.
+	names = counted(names)  # (The Bloodbound spell is on top.)
 	if names.size() > BOOK_SIZE:
 		return false  # Gold cards don't count toward a colour, but they do toward the 12.
 	for n in color_counts(names, order):
@@ -226,7 +235,7 @@ static func book_ok(names: Array, order: Array, mode := MODE_NEW, sprite := "") 
 static func color_count_text(names: Array, order: Array, mode := MODE_NEW) -> String:
 	if mode == MODE_TRADITIONAL:
 		return "%d/%d cards, max %d sorceries · %d creatures · %d enchantments, %d colours" % [names.size(), TRAD_BOOK_SIZE, TRAD_TYPE_CAPS[0], TRAD_TYPE_CAPS[1], TRAD_TYPE_CAPS[2], TRAD_COLORS]
-	var per := color_counts(names, order)
+	var per := color_counts(counted(names), order)
 	var parts := []
 	for k in order.size():
 		var n: float = per[k]
@@ -921,11 +930,16 @@ const BASE_CARDS := [
 	{"n": "High King of Obsession", "c": GREEN, "cost": 4, "k": CREATURE, "p": 3, "t": 3, "fly": false, "kw": KW_REACH, "spd": 10, "size": 0, "fx": FX_KING_OBSESSION, "v": 0, "role": DEFENDER, "unique": true, "high_king": true, "hidden": true, "types": ["Dwarf", "High King", "Ghost"], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "X/Y legendary Dwarven High King Ghost defender with reach: X is your highest-power Dwarf's power - 3, Y the same from your highest-toughness Dwarf, when he comes into play (at least 3). While he's in play your other Dwarves get +1/+1 to their base. Legendary: once a game (when he dies, he's gone). While he's in play he puts a throne on one of the enemy's podiums and one of yours (a free one, else that side's oldest enchantment is destroyed for it); nothing can go on them while he lives. One of the four High Kings that join your spell book's enchantment page when the Book of Tranquility breaks."},
 	{"n": "High King of the Pact", "c": GREEN, "cost": 4, "k": CREATURE, "p": 8, "t": 8, "fly": false, "spd": 8, "size": 2, "fx": FX_NONE, "v": 0, "regen": 2, "respawn_ctr": -1, "unique": true, "high_king": true, "tribe": "Ogre", "lord": 1, "lord_tribes": ["Ogre", "Dwarf"], "lord_self": true, "hidden": true, "types": ["Ogre", "High King"], "breaks_into": "High King of Memory", "only": [MODE_SOUTH_PLUS], "txt": "8/8 legendary Ogre High King. While it's in play every Ogre and Dwarf of yours, itself included, gets +1/+1. Regenerate 2 (pay 2 green when it dies to re-form at its portal). Each time it respawns or regenerates it gets a -1/-1 counter, for good. While it's in play it puts a throne on one of the enemy's podiums and one of yours. When it dies for good, its slot becomes High King of Memory. One of the four High Kings that join your enchantment page when the Book of Tranquility breaks."},
 	{"n": "High King of Memory", "c": GREEN, "cost": 12, "k": CREATURE, "p": 6, "t": 6, "fly": false, "kw": KW_REACH, "spd": 8, "size": 2, "fx": FX_NONE, "v": 0, "role": DEFENDER, "unique": true, "elusive": true, "high_king": true, "legend_discount": 2, "memory_rattle": true, "hidden": true, "types": ["Spirit"], "only": [MODE_SOUTH_PLUS], "txt": "6/6 legendary Spirit defender with reach. While it's in play it puts a throne on one of the enemy's podiums and one of yours. Costs 12, 2 less for each different legendary creature of yours that has died this duel (High King of the Pact's death makes it 10; with the three other High Kings dead too, 4). Deathrattle: when it dies, everything starts over from the Book of Tranquility: the Book is whole and castable again, and the High Kings leave your enchantment page until it breaks again."},
-	{"n": "High King of Grudges", "c": GREEN, "cost": 8, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 10, "size": 2, "fx": FX_ELF_AVATAR, "v": 1, "unique": true, "high_king": true, "page": SORCERY, "grudge_cycle": true, "blank": "Grudges Placeholder", "types": ["Dwarf"], "tribe": "Dwarf", "grudge": 2, "hybrid": [GREEN, RED], "only": [MODE_SOUTH_PLUS], "memories": true, "shards": ["Body Grudge", "Scream Grudge", "Despair Grudge", "Hate Grudge"], "txt": "Sits on the sorcery page. Its slot shows one of its four Grudges (Body, Scream, Despair, Hate) at random; each one cast (once each) turns it to another random one, and when the fourth is cast High King of Grudges comes into play on his own (never cast): a 1/1 legendary Dwarf with +1/+1 for each different Dwarf card in your graveyard (died this duel; each Thane, and a High King of Grudges that died before, counts +2/+2) and +1/+1 for each Body Grudge cast before him. While he's in play he puts a throne on one of the enemy's podiums and one of yours. When he arrives he fires a 1-damage bolt per point of power at random enemies. While he's out the slot is blank; when he dies it starts over with the four Grudges in a new random order."},
+	{"n": "High King of Grudges", "c": GREEN, "cost": 8, "k": CREATURE, "p": 6, "t": 6, "fly": false, "kw": KW_REACH | KW_PROVOKE, "role": DEFENDER, "no_bolts": true, "spd": 10, "size": 2, "fx": FX_ELF_AVATAR, "v": 1, "unique": true, "high_king": true, "page": SORCERY, "grudge_cycle": true, "blank": "Grudges Placeholder", "types": ["Dwarf"], "tribe": "Dwarf", "grudge": 2, "hybrid": [GREEN, RED], "only": [MODE_SOUTH_PLUS], "memories": true, "shards": ["Body Grudge", "Scream Grudge", "Despair Grudge", "Hate Grudge"], "txt": "Sits on the sorcery page. Its slot shows one of its four Grudges (Body, Scream, Despair, Hate) at random; each one cast (once each) turns it to another random one, and when the fourth is cast High King of Grudges comes into play on his own (never cast): a 6/6 legendary Dwarf defender with reach and provoke (enemy creatures go for him instead of your wizard), +1/+1 for each different Dwarf card in your graveyard (died this duel; each Thane, and a High King of Grudges that died before, counts +2/+2) and +1/+1 for each Body Grudge cast before him. While he's in play he puts a throne on one of the enemy's podiums and one of yours. While he's out the slot is blank; when he dies it starts over with the four Grudges in a new random order."},
 	{"n": "Scream Grudge", "c": GREEN, "cost": 5, "k": SORCERY, "fx": FX_SCREAM, "v": 3, "hidden": true, "avatar_shard": true, "grudge_memory": true, "hybrid": [GREEN, RED], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "Costs 5 green or red (any mix). 3 damage to every creature that isn't an Dwarf, both sides (not wizards). A Grudge in High King of Grudges' slot (once each; after all four, the High King comes)."},
 	{"n": "Body Grudge", "c": GREEN, "cost": 5, "k": CREATURE, "p": 7, "t": 9, "fly": false, "kw": KW_REACH | KW_PROVOKE, "spd": 10, "size": 1, "fx": FX_NONE, "v": 0, "role": DEFENDER, "hidden": true, "avatar_shard": true, "grudge_memory": true, "hybrid": [GREEN, RED], "types": ["Avatar"], "tribe": "Dwarf", "grudge_next": 1, "only": [MODE_SOUTH_PLUS], "txt": "Costs 5 green or red (any mix). 7/9 defender with reach and provoke (enemy creatures go for it instead of your wizard). The next High King of Grudges gets +1/+1. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes)."},
 	{"n": "Despair Grudge", "c": GREEN, "cost": 5, "k": SORCERY, "fx": FX_NONE, "v": 0, "next_tax": [SORCERY, 4], "hidden": true, "avatar_shard": true, "grudge_memory": true, "hybrid": [GREEN, RED], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "Costs 5 green or red (any mix). The next sorcery the enemy casts costs 4 more. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes)."},
 	{"n": "Hate Grudge", "c": GREEN, "cost": 5, "k": SORCERY, "fx": FX_NONE, "v": 0, "next_tax": [CREATURE, 4], "hidden": true, "avatar_shard": true, "grudge_memory": true, "hybrid": [GREEN, RED], "tribe": "Dwarf", "only": [MODE_SOUTH_PLUS], "txt": "Costs 5 green or red (any mix). The next creature the enemy casts costs 4 more. A Grudge in High King of Grudges' slot (once each; after all four, the High King comes)."},
+	# Plus South+ Avatar of Spring (the user's, 2026-11-27; the colourless Winds one stays as it is): the
+	# first three-way either-colour card. Counters from Sim.spring_count, then the old Grudges bolts; when it
+	# dies its slot is Spring Caller ("breaks_into"), and when that dies it's the Avatar again ("mends").
+	{"n": "Avatar of Spring", "c": GREEN, "cost": 10, "k": CREATURE, "p": 1, "t": 1, "fly": false, "spd": 10, "size": 2, "fx": FX_NONE, "v": 0, "spring_avatar": true, "unique": true, "elusive": true, "hybrid": [WHITE, RED, GREEN], "breaks_into": "Spring Caller", "types": ["Avatar"], "only": [MODE_SOUTH_PLUS], "txt": "Costs 10 white, red or green (any mix). 1/1 legendary Avatar (only one in play at a time, either side; it can come back after Spring Caller). When it's summoned it gets a +1/+1 counter for each type among the cards in both graveyards (sorcery, enchantment, and each different creature type: Goblin, Elf, Dwarf...; Spring Caller counts both of its types), then fires a 1-damage homing bolt at a random enemy (creature or wizard) for each point of power; they can't be blocked. When it dies its slot becomes Spring Caller."},
+	{"n": "Spring Caller", "c": GREEN, "cost": 8, "k": CREATURE, "p": 7, "t": 9, "fly": false, "kw": KW_REACH, "spd": 8, "size": 2, "fx": FX_NONE, "v": 0, "role": DEFENDER, "hybrid": [WHITE, RED, GREEN], "mends": true, "all_types": true, "hidden": true, "types": ["Dryad", "Springkin"], "only": [MODE_SOUTH_PLUS], "txt": "Costs 8 white, red or green (any mix). 7/9 Dryad Springkin defender with reach. In Avatar of Spring's slot once the Avatar has died. In a graveyard it counts as two new types for the next Avatar of Spring (+2). When it dies the slot is Avatar of Spring again."},
 	{"n": "Grudges Placeholder", "c": GREEN, "cost": 8, "k": SORCERY, "fx": FX_NONE, "v": 0, "hidden": true, "placeholder": true, "only": [MODE_SOUTH_PLUS], "txt": "Blank: High King of Grudges is out. When he dies the slot starts over with his four Grudges."},
 	# Plus South+ Giants (the user's, 2026-11-27; name to come): cost 12, 1 less for each different
 	# creature type you've cast this duel ("giant", Sim._cost_mod, p["cast_types"]). All 8/8.
@@ -946,7 +960,7 @@ const BASE_CARDS := [
 	{"n": "Forbidden Focus", "c": GREEN, "cost": 1, "k": SORCERY, "fx": FX_FOCUS, "v": 0, "x_cost": true, "txt": "Uses all your green mana (X): your nearest creature gets +X/+X until it dies. Doesn't stack: it replaces a smaller Focus; a creature whose Focus is as big or bigger is skipped for the next nearest. With nobody left it fizzles."},
 	{"n": "Forced Return", "c": GREEN, "cost": 1, "k": SORCERY, "fx": FX_FORCE_RESPAWN, "v": 0, "aim": T_ENEMY | T_CREATURE | T_CLOSEST, "txt": "The nearest enemy creature vanishes and re-forms at its portal, losing everything it had until it respawns. For each point of its power, the top (most recent) card of your graveyard is removed."},
 	{"n": "Woodland Druid", "c": GREEN, "cost": 1, "k": CREATURE, "p": 1, "t": 2, "fly": false, "spd": 10, "size": 0, "fx": FX_NONE, "v": 0, "types": ["Human"], "dies_on_respawn": true, "txt": "1/2. Human. When it would respawn, it dies instead."},
-	{"n": "Tarmogoyf", "c": GREEN, "cost": 2, "k": CREATURE, "p": 0, "t": 1, "fly": false, "spd": 10, "size": 1, "fx": FX_GOYF, "v": 0, "types": ["Goyf"], "txt": "*/1+*: its power is the number of types among the cards in all graveyards (sorcery, enchantment, and each different creature type: Goblin, Elf, Hawk...; not \"creature\" itself), and its toughness that plus 1. No top. Plus South+: instead, when it's summoned it gets that many +1/+1 counters (kept for good) from the cards put in the graveyards since your last Tarmogoyf, and the count starts again."},
+	{"n": "Tarmogoyf", "c": GREEN, "cost": 2, "k": CREATURE, "p": 0, "t": 1, "fly": false, "spd": 10, "size": 1, "fx": FX_GOYF, "v": 0, "types": ["Goyf"], "txt": "*/1+*: its power is the number of types among the cards in all graveyards (sorcery, enchantment, and each different creature type: Goblin, Elf, Hawk...; not \"creature\" itself), and its toughness that plus 1. No top. Plus South+: instead, when it's summoned it gets a +1/+1 counter (kept for good) for each kind of card put in either graveyard since your last Tarmogoyf: creature, sorcery, enchantment, artifact (at most 4), and the count starts again."},
 	{"n": "Serenity", "c": GREEN, "cost": 2, "k": SORCERY, "fx": FX_SERENITY, "v": 180, "txt": "The enemy's podium enchantments do nothing for 3 s (their equipment still works)."},
 ]
 
@@ -963,9 +977,11 @@ const AURA_FREE_TOTAL := 30
 const MATCH_FRAMES := 600 * 60
 
 # Arena (px). A court: P1 owns the left half, P2 the right; the net is at ARENA_W / 2.
-const ARENA_W := 1120
-const ARENA_H := 520
-const SPAWNS := [[240, 260], [880, 260]]
+# Deeper and a little narrower than it was (1120 x 520; the user's, 2026-11-28: the original's court
+# reads deep, ours felt cramped), the whole court still on screen (View.COURT_ZOOM).
+const ARENA_W := 1040
+const ARENA_H := 640
+const SPAWNS := [[240, 320], [800, 320]]
 ## Standing on the enemy's half costs LINE_DAMAGE life every LINE_EVERY frames.
 const LINE_EVERY := 40
 const LINE_DAMAGE := 1
@@ -992,7 +1008,7 @@ const CRYSTAL_MARGIN := 70
 ## its colour; two colours: the dominant one (picked first, which also gets the first crystal) has
 ## two, the other one; three colours: one each. Equipment is worn, not placed.
 const ENCH_SLOTS := 3
-const PODIUM_X := [300, 390, 480]
+const PODIUM_X := [270, 360, 450]
 const PODIUM_Y := 44
 ## Mana shards: a dying creature bursts into one for each mana of its cost plus each mana of its
 ## owner's spells on it (Giant Growth until it respawns, Forbidden Focus until it dies), at least 1.
@@ -1036,6 +1052,9 @@ const DODGE_COOLDOWN := 50
 ## HALF_SECOND each). The wizard can walk while casting.
 const CAST_FRAMES := 60
 const HALF_SECOND := 30
+## The release after the charge-up, on top of half a second per mana (timed casting): 0.3 s (the user's,
+## 2026-11-28, from the original's video: Engulfing Flame felt too fast at 0.5 s).
+const CAST_RELEASE := 18
 const STUN_FRAMES := 14
 const HIT_INV := 30
 ## Block covers this half arc in front (angle units, 64 = 90 degrees).
@@ -1635,7 +1654,7 @@ static func cast_frames(id: int, paid: int, mode := -1, timed := false) -> int:
 	if CARDS[id].has("ct"):
 		return CARDS[id]["ct"]
 	if mode == MODE_TRADITIONAL or timed:
-		return HALF_SECOND * maxi(paid, 1)  # Timed casting: half a second per mana spent.
+		return HALF_SECOND * maxi(paid, 1) + CAST_RELEASE  # Timed casting: half a second per mana spent, then the release.
 	return CAST_FRAMES
 
 
@@ -1765,6 +1784,18 @@ static func load_cards(include_local := true) -> void:
 
 ## The pre-constructed decks in `path`: a JSON list of {"name", "head", "colors", "cards"} with
 ## card names (unknown names are left out).
+## The card a saved spell book's name means in play mode `mode` (old names, renamed cards, the
+## Plus South+ versions), or -1. Used by read_precons and Spell Books.
+static func book_name_id(name: String, mode: int) -> int:
+	# Traditional books name the single cards themselves (hidden elsewhere).
+	if mode == MODE_SOUTH_PLUS:
+		name = SOUTH_PLUS_SWAP.get(name, name)  # Tranquility -> the Book of Tranquility.
+	var id := card_id_any(name) if mode == MODE_TRADITIONAL or (mode == MODE_SOUTH_PLUS and name in SOUTH_PLUS_SINGLES) else book_card_id(name)
+	if mode == MODE_SOUTH_PLUS and id >= 0 and SOUTH_PLUS_SWAP.has(CARDS[id]["n"]):
+		id = book_card_id(SOUTH_PLUS_SWAP[CARDS[id]["n"]])  # (A form's name found its Elf multi-spell.)
+	return id
+
+
 static func read_precons(path: String, built := false) -> Array:
 	if not FileAccess.file_exists(path):
 		return []
@@ -1783,16 +1814,11 @@ static func read_precons(path: String, built := false) -> Array:
 		var mode := mode_of_key(str(e.get("mode", "NEW" if built else "SOUTH")), MODE_NEW)
 		var ids := []
 		for name in e.get("cards", []):
-			# Traditional books name the single cards themselves (hidden elsewhere).
-			if mode == MODE_SOUTH_PLUS:
-				name = SOUTH_PLUS_SWAP.get(str(name), name)  # Tranquility -> the Book of Tranquility.
-			var id := card_id_any(str(name)) if mode == MODE_TRADITIONAL or (mode == MODE_SOUTH_PLUS and str(name) in SOUTH_PLUS_SINGLES) else book_card_id(str(name))
-			if mode == MODE_SOUTH_PLUS and id >= 0 and SOUTH_PLUS_SWAP.has(CARDS[id]["n"]):
-				id = book_card_id(SOUTH_PLUS_SWAP[CARDS[id]["n"]])  # (A form's name found its Elf multi-spell.)
-			if id >= 0 and fits_order(id, order) and not id in ids and not (mode == MODE_SOUTH_PLUS and CARDS[id]["n"] in SOUTH_PLUS_OUT):
+			var id := book_name_id(str(name), mode)
+			if id >= 0 and fits_order(id, order) and not id in ids and not (mode == MODE_SOUTH_PLUS and (CARDS[id]["n"] in SOUTH_PLUS_OUT or CARDS[id]["n"] in SOUTH_PLUS_ASIDE)):
 				ids.append(id)  # (Both old single forms of a multi-spell give it once.)
 		var season := maxi(SEASONS.find(str(e.get("season", "SPRING")).to_upper()), 0)  # Old "NONE": Spring.
-		var pc := {"name": str(e.get("name", "?")).to_upper(), "head": str(e.get("head", "")), "order": order, "cards": ids, "built": built, "season": season, "voice": str(e.get("voice", "")), "mode": mode}
+		var pc := {"name": str(e.get("name", "?")).to_upper(), "head": str(e.get("head", "")), "order": order, "cards": ids, "built": built, "season": season, "voice": str(e.get("voice", "")), "mode": mode, "ordered": bool(e.get("ordered", false))}
 		if str(e.get("sprite", "")) != "" and int(general_of_sprite(str(e["sprite"])).get("faction", -1)) == order[0]:
 			pc["sprite"] = str(e["sprite"])  # Drawn as that Duelyst general (only one of its own faction).
 		if mode == MODE_DUELYST:
@@ -1985,6 +2011,19 @@ const SOUTH_PLUS_SINGLES := ["Llanowar Elves", "Priestess of Titania", "Defiant 
 
 ## Cards Plus South+ leaves out altogether (the user's, 2026-11-27).
 const SOUTH_PLUS_OUT := ["Lightning Bolt", "Shock", "Elvish Prosperity", "Elvish Tranquility", "Elvish Obsession", "Avatar of Elves"]
+## Green cards put to one side in Plus South+ (the user's, 2026-11-28: probably not coming back, kept
+## to look at later; the spreadsheet's "South+ set aside" tab). Out of South+ like SOUTH_PLUS_OUT; the
+## other modes keep them.
+const SOUTH_PLUS_ASIDE := ["Forbidden Focus", "Forced Return", "Stream of Life", "Serenity", "Hurricane", "Woodland Druid",
+	"Grizzly Bears", "Ironroot Treefolk", "Craw Wurm", "Concordant Crossroads", "Regeneration",
+	# Red, white, blue and black (the user's, 2026-11-28).
+	"Pyroclasm", "Fireball", "Foundry Street Goblin", "Goblin Arsonist", "Goblin Balloon Brigade", "Subterranean Scout",
+	"Wall of Fire", "Akroan Sergeant", "Scab-Clan Berserker", "Enthralling Victor", "Skyraker Giant", "Ember Maw",
+	"Hill Giant", "Manabarbs", "Shivan Dragon",
+	"Holy Day", "Healing Salve", "Swords to Plowshares", "Hymn to Tourach", "Terror", "Drain Life", "Frost Breath",
+	"Psionic Blast", "Savannah Lions", "Wall of Air", "Mesa Pegasus", "Black Knight", "Wall of Bone", "Winged Drake",
+	"Hypnotic Specter", "Phantom Warrior", "Wall of Swords", "Ivory Tower", "Unholy Strength", "Feedback",
+	"Circle of Protection", "Crusade", "Bad Moon", "Levitation"]
 
 
 ## The mode whose rules and card pool `mode` plays by (Plus South+ is Plus South's).
@@ -2043,8 +2082,8 @@ static func in_mode(id: int, mode: int) -> bool:
 	var cd: Dictionary = CARDS[id]
 	if mode == MODE_SOUTH_PLUS and cd["n"] in SOUTH_PLUS_SINGLES:
 		return true  # The Elves' single cards (hidden in Plus South, where they're multi-spell forms).
-	if mode == MODE_SOUTH_PLUS and cd["n"] in SOUTH_PLUS_OUT:
-		return false  # Not in Plus South+ at all.
+	if mode == MODE_SOUTH_PLUS and (cd["n"] in SOUTH_PLUS_OUT or cd["n"] in SOUTH_PLUS_ASIDE):
+		return false  # Not in Plus South+ at all (or set aside for now).
 	if mode == MODE_SOUTH_PLUS and SOUTH_PLUS_SWAP.has(cd["n"]):
 		return false  # Plus South+ has its own version (the Book of Tranquility, the Dwarves).
 	if mode == MODE_SOUTH_PLUS and cd["n"] in SOUTH_PLUS_SWAP.values():
@@ -2381,6 +2420,12 @@ static func book_from_ids(order: Array, ids: Array) -> Array:
 static func book_for(wiz: int, order: Array) -> Array:
 	var fixed := fixed_book(wiz)
 	if not fixed.is_empty():
+		if fixed.get("ordered", false):
+			# Laid out in Spell Books' Edit Spellbook: each page keeps the player's slot order.
+			var book := [[], [], []]
+			for id in fixed["cards"]:
+				book[page_of(id)].append(id)
+			return book
 		return book_from_ids(fixed["order"], fixed["cards"])
 	return book_of(order)
 
